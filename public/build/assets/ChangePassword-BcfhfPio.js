@@ -1,0 +1,1 @@
+import{t as e}from"./ChangePasswordView-DZLXyyJ9.js";import{t}from"./AdminLayout-Btefgw-V.js";import{t as n}from"./app-CWB1eOlo.js";var r=n();function i(){return(0,r.jsx)(e,{action:`/admin/password`})}i.layout=e=>(0,r.jsx)(t,{children:e});export{i as default};

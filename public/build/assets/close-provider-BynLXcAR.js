@@ -1,0 +1,1 @@
+import{f as e,l as t}from"./app-CWB1eOlo.js";var n=e(t(),1),r=(0,n.createContext)(()=>{});function i(){return(0,n.useContext)(r)}function a({value:e,children:t}){return n.createElement(r.Provider,{value:e},t)}export{i as n,a as t};
