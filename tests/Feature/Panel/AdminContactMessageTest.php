@@ -24,6 +24,23 @@ class AdminContactMessageTest extends TestCase
         $this->admin = User::factory()->admin()->create();
     }
 
+    public function test_new_messages_are_emailed_to_admins_without_the_visitors_links(): void
+    {
+        $message = ContactMessage::factory()->create([
+            'name' => 'Rafi [Click](https://evil.test)',
+            'email' => 'rafi@example.com',
+            'message' => 'Can you plan a trip? [Pay here](https://evil.test)',
+        ]);
+        $notification = new ContactMessageReceived($message);
+        $mail = $notification->toMail($this->admin);
+        $html = (string) $mail->render();
+
+        $this->assertSame(['database', 'mail'], $notification->via($this->admin));
+        $this->assertSame('rafi@example.com', $mail->replyTo[0][0]);
+        $this->assertStringContainsString('Can you plan a trip?', $html);
+        $this->assertStringNotContainsString('href="https://evil.test', $html);
+    }
+
     public function test_contact_form_notifies_every_admin_but_not_travelers(): void
     {
         Notification::fake();

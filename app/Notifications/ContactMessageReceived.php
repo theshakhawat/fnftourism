@@ -3,16 +3,18 @@
 namespace App\Notifications;
 
 use App\Models\ContactMessage;
+use App\Notifications\Concerns\CleansVisitorText;
 use Illuminate\Bus\Queueable;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 /**
- * Tells admins that someone sent a message from the contact page.
- * Stored in the database and shown in the admin panel's notification bell.
+ * Tells admins that someone sent a message from the contact page or asked about a tour.
+ * Shown in the admin panel's notification bell and emailed.
  */
 class ContactMessageReceived extends Notification
 {
-    use Queueable;
+    use CleansVisitorText, Queueable;
 
     public function __construct(public ContactMessage $contactMessage) {}
 
@@ -23,7 +25,27 @@ class ContactMessageReceived extends Notification
      */
     public function via(object $notifiable): array
     {
-        return ['database'];
+        return ['database', 'mail'];
+    }
+
+    /**
+     * The whole message; replying writes to the visitor.
+     */
+    public function toMail(object $notifiable): MailMessage
+    {
+        $message = $this->contactMessage;
+        $name = self::plain($message->name);
+
+        return (new MailMessage)
+            ->subject("New message: {$message->subject->label()}")
+            ->replyTo($message->email, $name)
+            ->greeting('New message')
+            ->line("**{$name}** sent a message about **{$message->subject->label()}**.")
+            ->lineIf(filled($message->phone), "Phone: {$message->phone}")
+            ->line("Email: {$message->email}")
+            ->line('Message: '.self::plain($message->message))
+            ->action('Open the message', route('admin.contacts.show', $message))
+            ->line('Reply to this email to answer the visitor.');
     }
 
     /**

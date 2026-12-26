@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\ContactSubject;
+use App\Models\Concerns\NotifiesAdmins;
 use Database\Factories\ContactMessageFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -14,7 +15,7 @@ use Illuminate\Database\Eloquent\Model;
 class ContactMessage extends Model
 {
     /** @use HasFactory<ContactMessageFactory> */
-    use HasFactory;
+    use HasFactory, NotifiesAdmins;
 
     #[Scope]
     protected function unread(Builder $query): void

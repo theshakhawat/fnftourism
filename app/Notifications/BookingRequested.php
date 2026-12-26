@@ -3,17 +3,18 @@
 namespace App\Notifications;
 
 use App\Models\Booking;
+use App\Notifications\Concerns\CleansVisitorText;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 /**
  * Tells admins that someone asked to book a tour package.
- * Stored in the database and shown in the admin panel's notification bell.
+ * Shown in the admin panel's notification bell and emailed.
  */
 class BookingRequested extends Notification
 {
-    use Queueable;
+    use CleansVisitorText, Queueable;
 
     public function __construct(public Booking $booking) {}
 
@@ -33,8 +34,7 @@ class BookingRequested extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         $booking = $this->booking;
-        // Typed by a visitor: without these characters it cannot become a link in the email.
-        $name = str_replace(['[', ']', '<', '>'], '', $booking->name);
+        $name = self::plain($booking->name);
 
         return (new MailMessage)
             ->subject("New booking request {$booking->reference}: {$booking->package_title}")

@@ -205,7 +205,16 @@ class VisaPageTest extends TestCase
         $this->assertSame(['rina-passport.pdf', 'rina-photo.jpg'], $rina->documents->pluck('original_name')->all());
         $this->assertCount(5, $application->documents);
         $application->documents->each(fn ($document) => Storage::disk('local')->assertExists($document->path));
-        Notification::assertSentTo($admin, VisaApplicationReceived::class);
+        Notification::assertSentTo($admin, VisaApplicationReceived::class, function (VisaApplicationReceived $notification, array $channels) use ($admin, $application): bool {
+            $mail = $notification->toMail($admin);
+            $html = (string) $mail->render();
+
+            return $channels === ['database', 'mail']
+                && str_contains($mail->subject, $application->reference)
+                && $mail->replyTo === [['karim@example.com', 'Karim Uddin']]
+                && str_contains($html, '01711111111')
+                && str_contains($html, 'Documents uploaded: 5');
+        });
     }
 
     public function test_guest_applying_gets_an_account_and_is_signed_in(): void

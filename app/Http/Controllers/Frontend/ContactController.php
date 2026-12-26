@@ -7,10 +7,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\StoreContactMessageRequest;
 use App\Http\SeoTags;
 use App\Models\ContactMessage;
-use App\Models\User;
 use App\Notifications\ContactMessageReceived;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Notification;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -39,7 +37,7 @@ class ContactController extends Controller
             'ip_address' => $request->ip(),
         ]);
 
-        Notification::send(User::query()->admins()->get(), new ContactMessageReceived($message));
+        $message->notifyAdmins(new ContactMessageReceived($message));
 
         return back();
     }

@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\StoreVisaApplicationRequest;
-use App\Models\User;
 use App\Models\Visa;
 use App\Models\VisaApplication;
 use App\Models\VisaApplicationDocument;
@@ -12,7 +11,6 @@ use App\Notifications\VisaApplicationReceived;
 use App\Notifications\VisaApplicationSubmitted;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Throwable;
@@ -78,7 +76,7 @@ class VisaApplicationController extends Controller
             throw $exception;
         }
 
-        Notification::send(User::query()->admins()->get(), new VisaApplicationReceived($application));
+        $application->notifyAdmins(new VisaApplicationReceived($application));
         $application->notifyTraveler(new VisaApplicationSubmitted($application));
 
         Inertia::flash('success', "Visa application {$application->reference} was sent. Our visa team will check your documents and call you.");
