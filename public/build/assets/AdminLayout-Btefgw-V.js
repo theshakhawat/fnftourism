@@ -1,1 +1,0 @@
-import{n as e,r as t,t as n}from"./PanelShell-DO50VKHU.js";import{t as r}from"./app-CWB1eOlo.js";var i=r();function a({children:r}){return(0,i.jsx)(n,{label:`Administration`,rootLabel:`Admin`,rootHref:`/admin`,navigation:t,accountLinks:e,tone:`dark`,children:r})}export{a as t};

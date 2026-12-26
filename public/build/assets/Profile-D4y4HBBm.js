@@ -1,0 +1,1 @@
+import{t as e}from"./ProfileView-CsysvM9n.js";import{t}from"./UserLayout-2R-So0Pl.js";import{t as n}from"./app-DhnnvG02.js";var r=n();function i(t){return(0,r.jsx)(e,{...t,base:`/dashboard/profile`,description:`Manage your name, email, phone number and photo.`})}i.layout=e=>(0,r.jsx)(t,{children:e});export{i as default};

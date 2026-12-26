@@ -1,1 +1,0 @@
-import{a as e,i as t,t as n}from"./PanelShell-DO50VKHU.js";import{t as r}from"./app-CWB1eOlo.js";var i=r();function a({children:r}){return(0,i.jsx)(n,{label:`My account`,rootLabel:`My Account`,rootHref:`/dashboard`,navigation:e,accountLinks:t,children:r})}export{a as t};

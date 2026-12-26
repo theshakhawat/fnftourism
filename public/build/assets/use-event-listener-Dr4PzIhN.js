@@ -1,0 +1,1 @@
+import{f as e,l as t}from"./app-DhnnvG02.js";import{_t as n}from"./portal-ByunJtJd.js";var r=e(t(),1);function i(e,t,i,a){let o=n(i);(0,r.useEffect)(()=>{e??=window;function n(e){o.current(e)}return e.addEventListener(t,n,a),()=>e.removeEventListener(t,n,a)},[e,t,a])}export{i as t};

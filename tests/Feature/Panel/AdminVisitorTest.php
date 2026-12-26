@@ -85,6 +85,36 @@ class AdminVisitorTest extends TestCase
             ->assertSessionHasErrors('range');
     }
 
+    public function test_admin_can_clear_the_visitor_log(): void
+    {
+        $traveler = User::factory()->create();
+        $visitor = Visitor::factory()->create(['user_id' => $traveler->id]);
+        PageView::factory()->for($visitor)->create();
+        PageView::factory()->create();
+
+        $this->actingAs($this->admin)
+            ->delete(route('admin.visitors.clear'))
+            ->assertRedirect(route('admin.visitors.index'));
+
+        $this->assertDatabaseEmpty('visitors');
+        $this->assertDatabaseEmpty('page_views');
+        $this->assertModelExists($traveler);
+
+        $this->actingAs($this->admin)
+            ->get(route('admin.visitors.index'))
+            ->assertInertia(fn (Assert $page) => $page->where('summary.total', 0)->where('visitors.total', 0));
+    }
+
+    public function test_only_admins_can_clear_the_visitor_log(): void
+    {
+        $visitor = Visitor::factory()->create();
+
+        $this->delete(route('admin.visitors.clear'))->assertRedirect(route('login'));
+        $this->actingAs(User::factory()->create())->delete(route('admin.visitors.clear'))->assertRedirect(route('user.dashboard'));
+
+        $this->assertModelExists($visitor);
+    }
+
     public function test_admin_sees_the_pages_a_visitor_opened(): void
     {
         $visitor = Visitor::factory()->create(['user_agent' => 'Mozilla/5.0 Test']);

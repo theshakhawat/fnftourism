@@ -1,5 +1,6 @@
-import { Head, Link } from '@inertiajs/react';
-import { ChevronRight, Eye, Monitor, Radio, Smartphone, Tablet, UserRound, Users, X } from 'lucide-react';
+import { Head, Link, router } from '@inertiajs/react';
+import { useState } from 'react';
+import { ChevronRight, Eye, Monitor, Radio, Smartphone, Tablet, Trash2, UserRound, Users, X } from 'lucide-react';
 import KpiCard from '@/Components/Admin/KpiCard';
 import RangeFilter from '@/Components/Admin/RangeFilter';
 import ColumnChart from '@/Components/Charts/ColumnChart';
@@ -8,6 +9,7 @@ import DonutChart from '@/Components/Charts/DonutChart';
 import RankedBars from '@/Components/Charts/RankedBars';
 import TrendCard from '@/Components/Charts/TrendCard';
 import { lineSeries } from '@/Components/Charts/palette';
+import ConfirmModal from '@/Components/Panel/ConfirmModal';
 import FilterTabs from '@/Components/Panel/FilterTabs';
 import ListSearch, { cleanQuery } from '@/Components/Panel/ListSearch';
 import PageTitle from '@/Components/Panel/PageTitle';
@@ -94,6 +96,17 @@ function VisitorRow({ visitor }) {
 }
 
 export default function Visitors({ summary, daily, monthly, devices, countries, sources, pages, visitors, filters, ranges }) {
+    const [confirmClear, setConfirmClear] = useState(false);
+    const [clearing, setClearing] = useState(false);
+
+    const clearLog = () => {
+        router.delete('/admin/visitors', {
+            onStart: () => setClearing(true),
+            onSuccess: () => setConfirmClear(false),
+            onFinish: () => setClearing(false),
+        });
+    };
+
     const tabs = [
         { value: '', label: 'All devices' },
         { value: 'mobile', label: 'Mobile' },
@@ -114,13 +127,24 @@ export default function Visitors({ summary, daily, monthly, devices, countries, 
                 title="Visitors"
                 description="People who opened the website: where they are, the device and internet provider they used, and the pages they saw."
                 actions={
-                    <RangeFilter
-                        value={filters.range}
-                        options={ranges}
-                        url="/admin/visitors"
-                        only={['daily', 'devices', 'countries', 'sources', 'pages', 'filters']}
-                        params={cleanQuery(filters, { range: undefined }, DEFAULTS)}
-                    />
+                    <>
+                        <RangeFilter
+                            value={filters.range}
+                            options={ranges}
+                            url="/admin/visitors"
+                            only={['daily', 'devices', 'countries', 'sources', 'pages', 'filters']}
+                            params={cleanQuery(filters, { range: undefined }, DEFAULTS)}
+                        />
+                        {summary?.total > 0 && (
+                            <button
+                                type="button"
+                                onClick={() => setConfirmClear(true)}
+                                className="inline-flex items-center gap-2 rounded-xl border border-red-200 bg-white px-4 py-2 text-sm font-semibold text-red-600 transition-colors hover:bg-red-50"
+                            >
+                                <Trash2 className="size-4" /> Clear log
+                            </button>
+                        )}
+                    </>
                 }
             />
 
@@ -291,6 +315,20 @@ export default function Visitors({ summary, daily, monthly, devices, countries, 
                     </div>
                 )}
             </section>
+
+            <ConfirmModal
+                open={confirmClear}
+                onClose={() => setConfirmClear(false)}
+                onConfirm={clearLog}
+                processing={clearing}
+                title="Clear the visitor log?"
+                confirmLabel="Clear log"
+                processingLabel="Clearing..."
+            >
+                All <span className="font-semibold text-ink">{summary?.total.toLocaleString()}</span> visitors and the pages they opened will be
+                removed permanently, including any hidden by the current filters. The charts and totals start again from zero. Bookings, messages
+                and accounts are not affected.
+            </ConfirmModal>
         </>
     );
 }

@@ -1,0 +1,1 @@
+import{t as e}from"./ProfileView-CsysvM9n.js";import{t}from"./AdminLayout-ByhFHXNV.js";import{t as n}from"./app-DhnnvG02.js";var r=n();function i(t){return(0,r.jsx)(e,{...t,base:`/admin/profile`,description:`Manage the name, email and phone number on your admin account.`})}i.layout=e=>(0,r.jsx)(t,{children:e});export{i as default};

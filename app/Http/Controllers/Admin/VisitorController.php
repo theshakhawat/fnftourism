@@ -7,6 +7,7 @@ use App\Http\Requests\Admin\VisitorFilterRequest;
 use App\Models\PageView;
 use App\Models\Visitor;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Inertia\Inertia;
@@ -82,6 +83,18 @@ class VisitorController extends Controller
                 ])
                 ->all(),
         ]);
+    }
+
+    /**
+     * Delete every visitor. Their page views go with them (cascade), so the statistics start again from zero.
+     */
+    public function clear(): RedirectResponse
+    {
+        Visitor::query()->delete();
+
+        Inertia::flash('success', 'Visitor log cleared. New visits are counted from now on.');
+
+        return to_route('admin.visitors.index');
     }
 
     /**

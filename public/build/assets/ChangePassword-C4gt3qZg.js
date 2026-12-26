@@ -1,0 +1,1 @@
+import{t as e}from"./ChangePasswordView-BID7fdxV.js";import{t}from"./UserLayout-2R-So0Pl.js";import{t as n}from"./app-DhnnvG02.js";var r=n();function i(){return(0,r.jsx)(e,{action:`/dashboard/password`})}i.layout=e=>(0,r.jsx)(t,{children:e});export{i as default};

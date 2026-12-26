@@ -1,0 +1,1 @@
+import{n as e}from"./Logo-BXuziLso.js";import{n as t,t as n}from"./styles-eK5ZxaWf.js";import{t as r}from"./app-DhnnvG02.js";var i=r();function a({error:r,className:a,rows:o=5,...s}){return(0,i.jsx)(`textarea`,{rows:o,"aria-invalid":r?!0:void 0,className:e(n,t(r),`resize-y`,a),...s})}export{a as t};

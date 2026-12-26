@@ -176,6 +176,7 @@ Route::middleware(['auth', 'role:admin'])
         Route::resource('subscribers', AdminNewsletterSubscriberController::class)->only(['index', 'store', 'destroy']);
         Route::resource('travelers', AdminTravelerController::class)->only(['index', 'show', 'store', 'update', 'destroy']);
         Route::get('/visitors', [AdminVisitorController::class, 'index'])->name('visitors.index');
+        Route::delete('/visitors', [AdminVisitorController::class, 'clear'])->name('visitors.clear');
         Route::get('/visitors/{visitor}', [AdminVisitorController::class, 'show'])->name('visitors.show');
         Route::get('/bookings/export', [AdminBookingController::class, 'export'])->name('bookings.export');
         Route::resource('bookings.notes', AdminBookingNoteController::class)->only(['store', 'destroy'])->scoped();
