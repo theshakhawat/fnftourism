@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Models\Visitor;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class VisitorTrackingTest extends TestCase
@@ -61,6 +62,48 @@ class VisitorTrackingTest extends TestCase
         $this->assertNotNull($visitor->located_at);
         $this->assertSame(1, PageView::query()->count());
         Http::assertSent(fn ($request) => $request->url() === 'https://ipwho.is/103.4.145.2');
+    }
+
+    /**
+     * @return array<string, array{string, string|null, string|null, string}>
+     */
+    public static function proxiedRequests(): array
+    {
+        return [
+            'Cloudflare, then the local proxy' => ['127.0.0.1', '103.4.145.2, 172.68.10.5', '103.4.145.2', '103.4.145.2'],
+            'local proxy only passes Cloudflare\'s address' => ['127.0.0.1', '172.68.10.5', '103.4.145.2', '103.4.145.2'],
+            'local proxy passes no address' => ['127.0.0.1', null, '103.4.145.2', '103.4.145.2'],
+            'visitor\'s address was already restored' => ['127.0.0.1', '103.4.145.2', '103.4.145.2', '103.4.145.2'],
+            'Cloudflare straight to the app' => ['172.68.10.5', '103.4.145.2', '103.4.145.2', '103.4.145.2'],
+            'visitor on IPv6' => ['127.0.0.1', '2606:4700::1', '2400:c600:1::5', '2400:c600:1::5'],
+            'made-up address in front of the real one' => ['127.0.0.1', '8.8.8.8, 103.4.145.2, 172.68.10.5', '103.4.145.2', '103.4.145.2'],
+            'made-up header sent around Cloudflare' => ['127.0.0.1', '8.8.8.8, 45.10.20.30', '8.8.8.8', '45.10.20.30'],
+            'made-up headers without any proxy' => ['45.10.20.30', '8.8.8.8', '8.8.8.8', '45.10.20.30'],
+            'no proxy headers' => ['45.10.20.30', null, null, '45.10.20.30'],
+        ];
+    }
+
+    #[DataProvider('proxiedRequests')]
+    public function test_the_visitors_own_address_is_saved_behind_proxies(string $remote, ?string $forwarded, ?string $cloudflare, string $expected): void
+    {
+        $this->withServerVariables(['REMOTE_ADDR' => $remote])
+            ->withHeaders(array_filter([
+                'User-Agent' => self::CHROME_ON_ANDROID,
+                'X-Forwarded-For' => $forwarded,
+                'CF-Connecting-IP' => $cloudflare,
+            ]))
+            ->get('/about')
+            ->assertOk();
+
+        $this->assertSame($expected, Visitor::query()->sole()->ip);
+    }
+
+    public function test_a_forwarded_host_name_is_not_trusted(): void
+    {
+        $this->withServerVariables(['REMOTE_ADDR' => '127.0.0.1'])
+            ->withHeaders(['X-Forwarded-Host' => 'evil.test'])
+            ->get('/about')
+            ->assertDontSee('evil.test');
     }
 
     public function test_a_returning_visitor_is_recognised_and_not_looked_up_again(): void

@@ -4,6 +4,7 @@ use App\Http\Middleware\ApplySiteSettings;
 use App\Http\Middleware\EnsureUserHasRole;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\TrackVisitor;
+use App\Http\Middleware\UseVisitorIpFromCloudflare;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -18,6 +19,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Only the visitor's address is taken from the proxies, never the host name.
+        $middleware->prepend(UseVisitorIpFromCloudflare::class);
+        $middleware->trustProxies(at: UseVisitorIpFromCloudflare::trustedProxies(), headers: Request::HEADER_X_FORWARDED_FOR);
+
         $middleware->web(append: [
             ApplySiteSettings::class,
             HandleInertiaRequests::class,
