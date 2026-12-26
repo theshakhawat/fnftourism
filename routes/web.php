@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\BlogCommentController as AdminBlogCommentControll
 use App\Http\Controllers\Admin\BlogImageController as AdminBlogImageController;
 use App\Http\Controllers\Admin\BlogPostController as AdminBlogPostController;
 use App\Http\Controllers\Admin\BookingController as AdminBookingController;
+use App\Http\Controllers\Admin\BookingNoteController as AdminBookingNoteController;
 use App\Http\Controllers\Admin\ContactMessageController as AdminContactMessageController;
 use App\Http\Controllers\Admin\ContactSettingsController as AdminContactSettingsController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
@@ -47,6 +48,8 @@ use App\Http\Controllers\Frontend\VisaController;
 use App\Http\Controllers\User\BookingController as UserBookingController;
 use App\Http\Controllers\User\DashboardController as UserDashboardController;
 use App\Http\Controllers\User\NotificationController as UserNotificationController;
+use App\Http\Controllers\User\PasswordController as UserPasswordController;
+use App\Http\Controllers\User\ProfileController as UserProfileController;
 use App\Http\Controllers\User\VisaApplicationController as UserVisaApplicationController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
@@ -107,6 +110,7 @@ Route::middleware(['auth', 'role:user'])
         Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('dashboard');
         Route::get('/dashboard/bookings', [UserBookingController::class, 'index'])->name('bookings.index');
         Route::get('/dashboard/bookings/{booking:reference}', [UserBookingController::class, 'show'])->name('bookings.show');
+        Route::post('/dashboard/bookings/{booking:reference}/cancel', [UserBookingController::class, 'cancel'])->name('bookings.cancel');
         Route::get('/dashboard/visa-applications', [UserVisaApplicationController::class, 'index'])->name('visa-applications.index');
         Route::get('/dashboard/visa-applications/{visaApplication:reference}', [UserVisaApplicationController::class, 'show'])->name('visa-applications.show');
         Route::get('/dashboard/notifications', [UserNotificationController::class, 'index'])->name('notifications.index');
@@ -114,6 +118,15 @@ Route::middleware(['auth', 'role:user'])
             ->name('notifications.read-all');
         Route::get('/dashboard/notifications/{notification}', [UserNotificationController::class, 'show'])
             ->name('notifications.show');
+
+        Route::get('/dashboard/profile', [UserProfileController::class, 'edit'])->name('profile.edit');
+        Route::patch('/dashboard/profile', [UserProfileController::class, 'update'])->name('profile.update');
+        Route::post('/dashboard/profile/avatar', [AdminProfileAvatarController::class, 'update'])->name('profile.avatar.update');
+        Route::delete('/dashboard/profile/avatar', [AdminProfileAvatarController::class, 'destroy'])->name('profile.avatar.destroy');
+        Route::get('/dashboard/password', [UserPasswordController::class, 'edit'])->name('password.edit');
+        Route::put('/dashboard/password', [UserPasswordController::class, 'update'])
+            ->middleware('throttle:6,1')
+            ->name('password.update');
     });
 
 /*
@@ -164,6 +177,8 @@ Route::middleware(['auth', 'role:admin'])
         Route::resource('travelers', AdminTravelerController::class)->only(['index', 'show', 'store', 'update', 'destroy']);
         Route::get('/visitors', [AdminVisitorController::class, 'index'])->name('visitors.index');
         Route::get('/visitors/{visitor}', [AdminVisitorController::class, 'show'])->name('visitors.show');
+        Route::get('/bookings/export', [AdminBookingController::class, 'export'])->name('bookings.export');
+        Route::resource('bookings.notes', AdminBookingNoteController::class)->only(['store', 'destroy'])->scoped();
         Route::resource('bookings', AdminBookingController::class)
             ->only(['index', 'show', 'update', 'destroy']);
         Route::get('visa-applications/{visaApplication}/documents/{document}', [AdminVisaApplicationController::class, 'document'])

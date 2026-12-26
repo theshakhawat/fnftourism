@@ -9,9 +9,9 @@ use App\Models\ContactMessage;
 use App\Models\Destination;
 use App\Models\TourPackage;
 use App\Models\User;
+use App\Notifications\BookingPlaced;
 use App\Notifications\BookingRequested;
 use App\Notifications\ContactMessageReceived;
-use App\Notifications\TravelerAccountCreated;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -156,8 +156,38 @@ class PackageDetailsPageTest extends TestCase
         $this->assertSame(10000, $booking->child_unit_price);
         $this->assertSame(14500 * 2 + 10000, $booking->estimated_total, 'Adults and children pay their own price, infants travel free.');
 
-        Notification::assertSentTo($admin, BookingRequested::class);
-        Notification::assertNotSentTo($traveler, TravelerAccountCreated::class);
+        Notification::assertSentTo($admin, BookingRequested::class, function (BookingRequested $notification, array $channels) use ($admin, $booking): bool {
+            $mail = $notification->toMail($admin);
+
+            return $channels === ['database', 'mail']
+                && str_contains($mail->subject, $booking->reference)
+                && $mail->replyTo === [['tanvir@example.com', 'Tanvir Ahmed']]
+                && str_contains((string) $mail->render(), '01911000111');
+        });
+        Notification::assertSentTo($traveler, BookingPlaced::class, function (BookingPlaced $notification, array $channels) use ($traveler): bool {
+            return $channels === ['database', 'mail']
+                && str_contains((string) $notification->toMail($traveler)->render(), 'not confirmed yet');
+        });
+    }
+
+    public function test_a_second_open_request_for_the_same_tour_is_refused(): void
+    {
+        $traveler = User::factory()->create();
+        $first = Booking::factory()->for($this->tourPackage)->create(['user_id' => $traveler->id, 'status' => BookingStatus::Contacted]);
+        Booking::factory()->for($this->tourPackage)->create();
+
+        $this->actingAs($traveler)
+            ->post(route('packages.bookings.store', $this->tourPackage), $this->bookingPayload())
+            ->assertSessionHasErrors('account');
+        $this->assertSame(1, $traveler->bookings()->count());
+
+        $this->post(route('packages.bookings.store', TourPackage::factory()->create(['max_children' => 2, 'max_infants' => 1])), $this->bookingPayload())
+            ->assertSessionHasNoErrors();
+
+        $first->update(['status' => BookingStatus::Cancelled]);
+        $this->post(route('packages.bookings.store', $this->tourPackage), $this->bookingPayload())
+            ->assertSessionHasNoErrors();
+        $this->assertSame(3, $traveler->bookings()->count());
     }
 
     public function test_guest_can_log_in_later_with_the_password_chosen_while_booking(): void

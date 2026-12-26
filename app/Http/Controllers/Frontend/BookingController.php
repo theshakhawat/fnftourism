@@ -6,11 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\StoreBookingRequest;
 use App\Models\Booking;
 use App\Models\TourPackage;
-use App\Models\User;
 use App\Notifications\BookingPlaced;
 use App\Notifications\BookingRequested;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Notification;
 use Inertia\Inertia;
 
 class BookingController extends Controller
@@ -36,7 +34,7 @@ class BookingController extends Controller
             'ip_address' => $request->ip(),
         ]);
 
-        Notification::send(User::query()->admins()->get(), new BookingRequested($booking));
+        $booking->notifyAdmins(new BookingRequested($booking));
         $booking->notifyTraveler(new BookingPlaced($booking));
 
         Inertia::flash('success', "Booking request {$booking->reference} was sent. Our team will contact you to confirm it.");

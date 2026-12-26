@@ -3,7 +3,18 @@ import Modal from '@/Components/Panel/Modal';
 import SubmitButton from '@/Components/Form/SubmitButton';
 
 /** "Are you sure?" dialog for destructive actions. */
-export default function ConfirmModal({ open, onClose, onConfirm, processing = false, title, confirmLabel = 'Delete', children }) {
+export default function ConfirmModal({
+    open,
+    onClose,
+    onConfirm,
+    processing = false,
+    title,
+    confirmLabel = 'Delete',
+    processingLabel = 'Deleting...',
+    cancelLabel = 'Cancel',
+    icon = Trash2,
+    children,
+}) {
     return (
         <Modal
             open={open}
@@ -18,14 +29,14 @@ export default function ConfirmModal({ open, onClose, onConfirm, processing = fa
                         disabled={processing}
                         className="rounded-xl px-4 py-2.5 text-sm font-semibold text-gray-600 transition-colors hover:bg-gray-100"
                     >
-                        Cancel
+                        {cancelLabel}
                     </button>
                     <SubmitButton
                         type="button"
                         onClick={onConfirm}
                         processing={processing}
-                        processingLabel="Deleting..."
-                        icon={Trash2}
+                        processingLabel={processingLabel}
+                        icon={icon}
                         className="w-auto bg-red-600 px-5 py-2.5 hover:bg-red-700 focus-visible:outline-red-600"
                     >
                         {confirmLabel}

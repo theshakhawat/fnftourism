@@ -47,7 +47,16 @@ export default function Dashboard({ account, recentBookings, recommendedPackages
             </div>
 
             <div className="mt-8 grid gap-8 xl:grid-cols-3">
-                <PanelCard title="Account Details" className="xl:col-span-1" bodyClassName="p-0 sm:p-0">
+                <PanelCard
+                    title="Account Details"
+                    className="xl:col-span-1"
+                    action={
+                        <Link href="/dashboard/profile" className="text-xs font-semibold text-brand-700 hover:underline">
+                            Edit
+                        </Link>
+                    }
+                    bodyClassName="p-0 sm:p-0"
+                >
                     <dl className="divide-y divide-gray-100">
                         {details.map(({ icon: Icon, label, value }) => (
                             <div key={label} className="flex items-center gap-3.5 px-5 py-4 sm:px-6">

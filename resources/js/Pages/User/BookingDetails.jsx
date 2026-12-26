@@ -1,12 +1,15 @@
-import { Head, Link } from '@inertiajs/react';
-import { ArrowLeft, CalendarDays, ExternalLink } from 'lucide-react';
+import { useState } from 'react';
+import { Head, Link, router } from '@inertiajs/react';
+import { ArrowLeft, CalendarDays, ExternalLink, XCircle } from 'lucide-react';
 import BookingStatusBadge from '@/Components/Admin/BookingStatusBadge';
+import ConfirmModal from '@/Components/Panel/ConfirmModal';
 import PanelCard from '@/Components/Panel/PanelCard';
 import UserLayout from '@/Layouts/UserLayout';
 import { formatPrice } from '@/Utils/format';
 
 const nextSteps = {
     pending: 'We received your booking request. It is not confirmed yet: our team will check availability and contact you.',
+    contacted: 'Our team has contacted you about this request. It will be confirmed once everything is agreed.',
     confirmed: 'Your booking is confirmed. Our team will contact you with the trip plan before your travel date.',
     cancelled: 'This booking was cancelled. Contact us if you did not expect this.',
 };
@@ -16,6 +19,22 @@ function plural(count, one, many) {
 }
 
 export default function BookingDetails({ booking }) {
+    const [confirmCancel, setConfirmCancel] = useState(false);
+    const [cancelling, setCancelling] = useState(false);
+
+    function cancel() {
+        router.post(
+            `/dashboard/bookings/${booking.reference}/cancel`,
+            {},
+            {
+                preserveScroll: true,
+                onStart: () => setCancelling(true),
+                onSuccess: () => setConfirmCancel(false),
+                onFinish: () => setCancelling(false),
+            },
+        );
+    }
+
     return (
         <>
             <Head title={`Booking ${booking.reference}`} />
@@ -94,9 +113,35 @@ export default function BookingDetails({ booking }) {
 
                     <PanelCard title="What happens next">
                         <p className="text-sm text-gray-600">{nextSteps[booking.status]}</p>
+                        {booking.can_cancel && (
+                            <button
+                                type="button"
+                                onClick={() => setConfirmCancel(true)}
+                                className="mt-4 inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-red-600 shadow-xs transition-colors hover:bg-red-50"
+                            >
+                                <XCircle className="size-4" /> Cancel request
+                            </button>
+                        )}
                     </PanelCard>
                 </div>
             </div>
+
+            <ConfirmModal
+                open={confirmCancel}
+                onClose={() => setConfirmCancel(false)}
+                onConfirm={cancel}
+                processing={cancelling}
+                title="Cancel this request?"
+                confirmLabel="Cancel request"
+                processingLabel="Cancelling..."
+                cancelLabel="Keep request"
+                icon={XCircle}
+            >
+                <p>
+                    Your request for <span className="font-semibold text-ink">{booking.package}</span> will be cancelled and our team will
+                    be told. You can send a new one any time.
+                </p>
+            </ConfirmModal>
         </>
     );
 }

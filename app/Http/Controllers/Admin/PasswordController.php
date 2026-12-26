@@ -11,15 +11,25 @@ use Inertia\Response;
 class PasswordController extends Controller
 {
     /**
+     * The Inertia page with the form.
+     */
+    protected string $page = 'Admin/ChangePassword';
+
+    /**
+     * Route of the form, opened again after saving.
+     */
+    protected string $editRoute = 'admin.password.edit';
+
+    /**
      * Show the change-password form.
      */
     public function edit(): Response
     {
-        return Inertia::render('Admin/ChangePassword');
+        return Inertia::render($this->page);
     }
 
     /**
-     * Replace the admin's password after checking the current one.
+     * Replace the user's password after checking the current one.
      */
     public function update(UpdatePasswordRequest $request): RedirectResponse
     {
@@ -29,6 +39,6 @@ class PasswordController extends Controller
 
         Inertia::flash('success', 'Your password has been changed.');
 
-        return to_route('admin.password.edit');
+        return to_route($this->editRoute);
     }
 }

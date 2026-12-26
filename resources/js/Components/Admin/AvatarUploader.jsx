@@ -7,9 +7,9 @@ const MAX_BYTES = 2 * 1024 * 1024;
 const ACCEPTED = ['image/jpeg', 'image/png', 'image/webp'];
 
 /**
- * Large profile photo with "change" and "remove" actions. Uploads as soon as a file is picked.
+ * Large profile photo with "change" and "remove" actions. Uploads to `url` as soon as a file is picked.
  */
-export default function AvatarUploader({ name, src }) {
+export default function AvatarUploader({ name, src, url }) {
     const inputRef = useRef(null);
     const [processing, setProcessing] = useState(null);
     const [error, setError] = useState(null);
@@ -37,12 +37,12 @@ export default function AvatarUploader({ name, src }) {
         }
 
         setProcessing('upload');
-        router.post('/admin/profile/avatar', { avatar: file }, { ...visitOptions, forceFormData: true });
+        router.post(url, { avatar: file }, { ...visitOptions, forceFormData: true });
     }
 
     function remove() {
         setProcessing('remove');
-        router.delete('/admin/profile/avatar', visitOptions);
+        router.delete(url, visitOptions);
     }
 
     return (

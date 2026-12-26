@@ -2,6 +2,7 @@ import { cn } from '@/Utils/format';
 
 const tones = {
     pending: 'bg-white text-brand-700 ring-brand-300',
+    contacted: 'bg-brand-50 text-brand-800 ring-brand-200',
     confirmed: 'bg-brand-600 text-white ring-brand-600',
     cancelled: 'bg-gray-100 text-gray-500 ring-gray-200',
 };

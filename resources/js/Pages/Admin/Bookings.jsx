@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Head, Link, router } from '@inertiajs/react';
-import { CalendarCheck, CalendarDays, ChevronRight, Search, Users, X } from 'lucide-react';
+import { CalendarCheck, CalendarDays, ChevronRight, Download, Search, Users, X } from 'lucide-react';
 import BookingStatusBadge from '@/Components/Admin/BookingStatusBadge';
 import Avatar from '@/Components/Panel/Avatar';
 import FilterTabs from '@/Components/Panel/FilterTabs';
@@ -67,6 +67,7 @@ export default function Bookings({ bookings, filters, counts }) {
     const tabs = [
         { value: 'all', label: 'All', count: counts.all },
         { value: 'pending', label: 'Pending', count: counts.pending },
+        { value: 'contacted', label: 'Contacted', count: counts.contacted },
         { value: 'confirmed', label: 'Confirmed', count: counts.confirmed },
         { value: 'cancelled', label: 'Cancelled', count: counts.cancelled },
     ].map((tab) => ({ ...tab, href: `/admin/bookings?${new URLSearchParams(query(filters, { status: tab.value }))}` }));
@@ -79,7 +80,20 @@ export default function Bookings({ bookings, filters, counts }) {
 
             <PageTitle
                 title="Bookings"
-                description="Booking requests from the tour package pages. Call or email the traveler, then confirm or cancel."
+                description="Booking requests from the tour package pages. Contact the traveler, then confirm or cancel."
+                actions={
+                    <a
+                        href={`/admin/bookings/export?${new URLSearchParams(query(filters, {}))}`}
+                        className={cn(
+                            'inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-ink shadow-xs transition-colors hover:bg-gray-50',
+                            bookings.total === 0 && 'pointer-events-none opacity-50',
+                        )}
+                        aria-disabled={bookings.total === 0}
+                        title="Downloads the list shown below (current tab and search)"
+                    >
+                        <Download className="size-4" /> Export to Excel
+                    </a>
+                }
             />
 
             <section className="rounded-2xl border border-gray-200/80 bg-white shadow-xs">

@@ -7,7 +7,7 @@ use App\Models\TourPackage;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
-use Illuminate\Validation\Rules\Password;
+use Illuminate\Validation\Validator;
 
 /**
  * Booking a tour. Guests get a traveler account made from their details and the
@@ -20,7 +20,9 @@ class StoreBookingRequest extends FormRequest
      */
     public const int MAX_ADULTS = 30;
 
-    use IdentifiesTraveler;
+    use IdentifiesTraveler {
+        after as accountChecks;
+    }
 
     /**
      * Anyone can book a tour; a guest gets an account.
@@ -58,10 +60,31 @@ class StoreBookingRequest extends FormRequest
             'children' => ['required', 'integer', 'min:0', 'max:'.$this->tourPackage()->max_children],
             'infants' => ['required', 'integer', 'min:0', 'max:'.$this->tourPackage()->max_infants],
             ...$this->travelerRules(),
-            ...($this->user() === null ? ['password' => ['required', 'string', Password::defaults()]] : []),
             'note' => ['nullable', 'string', 'max:1000'],
             // Honeypot: real visitors never see or fill this field.
             'website' => ['prohibited'],
+        ];
+    }
+
+    /**
+     * One open request per tour: a second one only gives the team the same call to make twice.
+     *
+     * @return array<int, callable>
+     */
+    public function after(): array
+    {
+        return [
+            ...$this->accountChecks(),
+            function (Validator $validator): void {
+                $reference = $this->user()?->bookings()
+                    ->open()
+                    ->whereBelongsTo($this->tourPackage())
+                    ->value('reference');
+
+                if ($reference !== null) {
+                    $validator->errors()->add('account', "You already sent a request for this tour ({$reference}). Our team will contact you about it. You can see or cancel it in your dashboard.");
+                }
+            },
         ];
     }
 
@@ -101,7 +124,6 @@ class StoreBookingRequest extends FormRequest
             'children.max' => $this->limitMessage($this->tourPackage()->max_children, 'child', 'This tour is for adults only.'),
             'infants.max' => $this->limitMessage($this->tourPackage()->max_infants, 'infant', 'Infants cannot join this tour.'),
             'phone.required' => 'We need a phone number to confirm your booking.',
-            'password.required' => 'Choose a password for your account.',
         ];
     }
 }

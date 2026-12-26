@@ -7,10 +7,10 @@ use App\Models\Setting;
 use App\Models\User;
 use App\Models\Visa;
 use App\Models\VisaApplication;
-use App\Notifications\TravelerAccountCreated;
 use App\Notifications\VisaApplicationReceived;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -125,6 +125,7 @@ class VisaPageTest extends TestCase
             'name' => 'Karim Uddin',
             'email' => 'karim@example.com',
             'phone' => '01711111111',
+            'password' => 'bangkok-trip-2027',
             'travelers' => $travelers,
             'companions' => array_map(fn (int $number): array => [
                 'name' => "Companion {$number}",
@@ -221,7 +222,17 @@ class VisaPageTest extends TestCase
         $this->assertAuthenticatedAs($traveler);
         $this->assertSame($traveler->id, $application->user_id);
         $this->assertSame(15000, $application->total_amount);
-        Notification::assertSentTo($traveler, TravelerAccountCreated::class);
+        $this->assertTrue(Hash::check('bangkok-trip-2027', $traveler->password));
+    }
+
+    public function test_guest_applying_must_choose_a_password(): void
+    {
+        $visa = Visa::factory()->create(['requirements' => []]);
+
+        $this->post(route('visas.applications.store', $visa), $this->application(['password' => '']))
+            ->assertSessionHasErrors('password');
+
+        $this->assertGuest();
     }
 
     public function test_guest_whose_email_has_an_account_must_log_in_to_apply(): void

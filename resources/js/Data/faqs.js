@@ -13,7 +13,7 @@ export const contactFaqs = [
     },
     {
         question: 'What payment methods do you accept?',
-        answer: 'You can pay by bank transfer, bKash, Nagad, card or cash at our office. A booking is confirmed after the advance payment.',
+        answer: 'You do not pay anything online to send a booking request. Our team will contact you to confirm it and explain how to pay: bank transfer, bKash, Nagad, card or cash at our office.',
     },
     {
         question: 'How quickly will you reply to my message?',

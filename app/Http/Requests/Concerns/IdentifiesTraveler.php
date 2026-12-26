@@ -3,27 +3,22 @@
 namespace App\Http\Requests\Concerns;
 
 use App\Models\User;
-use App\Notifications\TravelerAccountCreated;
 use App\Rules\BangladeshiPhone;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\Validator;
-use Throwable;
 
 /**
  * For forms that need a traveler account (booking a tour, applying for a visa).
  * Signed-in travelers use their own account; guests get one made from the name,
- * email and phone they type and are signed in, unless the email already has an account.
- * A form that also asks for a password gives the account that password; otherwise the
- * traveler is emailed a link to choose one.
+ * email, phone and password they type and are signed in, unless the email already has an account.
  */
 trait IdentifiesTraveler
 {
     /**
-     * Rules for the traveler's name, email and phone.
+     * Rules for the traveler's name, email and phone, and a guest's new password.
      *
      * @return array<string, ValidationRule|array<mixed>|string>
      */
@@ -36,6 +31,7 @@ trait IdentifiesTraveler
                 ...($this->user() === null ? [Rule::unique(User::class, 'email')] : []),
             ],
             'phone' => ['required', 'string', new BangladeshiPhone],
+            ...($this->user() === null ? ['password' => ['required', 'string', Password::defaults()]] : []),
         ];
     }
 
@@ -46,6 +42,7 @@ trait IdentifiesTraveler
     {
         return [
             'email.unique' => 'This email already has an account. Please log in to continue.',
+            'password.required' => 'Choose a password for your account.',
         ];
     }
 
@@ -77,7 +74,6 @@ trait IdentifiesTraveler
 
     /**
      * The signed-in traveler, or a new account for the guest, signed in straight away.
-     * Without a password from the form, the new traveler is emailed a link to choose one.
      */
     public function traveler(): User
     {
@@ -85,30 +81,15 @@ trait IdentifiesTraveler
             return $this->user();
         }
 
-        $password = $this->validated('password');
-
         $user = User::create([
             'name' => $this->validated('name'),
             'email' => $this->validated('email'),
             'phone' => $this->validated('phone'),
-            'password' => $password ?? Str::password(32),
+            'password' => $this->validated('password'),
         ]);
 
         Auth::login($user);
         $this->session()->regenerate();
-
-        if ($password !== null) {
-            return $user;
-        }
-
-        // Sent after the response, so a slow or broken mail server never holds up the application.
-        defer(function () use ($user): void {
-            try {
-                $user->notify(new TravelerAccountCreated);
-            } catch (Throwable $exception) {
-                Log::warning('Welcome email for a new traveler account could not be sent', ['user_id' => $user->id, 'error' => $exception->getMessage()]);
-            }
-        });
 
         return $user;
     }

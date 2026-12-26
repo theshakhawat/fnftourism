@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\BookingStatus;
 use App\Models\Concerns\NotifiesPeople;
+use App\Notifications\BookingCancelledByTraveler;
 use App\Notifications\BookingStatusChanged;
 use Database\Factories\BookingFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -12,6 +13,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
 /**
@@ -67,6 +69,46 @@ class Booking extends Model
     }
 
     /**
+     * The team's follow-up notes, newest first.
+     *
+     * @return HasMany<BookingNote, $this>
+     */
+    public function notes(): HasMany
+    {
+        return $this->hasMany(BookingNote::class)->latest()->latest('id');
+    }
+
+    /**
+     * Whether the team has not decided on this request yet.
+     */
+    public function isOpen(): bool
+    {
+        return in_array($this->status, BookingStatus::open(), true);
+    }
+
+    /**
+     * Cancel the request for the traveler and tell the admins. False when the team
+     * has already confirmed or cancelled it, even a moment ago.
+     */
+    public function cancelByTraveler(): bool
+    {
+        $cancelled = static::query()
+            ->whereKey($this->id)
+            ->open()
+            ->update(['status' => BookingStatus::Cancelled]);
+
+        $this->refresh();
+
+        if ($cancelled === 0) {
+            return false;
+        }
+
+        $this->notifyAdmins(new BookingCancelledByTraveler($this));
+
+        return true;
+    }
+
+    /**
      * Move the booking to a new status. When it becomes confirmed or cancelled,
      * the traveler is told in their panel and by email.
      */
@@ -76,7 +118,7 @@ class Booking extends Model
 
         $this->update(['status' => $status]);
 
-        if ($status !== $previous && $status !== BookingStatus::Pending) {
+        if ($status !== $previous && ! in_array($status, BookingStatus::open(), true)) {
             $this->notifyTraveler(new BookingStatusChanged($this));
         }
     }
@@ -93,6 +135,15 @@ class Booking extends Model
     protected function pending(Builder $query): void
     {
         $query->where('status', BookingStatus::Pending);
+    }
+
+    /**
+     * Requests the team has not decided on yet.
+     */
+    #[Scope]
+    protected function open(Builder $query): void
+    {
+        $query->whereIn('status', BookingStatus::open());
     }
 
     /**

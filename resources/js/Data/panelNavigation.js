@@ -44,6 +44,8 @@ export const userNavigation = [
             { label: 'My Bookings', href: '/dashboard/bookings', icon: CalendarCheck },
             { label: 'Visa Applications', href: '/dashboard/visa-applications', icon: FileCheck2 },
             { label: 'Notifications', href: '/dashboard/notifications', icon: Bell, badge: 'unread' },
+            { label: 'My Profile', href: '/dashboard/profile', icon: UserRound },
+            { label: 'Change Password', href: '/dashboard/password', icon: KeyRound },
             { label: 'Explore Packages', href: '/packages', icon: Compass },
             { label: 'Help & Support', href: '/contact', icon: LifeBuoy },
         ],
@@ -113,6 +115,12 @@ export const adminNavigation = [
             { label: 'Change Password', href: '/admin/password', icon: KeyRound },
         ],
     },
+];
+
+/** Links in the traveler top-bar account dropdown (log out is always added last). */
+export const userAccountLinks = [
+    { label: 'My Profile', href: '/dashboard/profile', icon: UserRound },
+    { label: 'Change Password', href: '/dashboard/password', icon: KeyRound },
 ];
 
 /** Links in the admin top-bar account dropdown (log out is always added last). */

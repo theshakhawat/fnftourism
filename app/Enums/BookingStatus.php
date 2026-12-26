@@ -5,6 +5,7 @@ namespace App\Enums;
 enum BookingStatus: string
 {
     case Pending = 'pending';
+    case Contacted = 'contacted';
     case Confirmed = 'confirmed';
     case Cancelled = 'cancelled';
 
@@ -12,9 +13,20 @@ enum BookingStatus: string
     {
         return match ($this) {
             self::Pending => 'Pending',
+            self::Contacted => 'Contacted',
             self::Confirmed => 'Confirmed',
             self::Cancelled => 'Cancelled',
         };
+    }
+
+    /**
+     * Statuses of a request the team has not decided on yet.
+     *
+     * @return array<int, self>
+     */
+    public static function open(): array
+    {
+        return [self::Pending, self::Contacted];
     }
 
     /**

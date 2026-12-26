@@ -23,6 +23,7 @@ import FormField from "@/Components/Form/FormField";
 import SubmitButton from "@/Components/Form/SubmitButton";
 import TextArea from "@/Components/Form/TextArea";
 import TextInput from "@/Components/Form/TextInput";
+import PasswordInput from "@/Components/Form/PasswordInput";
 import PhoneInput from "@/Components/Form/PhoneInput";
 import FrontendLayout from "@/Layouts/FrontendLayout";
 import { cn, formatPrice, todayIso } from "@/Utils/format";
@@ -332,6 +333,24 @@ function TravelerCard({
                             </Link>
                         )}
                 </FormField>
+                {isApplicant && !traveler && (
+                    <FormField
+                        label="Password"
+                        htmlFor={id("password")}
+                        required
+                        hint="At least 8 characters. Use it to log in later."
+                        error={errors.password}
+                        className="sm:col-span-2"
+                    >
+                        <PasswordInput
+                            id={id("password")}
+                            name="password"
+                            autoComplete="new-password"
+                            placeholder="Create a password"
+                            error={errors.password}
+                        />
+                    </FormField>
+                )}
             </div>
 
             {documents.length > 0 && (

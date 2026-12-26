@@ -12,13 +12,23 @@ use Inertia\Response;
 class ProfileController extends Controller
 {
     /**
-     * Show the signed-in admin's profile form.
+     * The Inertia page with the form.
+     */
+    protected string $page = 'Admin/Profile';
+
+    /**
+     * Route of the form, opened again after saving.
+     */
+    protected string $editRoute = 'admin.profile.edit';
+
+    /**
+     * Show the signed-in user's profile form.
      */
     public function edit(Request $request): Response
     {
         $user = $request->user();
 
-        return Inertia::render('Admin/Profile', [
+        return Inertia::render($this->page, [
             'profile' => [
                 'name' => $user->name,
                 'email' => $user->email,
@@ -32,7 +42,7 @@ class ProfileController extends Controller
     }
 
     /**
-     * Save the admin's name, email and phone.
+     * Save the user's name, email and phone.
      */
     public function update(UpdateProfileRequest $request): RedirectResponse
     {
@@ -48,6 +58,6 @@ class ProfileController extends Controller
 
         Inertia::flash('success', 'Your profile has been updated.');
 
-        return to_route('admin.profile.edit');
+        return to_route($this->editRoute);
     }
 }

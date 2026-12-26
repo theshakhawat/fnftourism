@@ -4,6 +4,7 @@ namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -47,9 +48,26 @@ class BookingController extends Controller
                 'note' => $booking->note,
                 'status' => $booking->status->value,
                 'status_label' => $booking->status->label(),
+                'can_cancel' => $booking->isOpen(),
                 'booked_at' => $booking->created_at->format('j M Y, g:i A'),
             ],
         ]);
+    }
+
+    /**
+     * Cancel a request the team has not confirmed yet.
+     */
+    public function cancel(Request $request, Booking $booking): RedirectResponse
+    {
+        $this->ensureOwnedBy($request, $booking);
+
+        if ($booking->cancelByTraveler()) {
+            Inertia::flash('success', "Booking request {$booking->reference} was cancelled.");
+        } else {
+            Inertia::flash('error', 'This booking can no longer be cancelled here. Please contact us.');
+        }
+
+        return to_route('user.bookings.show', $booking);
     }
 
     /**

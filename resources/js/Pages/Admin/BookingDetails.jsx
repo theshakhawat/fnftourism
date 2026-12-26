@@ -8,14 +8,17 @@ import {
     ExternalLink,
     Globe,
     Mail,
+    MessageCircle,
     Package,
     Pencil,
     Phone,
+    PhoneCall,
     RotateCcw,
     Trash2,
     Users,
     XCircle,
 } from 'lucide-react';
+import BookingNotes from '@/Components/Admin/BookingNotes';
 import BookingStatusBadge from '@/Components/Admin/BookingStatusBadge';
 import Avatar from '@/Components/Panel/Avatar';
 import ConfirmModal from '@/Components/Panel/ConfirmModal';
@@ -46,13 +49,17 @@ function Figure({ label, value }) {
     );
 }
 
-export default function BookingDetails({ booking }) {
+export default function BookingDetails({ booking, notes }) {
     const [confirmDelete, setConfirmDelete] = useState(false);
     const [deleting, setDeleting] = useState(false);
     const [updating, setUpdating] = useState(null);
 
     const travelers = booking.adults + booking.children + booking.infants;
     const mailHref = `mailto:${booking.email}?subject=${encodeURIComponent(`Your booking ${booking.reference}: ${booking.package}`)}`;
+
+    // wa.me needs the country code: 01712345678 → 8801712345678.
+    const whatsappText = `Hello ${booking.name}, this is about your booking request ${booking.reference} for ${booking.package}.`;
+    const whatsappHref = `https://wa.me/${booking.phone.replace(/\D/g, '').replace(/^0/, '880')}?text=${encodeURIComponent(whatsappText)}`;
 
     function setStatus(status) {
         router.patch(
@@ -168,6 +175,16 @@ export default function BookingDetails({ booking }) {
                                 <CheckCircle2 className="size-4" /> {updating === 'confirmed' ? 'Confirming...' : 'Confirm booking'}
                             </button>
                         )}
+                        {booking.status === 'pending' && (
+                            <button
+                                type="button"
+                                onClick={() => setStatus('contacted')}
+                                disabled={updating !== null}
+                                className={secondaryButton}
+                            >
+                                <PhoneCall className="size-4" /> {updating === 'contacted' ? 'Saving...' : 'Mark as contacted'}
+                            </button>
+                        )}
                         {booking.status !== 'cancelled' && (
                             <button
                                 type="button"
@@ -239,8 +256,18 @@ export default function BookingDetails({ booking }) {
                             <a href={mailHref} className={`${secondaryButton} justify-center`}>
                                 <Mail className="size-4" /> Email
                             </a>
+                            <a
+                                href={whatsappHref}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={`${secondaryButton} col-span-2 justify-center`}
+                            >
+                                <MessageCircle className="size-4" /> WhatsApp
+                            </a>
                         </div>
                     </PanelCard>
+
+                    <BookingNotes bookingId={booking.id} notes={notes} />
 
                     <PanelCard title="Tour package">
                         <p className="flex items-start gap-2 font-semibold text-ink">
