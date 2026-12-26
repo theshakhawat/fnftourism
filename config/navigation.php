@@ -45,7 +45,7 @@ return [
     */
 
     'button' => [
-        'label' => 'Book Now',
+        'label' => 'Request Booking',
         'url' => '/packages',
         'is_visible' => true,
     ],

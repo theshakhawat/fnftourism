@@ -66,7 +66,7 @@ class AdminNavigationSettingsTest extends TestCase
                 ->where('navigation.menu.0.label', 'Home')
                 ->where('navigation.menu.3.label', 'Services')
                 ->has('navigation.menu.3.children', 6)
-                ->where('navigation.button', ['label' => 'Book Now', 'url' => '/packages'])
+                ->where('navigation.button', ['label' => 'Request Booking', 'url' => '/packages'])
             );
 
         $this->actingAs($this->admin)
@@ -150,7 +150,7 @@ class AdminNavigationSettingsTest extends TestCase
         $this->get(route('home'))
             ->assertInertia(fn (Assert $page) => $page
                 ->where('navigation.menu.0.label', 'Home')
-                ->where('navigation.button.label', 'Book Now')
+                ->where('navigation.button.label', 'Request Booking')
             );
     }
 }

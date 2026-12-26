@@ -584,7 +584,7 @@ export default function NavigationSettings({ settings, limits, pages }) {
                                             label: e.target.value,
                                         })
                                     }
-                                    placeholder="Book Now"
+                                    placeholder="Request Booking"
                                     maxLength={20}
                                     error={errors["button.label"]}
                                 />
