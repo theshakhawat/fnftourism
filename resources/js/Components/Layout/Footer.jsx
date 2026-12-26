@@ -97,7 +97,7 @@ export default function Footer() {
                             {contact.show_phone && (
                                 <li className="flex gap-3">
                                     <Phone className="mt-0.5 size-4 shrink-0" />
-                                    <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+                                    <div className="flex flex-col items-start gap-y-1.5">
                                         {phones.map((phone, index) => (
                                             <a
                                                 key={index}
