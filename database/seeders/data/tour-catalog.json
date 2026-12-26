@@ -1,0 +1,4681 @@
+{
+  "destinations": [
+    {
+      "name": "Bangladesh",
+      "location": "South Asia",
+      "image": "destinations/coxs-bazar.jpg",
+      "sort_order": 1
+    },
+    {
+      "name": "India",
+      "location": "South Asia",
+      "image": "destinations/india.jpg",
+      "sort_order": 2
+    },
+    {
+      "name": "Nepal",
+      "location": "South Asia",
+      "image": "destinations/nepal.jpg",
+      "sort_order": 3
+    },
+    {
+      "name": "Bhutan",
+      "location": "South Asia",
+      "image": "destinations/bhutan.jpg",
+      "sort_order": 4
+    },
+    {
+      "name": "Thailand",
+      "location": "Southeast Asia",
+      "image": "destinations/thailand.jpg",
+      "sort_order": 5
+    },
+    {
+      "name": "Malaysia",
+      "location": "Southeast Asia",
+      "image": "destinations/malaysia.jpg",
+      "sort_order": 6
+    },
+    {
+      "name": "Singapore",
+      "location": "Southeast Asia",
+      "image": "destinations/singapore.jpg",
+      "sort_order": 7
+    },
+    {
+      "name": "Indonesia",
+      "location": "Southeast Asia",
+      "image": "destinations/indonesia.jpg",
+      "sort_order": 8
+    },
+    {
+      "name": "Maldives",
+      "location": "South Asia",
+      "image": "destinations/maldives.jpg",
+      "sort_order": 9
+    },
+    {
+      "name": "Sri Lanka",
+      "location": "South Asia",
+      "image": "destinations/sri-lanka.jpg",
+      "sort_order": 10
+    },
+    {
+      "name": "Vietnam",
+      "location": "Southeast Asia",
+      "image": "destinations/vietnam.jpg",
+      "sort_order": 11
+    },
+    {
+      "name": "UAE",
+      "location": "Middle East",
+      "image": "destinations/uae.jpg",
+      "sort_order": 12
+    },
+    {
+      "name": "Turkey",
+      "location": "Europe & Asia",
+      "image": "destinations/turkey.jpg",
+      "sort_order": 13
+    },
+    {
+      "name": "Egypt",
+      "location": "Africa",
+      "image": "destinations/egypt.jpg",
+      "sort_order": 14
+    },
+    {
+      "name": "Australia",
+      "location": "Oceania",
+      "image": "destinations/australia.jpg",
+      "sort_order": 15
+    },
+    {
+      "name": "Canada",
+      "location": "North America",
+      "image": "destinations/canada.jpg",
+      "sort_order": 16
+    },
+    {
+      "name": "USA",
+      "location": "North America",
+      "image": "destinations/usa.jpg",
+      "sort_order": 17
+    }
+  ],
+  "packages": [
+    {
+      "title": "Cox's Bazar Beach Holiday",
+      "destination": "bangladesh",
+      "tour_type": "beach",
+      "days": 3,
+      "nights": 2,
+      "price": 8500,
+      "image": "packages/coxs-bazar-holiday.jpg",
+      "overview": "Relax on the world's longest natural sea beach, with a drive along the Marine Drive to Himchari and Inani and plenty of time for sunsets and fresh seafood.",
+      "highlights": [
+        "Sunset walk on Laboni and Sugandha beach",
+        "Marine Drive to Himchari waterfall",
+        "Coral stones of Inani beach",
+        "Burmese market shopping"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Cox's Bazar",
+          "description": "Pick-up from the bus stand or airport and check in to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Sunset walk on Laboni and Sugandha beach",
+          "description": "A full day of sightseeing: Sunset walk on Laboni and Sugandha beach and Marine Drive to Himchari waterfall and Coral stones of Inani beach and Burmese market shopping. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast, check out and drop-off at the bus stand or airport."
+        }
+      ],
+      "included": [
+        "Hotel accommodation",
+        "Daily breakfast and dinner",
+        "AC transport for all sightseeing",
+        "Bus stand / airport transfers",
+        "Local tour guide"
+      ],
+      "excluded": [
+        "Bus or air tickets to the destination",
+        "Lunch",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 12 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Cox%27s%20Bazar%2C%20Bangladesh&z=11&output=embed"
+    },
+    {
+      "title": "Srimangal Tea Garden Tour",
+      "destination": "bangladesh",
+      "tour_type": "nature",
+      "days": 2,
+      "nights": 1,
+      "price": 6500,
+      "image": "destinations/srimangal.jpg",
+      "overview": "Spend two green days in the tea capital of Bangladesh, walking through rolling tea gardens and the rainforest of Lawachara National Park.",
+      "highlights": [
+        "Walk through Lawachara National Park",
+        "Tea gardens and the tea research institute",
+        "Famous seven-layer tea",
+        "Madhabpur Lake"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Srimangal",
+          "description": "Pick-up from the bus stand or airport and check in to the hotel. Afternoon visit to Walk through Lawachara National Park and Tea gardens and the tea research institute."
+        },
+        {
+          "title": "Famous seven-layer tea & departure",
+          "description": "Morning visit to Famous seven-layer tea and Madhabpur Lake. Breakfast, check out and drop-off at the bus stand or airport."
+        }
+      ],
+      "included": [
+        "Hotel accommodation",
+        "Daily breakfast and dinner",
+        "AC transport and boat rides as per the plan",
+        "Bus stand / airport transfers",
+        "Local tour guide"
+      ],
+      "excluded": [
+        "Bus or air tickets to the destination",
+        "Lunch",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 12 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Srimangal%2C%20Bangladesh&z=11&output=embed"
+    },
+    {
+      "title": "Sundarban Mangrove Adventure",
+      "destination": "bangladesh",
+      "tour_type": "nature",
+      "days": 3,
+      "nights": 2,
+      "price": 14500,
+      "image": "packages/sundarban-mangrove-adventure.jpg",
+      "overview": "Cruise the rivers of the world's largest mangrove forest, home of the Royal Bengal tiger, with forest walks, wildlife spotting and nights on the boat.",
+      "highlights": [
+        "Boat cruise through the mangrove rivers",
+        "Kotka beach and watchtower",
+        "Karamjal wildlife and crocodile centre",
+        "Spotted deer and birdlife at Kochikhali"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Sundarban",
+          "description": "Pick-up from the bus stand or airport and check in to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Boat cruise through the mangrove rivers",
+          "description": "A full day of sightseeing: Boat cruise through the mangrove rivers and Kotka beach and watchtower and Karamjal wildlife and crocodile centre and Spotted deer and birdlife at Kochikhali. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast, check out and drop-off at the bus stand or airport."
+        }
+      ],
+      "included": [
+        "Hotel accommodation",
+        "Daily breakfast and dinner",
+        "AC transport and boat rides as per the plan",
+        "Bus stand / airport transfers",
+        "Local tour guide"
+      ],
+      "excluded": [
+        "Bus or air tickets to the destination",
+        "Lunch",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 12 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Sundarban%2C%20Bangladesh&z=11&output=embed"
+    },
+    {
+      "title": "Sylhet Nature Tour",
+      "destination": "bangladesh",
+      "tour_type": "nature",
+      "days": 3,
+      "nights": 2,
+      "price": 7500,
+      "image": "packages/sylhet-nature-tour.jpg",
+      "overview": "Discover green Sylhet: clear water at Jaflong and Bisnakandi, a boat ride through the Ratargul swamp forest and the blue river of Lalakhal.",
+      "highlights": [
+        "Boat ride in Ratargul swamp forest",
+        "Jaflong and the Dawki river",
+        "Bisnakandi stone river",
+        "Blue water of Lalakhal"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Sylhet",
+          "description": "Pick-up from the bus stand or airport and check in to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Boat ride in Ratargul swamp forest",
+          "description": "A full day of sightseeing: Boat ride in Ratargul swamp forest and Jaflong and the Dawki river and Bisnakandi stone river and Blue water of Lalakhal. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast, check out and drop-off at the bus stand or airport."
+        }
+      ],
+      "included": [
+        "Hotel accommodation",
+        "Daily breakfast and dinner",
+        "AC transport and boat rides as per the plan",
+        "Bus stand / airport transfers",
+        "Local tour guide"
+      ],
+      "excluded": [
+        "Bus or air tickets to the destination",
+        "Lunch",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 12 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Sylhet%2C%20Bangladesh&z=11&output=embed"
+    },
+    {
+      "title": "Agra Taj Mahal Tour",
+      "destination": "india",
+      "tour_type": "international",
+      "days": 3,
+      "nights": 2,
+      "price": 22000,
+      "image": "packages/agra-taj-mahal-tour.jpg",
+      "overview": "See the Taj Mahal at sunrise and the Mughal monuments of Agra, with a visit to the red sandstone city of Fatehpur Sikri.",
+      "highlights": [
+        "Taj Mahal at sunrise",
+        "Agra Fort",
+        "Fatehpur Sikri",
+        "Mehtab Bagh sunset view"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Agra",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Taj Mahal at sunrise",
+          "description": "A full day of sightseeing: Taj Mahal at sunrise and Agra Fort and Fatehpur Sikri and Mehtab Bagh sunset view. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Agra%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Andaman Islands Escape",
+      "destination": "india",
+      "tour_type": "beach",
+      "days": 5,
+      "nights": 4,
+      "price": 42000,
+      "image": "packages/andaman-islands-escape.jpg",
+      "overview": "White beaches, turquoise water and coral reefs across the Andaman Islands, with island hopping by ferry and plenty of time in the sea.",
+      "highlights": [
+        "Radhanagar beach",
+        "Island hopping by ferry",
+        "Snorkelling over coral reefs",
+        "Light and sound show at the Cellular Jail"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Andaman Islands",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Radhanagar beach",
+          "description": "A full day of sightseeing: Radhanagar beach and Light and sound show at the Cellular Jail. Return to the hotel in the evening."
+        },
+        {
+          "title": "Island hopping by ferry",
+          "description": "A full day of sightseeing: Island hopping by ferry. Return to the hotel in the evening."
+        },
+        {
+          "title": "Snorkelling over coral reefs",
+          "description": "A full day of sightseeing: Snorkelling over coral reefs. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Andaman%20Islands%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Havelock Island Beach Holiday",
+      "destination": "india",
+      "tour_type": "beach",
+      "days": 4,
+      "nights": 3,
+      "price": 38000,
+      "image": "packages/havelock-island-beach-holiday.jpg",
+      "overview": "Stay on Havelock (Swaraj Dweep), the most loved island in the Andamans, known for Radhanagar beach and clear water for snorkelling.",
+      "highlights": [
+        "Radhanagar beach sunset",
+        "Elephant beach snorkelling",
+        "Kalapathar beach",
+        "Glass-bottom boat ride"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Havelock Island",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Radhanagar beach sunset",
+          "description": "A full day of sightseeing: Radhanagar beach sunset and Kalapathar beach. Return to the hotel in the evening."
+        },
+        {
+          "title": "Elephant beach snorkelling",
+          "description": "A full day of sightseeing: Elephant beach snorkelling and Glass-bottom boat ride. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Havelock%20Island%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Neil Island Getaway",
+      "destination": "india",
+      "tour_type": "beach",
+      "days": 4,
+      "nights": 3,
+      "price": 36000,
+      "image": "packages/neil-island-getaway.jpg",
+      "overview": "A quiet, village-style island in the Andamans with natural rock bridges, empty beaches and calm water.",
+      "highlights": [
+        "Natural Bridge rock formation",
+        "Laxmanpur beach sunset",
+        "Bharatpur beach swimming",
+        "Cycle around the island"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Neil Island",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Natural Bridge rock formation",
+          "description": "A full day of sightseeing: Natural Bridge rock formation and Bharatpur beach swimming. Return to the hotel in the evening."
+        },
+        {
+          "title": "Laxmanpur beach sunset",
+          "description": "A full day of sightseeing: Laxmanpur beach sunset and Cycle around the island. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Neil%20Island%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "North Bay Coral Island Tour",
+      "destination": "india",
+      "tour_type": "beach",
+      "days": 3,
+      "nights": 2,
+      "price": 32000,
+      "image": "packages/north-bay-coral-island-tour.jpg",
+      "overview": "A short Andaman trip built around North Bay Island, famous for its coral reefs, lighthouse and water sports.",
+      "highlights": [
+        "Coral reefs at North Bay",
+        "Sea walk and snorkelling",
+        "North Bay lighthouse",
+        "Harbour cruise from Port Blair"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in North Bay",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Coral reefs at North Bay",
+          "description": "A full day of sightseeing: Coral reefs at North Bay and Sea walk and snorkelling and North Bay lighthouse and Harbour cruise from Port Blair. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=North%20Bay%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Port Blair Heritage & Beaches",
+      "destination": "india",
+      "tour_type": "beach",
+      "days": 3,
+      "nights": 2,
+      "price": 30000,
+      "image": "packages/port-blair-heritage-beaches.jpg",
+      "overview": "The gateway to the Andamans, with the historic Cellular Jail, Corbyn's Cove beach and easy trips to nearby islands.",
+      "highlights": [
+        "Cellular Jail and light and sound show",
+        "Corbyn's Cove beach",
+        "Chidiya Tapu sunset point",
+        "Samudrika naval marine museum"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Port Blair",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Cellular Jail and light and sound show",
+          "description": "A full day of sightseeing: Cellular Jail and light and sound show and Corbyn's Cove beach and Chidiya Tapu sunset point and Samudrika naval marine museum. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Port%20Blair%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Ross Island History Tour",
+      "destination": "india",
+      "tour_type": "beach",
+      "days": 3,
+      "nights": 2,
+      "price": 30000,
+      "image": "packages/ross-island-history-tour.jpg",
+      "overview": "Explore the ruins of the old British headquarters on Ross Island, now taken over by trees and deer, together with Port Blair.",
+      "highlights": [
+        "Colonial ruins of Ross Island",
+        "Deer and peacocks on the island",
+        "Cellular Jail",
+        "Corbyn's Cove beach"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Ross Island",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Colonial ruins of Ross Island",
+          "description": "A full day of sightseeing: Colonial ruins of Ross Island and Deer and peacocks on the island and Cellular Jail and Corbyn's Cove beach. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Ross%20Island%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Bangalore Garden City Tour",
+      "destination": "india",
+      "tour_type": "international",
+      "days": 3,
+      "nights": 2,
+      "price": 24000,
+      "image": "packages/bangalore-garden-city-tour.jpg",
+      "overview": "India's garden city: palaces, parks and a lively food scene, with a day trip option to Nandi Hills.",
+      "highlights": [
+        "Bangalore Palace",
+        "Lalbagh Botanical Garden",
+        "Cubbon Park",
+        "Sunrise at Nandi Hills"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Bangalore",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Bangalore Palace",
+          "description": "A full day of sightseeing: Bangalore Palace and Lalbagh Botanical Garden and Cubbon Park and Sunrise at Nandi Hills. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Bangalore%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Chennai & Mahabalipuram Tour",
+      "destination": "india",
+      "tour_type": "international",
+      "days": 3,
+      "nights": 2,
+      "price": 24000,
+      "image": "packages/chennai-mahabalipuram-tour.jpg",
+      "overview": "Temples, the long Marina beach and the UNESCO-listed shore temples of Mahabalipuram on the Bay of Bengal.",
+      "highlights": [
+        "Marina beach",
+        "Kapaleeshwarar temple",
+        "Shore Temple of Mahabalipuram",
+        "Fort St. George"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Chennai",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Marina beach",
+          "description": "A full day of sightseeing: Marina beach and Kapaleeshwarar temple and Shore Temple of Mahabalipuram and Fort St. George. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Chennai%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Darjeeling Hills & Tiger Hill",
+      "destination": "india",
+      "tour_type": "hill",
+      "days": 4,
+      "nights": 3,
+      "price": 26000,
+      "image": "packages/darjeeling-hills-tiger-hill.jpg",
+      "overview": "Tea gardens, the toy train and a sunrise over Kanchenjunga from Tiger Hill in the Queen of the Hills.",
+      "highlights": [
+        "Sunrise over Kanchenjunga from Tiger Hill",
+        "Toy train ride",
+        "Happy Valley tea estate",
+        "Batasia Loop and the Mall"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Darjeeling",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Sunrise over Kanchenjunga from Tiger Hill",
+          "description": "A full day of sightseeing: Sunrise over Kanchenjunga from Tiger Hill and Happy Valley tea estate. Return to the hotel in the evening."
+        },
+        {
+          "title": "Toy train ride",
+          "description": "A full day of sightseeing: Toy train ride and Batasia Loop and the Mall. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Darjeeling%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Kalimpong Hill Retreat",
+      "destination": "india",
+      "tour_type": "hill",
+      "days": 3,
+      "nights": 2,
+      "price": 22000,
+      "image": "packages/kalimpong-hill-retreat.jpg",
+      "overview": "A calm hill town with monasteries, flower nurseries and wide views of the Teesta valley.",
+      "highlights": [
+        "Deolo Hill viewpoint",
+        "Durpin monastery",
+        "Flower nurseries",
+        "Teesta river views"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Kalimpong",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Deolo Hill viewpoint",
+          "description": "A full day of sightseeing: Deolo Hill viewpoint and Durpin monastery and Flower nurseries and Teesta river views. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Kalimpong%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Mirik Lake & Tea Gardens",
+      "destination": "india",
+      "tour_type": "hill",
+      "days": 2,
+      "nights": 1,
+      "price": 18000,
+      "image": "packages/mirik-lake-tea-gardens.jpg",
+      "overview": "A short hill trip to Mirik's lake surrounded by pine forest and tea gardens, easy to add to a Darjeeling holiday.",
+      "highlights": [
+        "Boating on Sumendu Lake",
+        "Tea gardens of Mirik",
+        "Bokar monastery",
+        "Pine forest walk"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Mirik",
+          "description": "Meet our representative at the airport and transfer to the hotel. Afternoon visit to Boating on Sumendu Lake and Tea gardens of Mirik."
+        },
+        {
+          "title": "Bokar monastery & departure",
+          "description": "Morning visit to Bokar monastery and Pine forest walk. Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Mirik%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Siliguri & Dooars Tour",
+      "destination": "india",
+      "tour_type": "nature",
+      "days": 3,
+      "nights": 2,
+      "price": 20000,
+      "image": "packages/siliguri-dooars-tour.jpg",
+      "overview": "The gateway to the hills and the Dooars, with forests, rivers and the Coronation Bridge over the Teesta.",
+      "highlights": [
+        "Coronation Bridge over the Teesta",
+        "Mahananda wildlife sanctuary",
+        "ISKCON temple",
+        "Day trip to the Dooars forests"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Siliguri",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Coronation Bridge over the Teesta",
+          "description": "A full day of sightseeing: Coronation Bridge over the Teesta and Mahananda wildlife sanctuary and ISKCON temple and Day trip to the Dooars forests. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Siliguri%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Delhi Heritage Tour",
+      "destination": "india",
+      "tour_type": "international",
+      "days": 3,
+      "nights": 2,
+      "price": 24000,
+      "image": "packages/delhi-heritage-tour.jpg",
+      "overview": "Old and New Delhi in three days: Mughal monuments, busy bazaars and the grand avenues of the capital.",
+      "highlights": [
+        "Red Fort and Chandni Chowk",
+        "Qutub Minar",
+        "India Gate",
+        "Humayun's Tomb"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Delhi",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Red Fort and Chandni Chowk",
+          "description": "A full day of sightseeing: Red Fort and Chandni Chowk and Qutub Minar and India Gate and Humayun's Tomb. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Delhi%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Goa Beach Holiday",
+      "destination": "india",
+      "tour_type": "beach",
+      "days": 4,
+      "nights": 3,
+      "price": 34000,
+      "image": "packages/goa-beach-holiday.jpg",
+      "overview": "Beaches, Portuguese churches and easy-going nights in India's favourite beach state.",
+      "highlights": [
+        "Calangute and Baga beach",
+        "Old Goa churches",
+        "Fort Aguada",
+        "Mandovi river cruise"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Goa",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Calangute and Baga beach",
+          "description": "A full day of sightseeing: Calangute and Baga beach and Fort Aguada. Return to the hotel in the evening."
+        },
+        {
+          "title": "Old Goa churches",
+          "description": "A full day of sightseeing: Old Goa churches and Mandovi river cruise. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Goa%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Jaipur Pink City Tour",
+      "destination": "india",
+      "tour_type": "international",
+      "days": 3,
+      "nights": 2,
+      "price": 24000,
+      "image": "packages/jaipur-pink-city-tour.jpg",
+      "overview": "The pink city of Rajasthan with its forts, palaces and colourful bazaars.",
+      "highlights": [
+        "Amber Fort",
+        "Hawa Mahal",
+        "City Palace",
+        "Jantar Mantar"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Jaipur",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Amber Fort",
+          "description": "A full day of sightseeing: Amber Fort and Hawa Mahal and City Palace and Jantar Mantar. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Jaipur%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Jaisalmer Desert Safari",
+      "destination": "india",
+      "tour_type": "international",
+      "days": 3,
+      "nights": 2,
+      "price": 28000,
+      "image": "packages/jaisalmer-desert-safari.jpg",
+      "overview": "The golden city on the edge of the Thar desert, with a living fort, carved havelis and a night under the desert sky.",
+      "highlights": [
+        "Jaisalmer Fort",
+        "Patwon ki Haveli",
+        "Camel safari at Sam sand dunes",
+        "Desert camp with folk music"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Jaisalmer",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Jaisalmer Fort",
+          "description": "A full day of sightseeing: Jaisalmer Fort and Patwon ki Haveli and Camel safari at Sam sand dunes and Desert camp with folk music. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Jaisalmer%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Jammu & Vaishno Devi Tour",
+      "destination": "india",
+      "tour_type": "hill",
+      "days": 3,
+      "nights": 2,
+      "price": 26000,
+      "image": "packages/jammu-vaishno-devi-tour.jpg",
+      "overview": "Temples and hill views in Jammu, with the option of the pilgrimage to Vaishno Devi.",
+      "highlights": [
+        "Raghunath temple",
+        "Bahu Fort",
+        "Vaishno Devi pilgrimage",
+        "Patnitop hill station"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Jammu",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Raghunath temple",
+          "description": "A full day of sightseeing: Raghunath temple and Bahu Fort and Vaishno Devi pilgrimage and Patnitop hill station. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Jammu%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Kashmir Paradise Tour",
+      "destination": "india",
+      "tour_type": "hill",
+      "days": 6,
+      "nights": 5,
+      "price": 48000,
+      "image": "packages/kashmir-paradise-tour.jpg",
+      "overview": "The best of Kashmir in one trip: houseboats in Srinagar, the meadows of Gulmarg and the river valleys of Pahalgam.",
+      "highlights": [
+        "Shikara ride on Dal Lake",
+        "Houseboat stay",
+        "Gondola in Gulmarg",
+        "Betaab and Aru valleys in Pahalgam"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Kashmir",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Shikara ride on Dal Lake",
+          "description": "A full day of sightseeing: Shikara ride on Dal Lake. Return to the hotel in the evening."
+        },
+        {
+          "title": "Houseboat stay",
+          "description": "A full day of sightseeing: Houseboat stay. Return to the hotel in the evening."
+        },
+        {
+          "title": "Gondola in Gulmarg",
+          "description": "A full day of sightseeing: Gondola in Gulmarg. Return to the hotel in the evening."
+        },
+        {
+          "title": "Betaab and Aru valleys in Pahalgam",
+          "description": "A full day of sightseeing: Betaab and Aru valleys in Pahalgam. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Kashmir%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Gulmarg Snow & Meadows",
+      "destination": "india",
+      "tour_type": "hill",
+      "days": 4,
+      "nights": 3,
+      "price": 40000,
+      "image": "packages/gulmarg-snow-meadows.jpg",
+      "overview": "Flower meadows in summer and snow slopes in winter, with one of the highest cable cars in the world.",
+      "highlights": [
+        "Gulmarg Gondola",
+        "Snow activities in winter",
+        "Meadow walks",
+        "Strawberry valley"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Gulmarg",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Gulmarg Gondola",
+          "description": "A full day of sightseeing: Gulmarg Gondola and Meadow walks. Return to the hotel in the evening."
+        },
+        {
+          "title": "Snow activities in winter",
+          "description": "A full day of sightseeing: Snow activities in winter and Strawberry valley. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Gulmarg%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Pahalgam Valley Tour",
+      "destination": "india",
+      "tour_type": "hill",
+      "days": 4,
+      "nights": 3,
+      "price": 38000,
+      "image": "packages/pahalgam-valley-tour.jpg",
+      "overview": "A river valley town surrounded by pine forest and snow peaks, made famous by countless films.",
+      "highlights": [
+        "Betaab valley",
+        "Aru valley",
+        "Pony ride to Baisaran",
+        "Lidder river walk"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Pahalgam",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Betaab valley",
+          "description": "A full day of sightseeing: Betaab valley and Pony ride to Baisaran. Return to the hotel in the evening."
+        },
+        {
+          "title": "Aru valley",
+          "description": "A full day of sightseeing: Aru valley and Lidder river walk. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Pahalgam%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Srinagar Houseboat Holiday",
+      "destination": "india",
+      "tour_type": "hill",
+      "days": 4,
+      "nights": 3,
+      "price": 36000,
+      "image": "packages/srinagar-houseboat-holiday.jpg",
+      "overview": "Stay on a houseboat and float through the lakes and Mughal gardens of Srinagar.",
+      "highlights": [
+        "Houseboat stay on Dal Lake",
+        "Shikara ride and floating market",
+        "Shalimar and Nishat gardens",
+        "Shankaracharya temple"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Srinagar",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Houseboat stay on Dal Lake",
+          "description": "A full day of sightseeing: Houseboat stay on Dal Lake and Shalimar and Nishat gardens. Return to the hotel in the evening."
+        },
+        {
+          "title": "Shikara ride and floating market",
+          "description": "A full day of sightseeing: Shikara ride and floating market and Shankaracharya temple. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Srinagar%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Kerala Backwaters & Hills",
+      "destination": "india",
+      "tour_type": "nature",
+      "days": 5,
+      "nights": 4,
+      "price": 42000,
+      "image": "packages/kerala-backwaters-hills.jpg",
+      "overview": "Houseboats on the backwaters, tea hills of Munnar and the beaches of God's Own Country.",
+      "highlights": [
+        "Houseboat night in Alleppey",
+        "Tea hills of Munnar",
+        "Kathakali dance show",
+        "Fort Kochi"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Kerala",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Houseboat night in Alleppey",
+          "description": "A full day of sightseeing: Houseboat night in Alleppey and Fort Kochi. Return to the hotel in the evening."
+        },
+        {
+          "title": "Tea hills of Munnar",
+          "description": "A full day of sightseeing: Tea hills of Munnar. Return to the hotel in the evening."
+        },
+        {
+          "title": "Kathakali dance show",
+          "description": "A full day of sightseeing: Kathakali dance show. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Kerala%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Kolkata City of Joy Tour",
+      "destination": "india",
+      "tour_type": "international",
+      "days": 3,
+      "nights": 2,
+      "price": 18000,
+      "image": "packages/kolkata-city-of-joy-tour.jpg",
+      "overview": "Colonial landmarks, the Howrah Bridge and Kolkata's famous street food and sweets.",
+      "highlights": [
+        "Victoria Memorial",
+        "Howrah Bridge",
+        "Dakshineswar temple",
+        "New Market shopping"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Kolkata",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Victoria Memorial",
+          "description": "A full day of sightseeing: Victoria Memorial and Howrah Bridge and Dakshineswar temple and New Market shopping. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Kolkata%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Digha Beach Break",
+      "destination": "india",
+      "tour_type": "beach",
+      "days": 3,
+      "nights": 2,
+      "price": 16000,
+      "image": "packages/digha-beach-break.jpg",
+      "overview": "West Bengal's most popular beach town, an easy and affordable sea holiday from Kolkata.",
+      "highlights": [
+        "Digha sea beach",
+        "Mandarmani beach drive",
+        "Marine aquarium",
+        "Udaipur beach sunset"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Digha",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Digha sea beach",
+          "description": "A full day of sightseeing: Digha sea beach and Mandarmani beach drive and Marine aquarium and Udaipur beach sunset. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Digha%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Kullu Valley Tour",
+      "destination": "india",
+      "tour_type": "hill",
+      "days": 3,
+      "nights": 2,
+      "price": 26000,
+      "image": "packages/kullu-valley-tour.jpg",
+      "overview": "The valley of the gods along the Beas river, with river rafting, temples and apple orchards.",
+      "highlights": [
+        "River rafting on the Beas",
+        "Raghunath temple",
+        "Kasol and Manikaran",
+        "Apple orchards"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Kullu",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "River rafting on the Beas",
+          "description": "A full day of sightseeing: River rafting on the Beas and Raghunath temple and Kasol and Manikaran and Apple orchards. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Kullu%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Manali Snow Tour",
+      "destination": "india",
+      "tour_type": "hill",
+      "days": 5,
+      "nights": 4,
+      "price": 34000,
+      "image": "packages/manali-snow-tour.jpg",
+      "overview": "Snow, mountains and adventure in Manali, with trips to Solang Valley and the Atal Tunnel.",
+      "highlights": [
+        "Solang Valley",
+        "Atal Tunnel and Sissu",
+        "Hadimba temple",
+        "Old Manali cafes"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Manali",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Solang Valley",
+          "description": "A full day of sightseeing: Solang Valley and Old Manali cafes. Return to the hotel in the evening."
+        },
+        {
+          "title": "Atal Tunnel and Sissu",
+          "description": "A full day of sightseeing: Atal Tunnel and Sissu. Return to the hotel in the evening."
+        },
+        {
+          "title": "Hadimba temple",
+          "description": "A full day of sightseeing: Hadimba temple. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Manali%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Mumbai City Tour",
+      "destination": "india",
+      "tour_type": "international",
+      "days": 3,
+      "nights": 2,
+      "price": 26000,
+      "image": "packages/mumbai-city-tour.jpg",
+      "overview": "India's city of dreams: the Gateway of India, Marine Drive and the caves of Elephanta.",
+      "highlights": [
+        "Gateway of India",
+        "Marine Drive",
+        "Elephanta caves",
+        "Film City tour"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Mumbai",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Gateway of India",
+          "description": "A full day of sightseeing: Gateway of India and Marine Drive and Elephanta caves and Film City tour. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Mumbai%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Mysore Royal Heritage",
+      "destination": "india",
+      "tour_type": "international",
+      "days": 3,
+      "nights": 2,
+      "price": 22000,
+      "image": "packages/mysore-royal-heritage.jpg",
+      "overview": "The royal city of Karnataka with its lit-up palace, gardens and sandalwood markets.",
+      "highlights": [
+        "Mysore Palace",
+        "Chamundi Hills",
+        "Brindavan Gardens",
+        "Devaraja market"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Mysore",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Mysore Palace",
+          "description": "A full day of sightseeing: Mysore Palace and Chamundi Hills and Brindavan Gardens and Devaraja market. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Mysore%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Ooty Hill Station Tour",
+      "destination": "india",
+      "tour_type": "hill",
+      "days": 3,
+      "nights": 2,
+      "price": 24000,
+      "image": "packages/ooty-hill-station-tour.jpg",
+      "overview": "The Queen of Hill Stations in the Nilgiris, with the toy train, tea estates and lakes.",
+      "highlights": [
+        "Nilgiri mountain railway",
+        "Ooty Lake boating",
+        "Botanical garden",
+        "Doddabetta peak"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Ooty",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Nilgiri mountain railway",
+          "description": "A full day of sightseeing: Nilgiri mountain railway and Ooty Lake boating and Botanical garden and Doddabetta peak. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Ooty%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Shillong Scotland of the East",
+      "destination": "india",
+      "tour_type": "hill",
+      "days": 3,
+      "nights": 2,
+      "price": 20000,
+      "image": "packages/shillong-scotland-of-the-east.jpg",
+      "overview": "Pine hills, lakes and waterfalls in the capital of Meghalaya, just across the Sylhet border.",
+      "highlights": [
+        "Umiam Lake",
+        "Elephant Falls",
+        "Ward's Lake",
+        "Police Bazar"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Shillong",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Umiam Lake",
+          "description": "A full day of sightseeing: Umiam Lake and Elephant Falls and Ward's Lake and Police Bazar. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Shillong%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Cherrapunjee Waterfalls Tour",
+      "destination": "india",
+      "tour_type": "nature",
+      "days": 3,
+      "nights": 2,
+      "price": 21000,
+      "image": "packages/cherrapunjee-waterfalls-tour.jpg",
+      "overview": "One of the wettest places on earth, with huge waterfalls, caves and the living root bridges.",
+      "highlights": [
+        "Nohkalikai Falls",
+        "Double-decker living root bridge",
+        "Mawsmai cave",
+        "Seven Sisters Falls"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Cherrapunjee",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Nohkalikai Falls",
+          "description": "A full day of sightseeing: Nohkalikai Falls and Double-decker living root bridge and Mawsmai cave and Seven Sisters Falls. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Cherrapunjee%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Shimla Hill Station Tour",
+      "destination": "india",
+      "tour_type": "hill",
+      "days": 4,
+      "nights": 3,
+      "price": 30000,
+      "image": "packages/shimla-hill-station-tour.jpg",
+      "overview": "The old summer capital of British India, with colonial buildings, the Mall Road and snow trips to Kufri.",
+      "highlights": [
+        "The Ridge and Mall Road",
+        "Kufri snow point",
+        "Jakhoo temple",
+        "Toy train to Kalka"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Shimla",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "The Ridge and Mall Road",
+          "description": "A full day of sightseeing: The Ridge and Mall Road and Jakhoo temple. Return to the hotel in the evening."
+        },
+        {
+          "title": "Kufri snow point",
+          "description": "A full day of sightseeing: Kufri snow point and Toy train to Kalka. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Shimla%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Sikkim Mountain Tour",
+      "destination": "india",
+      "tour_type": "hill",
+      "days": 5,
+      "nights": 4,
+      "price": 36000,
+      "image": "packages/sikkim-mountain-tour.jpg",
+      "overview": "Monasteries, high lakes and views of Kanchenjunga across the Himalayan state of Sikkim.",
+      "highlights": [
+        "Tsomgo Lake",
+        "Nathula Pass",
+        "Rumtek monastery",
+        "Pelling and Kanchenjunga views"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Sikkim",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Tsomgo Lake",
+          "description": "A full day of sightseeing: Tsomgo Lake and Pelling and Kanchenjunga views. Return to the hotel in the evening."
+        },
+        {
+          "title": "Nathula Pass",
+          "description": "A full day of sightseeing: Nathula Pass. Return to the hotel in the evening."
+        },
+        {
+          "title": "Rumtek monastery",
+          "description": "A full day of sightseeing: Rumtek monastery. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Sikkim%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Gangtok City & Tsomgo Lake",
+      "destination": "india",
+      "tour_type": "hill",
+      "days": 4,
+      "nights": 3,
+      "price": 30000,
+      "image": "packages/gangtok-city-tsomgo-lake.jpg",
+      "overview": "The clean and friendly capital of Sikkim, with ropeway views, monasteries and a day trip to Tsomgo Lake.",
+      "highlights": [
+        "MG Marg",
+        "Gangtok ropeway",
+        "Tsomgo Lake and Baba Mandir",
+        "Enchey monastery"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Gangtok",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "MG Marg",
+          "description": "A full day of sightseeing: MG Marg and Tsomgo Lake and Baba Mandir. Return to the hotel in the evening."
+        },
+        {
+          "title": "Gangtok ropeway",
+          "description": "A full day of sightseeing: Gangtok ropeway and Enchey monastery. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Gangtok%2C%20India&z=11&output=embed"
+    },
+    {
+      "title": "Kathmandu Valley Heritage Tour",
+      "destination": "nepal",
+      "tour_type": "international",
+      "days": 4,
+      "nights": 3,
+      "price": 32000,
+      "image": "packages/kathmandu-valley-heritage-tour.jpg",
+      "overview": "Temples, stupas and old royal squares across the Kathmandu valley, with a day in Bhaktapur.",
+      "highlights": [
+        "Boudhanath stupa",
+        "Swayambhunath",
+        "Kathmandu Durbar Square",
+        "Bhaktapur old town"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Kathmandu",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Boudhanath stupa",
+          "description": "A full day of sightseeing: Boudhanath stupa and Kathmandu Durbar Square. Return to the hotel in the evening."
+        },
+        {
+          "title": "Swayambhunath",
+          "description": "A full day of sightseeing: Swayambhunath and Bhaktapur old town. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Kathmandu%2C%20Nepal&z=11&output=embed"
+    },
+    {
+      "title": "Nagarkot Himalayan Sunrise",
+      "destination": "nepal",
+      "tour_type": "hill",
+      "days": 3,
+      "nights": 2,
+      "price": 28000,
+      "image": "packages/nagarkot-himalayan-sunrise.jpg",
+      "overview": "A hill village on the rim of the Kathmandu valley, famous for sunrise views over the Himalayas.",
+      "highlights": [
+        "Himalayan sunrise",
+        "Nagarkot view tower",
+        "Hike to Changunarayan temple",
+        "Bhaktapur Durbar Square"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Nagarkot",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Himalayan sunrise",
+          "description": "A full day of sightseeing: Himalayan sunrise and Nagarkot view tower and Hike to Changunarayan temple and Bhaktapur Durbar Square. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Nagarkot%2C%20Nepal&z=11&output=embed"
+    },
+    {
+      "title": "Pokhara Lake & Mountains",
+      "destination": "nepal",
+      "tour_type": "international",
+      "days": 5,
+      "nights": 4,
+      "price": 42000,
+      "image": "packages/pokhara-lake-mountains.jpg",
+      "overview": "Lakeside Pokhara with the Annapurna range on the horizon, boating, caves and a sunrise at Sarangkot.",
+      "highlights": [
+        "Sunrise from Sarangkot",
+        "Boating on Phewa Lake",
+        "World Peace Pagoda",
+        "Davis Falls and Gupteshwor cave"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Pokhara",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Sunrise from Sarangkot",
+          "description": "A full day of sightseeing: Sunrise from Sarangkot and Davis Falls and Gupteshwor cave. Return to the hotel in the evening."
+        },
+        {
+          "title": "Boating on Phewa Lake",
+          "description": "A full day of sightseeing: Boating on Phewa Lake. Return to the hotel in the evening."
+        },
+        {
+          "title": "World Peace Pagoda",
+          "description": "A full day of sightseeing: World Peace Pagoda. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Pokhara%2C%20Nepal&z=11&output=embed"
+    },
+    {
+      "title": "Paro & Tiger's Nest Trek",
+      "destination": "bhutan",
+      "tour_type": "hill",
+      "days": 4,
+      "nights": 3,
+      "price": 52000,
+      "image": "packages/paro-tigers-nest-trek.jpg",
+      "overview": "Bhutan's beautiful Paro valley and the famous hike to the Tiger's Nest monastery on the cliff.",
+      "highlights": [
+        "Hike to Tiger's Nest monastery",
+        "Rinpung Dzong",
+        "National Museum",
+        "Kyichu Lhakhang"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Paro",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Hike to Tiger's Nest monastery",
+          "description": "A full day of sightseeing: Hike to Tiger's Nest monastery and National Museum. Return to the hotel in the evening."
+        },
+        {
+          "title": "Rinpung Dzong",
+          "description": "A full day of sightseeing: Rinpung Dzong and Kyichu Lhakhang. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Paro%2C%20Bhutan&z=11&output=embed"
+    },
+    {
+      "title": "Punakha Valley Tour",
+      "destination": "bhutan",
+      "tour_type": "hill",
+      "days": 4,
+      "nights": 3,
+      "price": 50000,
+      "image": "packages/punakha-valley-tour.jpg",
+      "overview": "Cross the Dochula pass to the warm Punakha valley and its grand dzong where two rivers meet.",
+      "highlights": [
+        "Dochula pass and 108 chortens",
+        "Punakha Dzong",
+        "Punakha suspension bridge",
+        "Chimi Lhakhang"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Punakha",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Dochula pass and 108 chortens",
+          "description": "A full day of sightseeing: Dochula pass and 108 chortens and Punakha suspension bridge. Return to the hotel in the evening."
+        },
+        {
+          "title": "Punakha Dzong",
+          "description": "A full day of sightseeing: Punakha Dzong and Chimi Lhakhang. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Punakha%2C%20Bhutan&z=11&output=embed"
+    },
+    {
+      "title": "Thimphu Capital Discovery",
+      "destination": "bhutan",
+      "tour_type": "hill",
+      "days": 3,
+      "nights": 2,
+      "price": 45000,
+      "image": "packages/thimphu-capital-discovery.jpg",
+      "overview": "The only capital in the world without traffic lights, with a giant Buddha, dzongs and weekend markets.",
+      "highlights": [
+        "Buddha Dordenma",
+        "Tashichho Dzong",
+        "Memorial Chorten",
+        "Weekend market"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Thimphu",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Buddha Dordenma",
+          "description": "A full day of sightseeing: Buddha Dordenma and Tashichho Dzong and Memorial Chorten and Weekend market. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Thimphu%2C%20Bhutan&z=11&output=embed"
+    },
+    {
+      "title": "Bangkok City Tour",
+      "destination": "thailand",
+      "tour_type": "international",
+      "days": 4,
+      "nights": 3,
+      "price": 38000,
+      "image": "packages/bangkok-city-tour.jpg",
+      "overview": "Temples, river boats, rooftop views and street food in Thailand's busy capital.",
+      "highlights": [
+        "Grand Palace and Wat Phra Kaew",
+        "Wat Arun and Chao Phraya river",
+        "Floating market",
+        "Chatuchak and MBK shopping"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Bangkok",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Grand Palace and Wat Phra Kaew",
+          "description": "A full day of sightseeing: Grand Palace and Wat Phra Kaew and Floating market. Return to the hotel in the evening."
+        },
+        {
+          "title": "Wat Arun and Chao Phraya river",
+          "description": "A full day of sightseeing: Wat Arun and Chao Phraya river and Chatuchak and MBK shopping. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Bangkok%2C%20Thailand&z=11&output=embed"
+    },
+    {
+      "title": "Chiang Mai Temples & Hills",
+      "destination": "thailand",
+      "tour_type": "hill",
+      "days": 4,
+      "nights": 3,
+      "price": 42000,
+      "image": "packages/chiang-mai-temples-hills.jpg",
+      "overview": "Old city temples, mountain views and ethical elephant sanctuaries in northern Thailand.",
+      "highlights": [
+        "Doi Suthep temple",
+        "Old city temples",
+        "Elephant sanctuary visit",
+        "Night bazaar"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Chiang Mai",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Doi Suthep temple",
+          "description": "A full day of sightseeing: Doi Suthep temple and Elephant sanctuary visit. Return to the hotel in the evening."
+        },
+        {
+          "title": "Old city temples",
+          "description": "A full day of sightseeing: Old city temples and Night bazaar. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Chiang%20Mai%2C%20Thailand&z=11&output=embed"
+    },
+    {
+      "title": "Koh Samui Island Holiday",
+      "destination": "thailand",
+      "tour_type": "beach",
+      "days": 5,
+      "nights": 4,
+      "price": 55000,
+      "image": "packages/koh-samui-island-holiday.jpg",
+      "overview": "Palm beaches, island temples and a boat trip to Ang Thong marine park.",
+      "highlights": [
+        "Chaweng beach",
+        "Big Buddha temple",
+        "Ang Thong marine park",
+        "Fisherman's village night market"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Koh Samui",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Chaweng beach",
+          "description": "A full day of sightseeing: Chaweng beach and Fisherman's village night market. Return to the hotel in the evening."
+        },
+        {
+          "title": "Big Buddha temple",
+          "description": "A full day of sightseeing: Big Buddha temple. Return to the hotel in the evening."
+        },
+        {
+          "title": "Ang Thong marine park",
+          "description": "A full day of sightseeing: Ang Thong marine park. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Koh%20Samui%2C%20Thailand&z=11&output=embed"
+    },
+    {
+      "title": "Krabi Beaches & Islands",
+      "destination": "thailand",
+      "tour_type": "beach",
+      "days": 5,
+      "nights": 4,
+      "price": 48000,
+      "image": "packages/krabi-beaches-islands.jpg",
+      "overview": "Limestone cliffs, island hopping and Railay beach in Krabi.",
+      "highlights": [
+        "Railay beach",
+        "Four islands tour",
+        "Ao Nang beach",
+        "Tiger Cave temple"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Krabi",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Railay beach",
+          "description": "A full day of sightseeing: Railay beach and Tiger Cave temple. Return to the hotel in the evening."
+        },
+        {
+          "title": "Four islands tour",
+          "description": "A full day of sightseeing: Four islands tour. Return to the hotel in the evening."
+        },
+        {
+          "title": "Ao Nang beach",
+          "description": "A full day of sightseeing: Ao Nang beach. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Krabi%2C%20Thailand&z=11&output=embed"
+    },
+    {
+      "title": "Pattaya Beach & Coral Island",
+      "destination": "thailand",
+      "tour_type": "beach",
+      "days": 4,
+      "nights": 3,
+      "price": 36000,
+      "image": "packages/pattaya-beach-coral-island.jpg",
+      "overview": "A lively beach town close to Bangkok, with Coral Island, shows and the wooden Sanctuary of Truth.",
+      "highlights": [
+        "Coral Island speedboat trip",
+        "Sanctuary of Truth",
+        "Nong Nooch garden",
+        "Alcazar show"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Pattaya",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Coral Island speedboat trip",
+          "description": "A full day of sightseeing: Coral Island speedboat trip and Nong Nooch garden. Return to the hotel in the evening."
+        },
+        {
+          "title": "Sanctuary of Truth",
+          "description": "A full day of sightseeing: Sanctuary of Truth and Alcazar show. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Pattaya%2C%20Thailand&z=11&output=embed"
+    },
+    {
+      "title": "Phuket & Phi Phi Islands",
+      "destination": "thailand",
+      "tour_type": "beach",
+      "days": 5,
+      "nights": 4,
+      "price": 52000,
+      "image": "packages/phuket-phi-phi-islands.jpg",
+      "overview": "Thailand's biggest island with Patong beach, the Big Buddha and a day trip to the Phi Phi Islands.",
+      "highlights": [
+        "Phi Phi Islands day trip",
+        "Patong beach",
+        "Big Buddha",
+        "Old Phuket town"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Phuket",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Phi Phi Islands day trip",
+          "description": "A full day of sightseeing: Phi Phi Islands day trip and Old Phuket town. Return to the hotel in the evening."
+        },
+        {
+          "title": "Patong beach",
+          "description": "A full day of sightseeing: Patong beach. Return to the hotel in the evening."
+        },
+        {
+          "title": "Big Buddha",
+          "description": "A full day of sightseeing: Big Buddha. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Phuket%2C%20Thailand&z=11&output=embed"
+    },
+    {
+      "title": "Genting Highlands Day & Night",
+      "destination": "malaysia",
+      "tour_type": "hill",
+      "days": 3,
+      "nights": 2,
+      "price": 38000,
+      "image": "packages/genting-highlands-day-night.jpg",
+      "overview": "The cool city of entertainment in the hills above Kuala Lumpur, reached by the Awana Skyway cable car.",
+      "highlights": [
+        "Awana Skyway cable car",
+        "Chin Swee caves temple",
+        "Genting theme park",
+        "Premium outlets"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Genting Highlands",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Awana Skyway cable car",
+          "description": "A full day of sightseeing: Awana Skyway cable car and Chin Swee caves temple and Genting theme park and Premium outlets. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Genting%20Highlands%2C%20Malaysia&z=11&output=embed"
+    },
+    {
+      "title": "Kuala Lumpur City Tour",
+      "destination": "malaysia",
+      "tour_type": "international",
+      "days": 4,
+      "nights": 3,
+      "price": 42000,
+      "image": "packages/kuala-lumpur-city-tour.jpg",
+      "overview": "Modern towers and old temples in Malaysia's capital, from the Petronas Towers to the Batu Caves.",
+      "highlights": [
+        "Petronas Twin Towers",
+        "Batu Caves",
+        "Putrajaya",
+        "Bukit Bintang shopping"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Kuala Lumpur",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Petronas Twin Towers",
+          "description": "A full day of sightseeing: Petronas Twin Towers and Putrajaya. Return to the hotel in the evening."
+        },
+        {
+          "title": "Batu Caves",
+          "description": "A full day of sightseeing: Batu Caves and Bukit Bintang shopping. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Kuala%20Lumpur%2C%20Malaysia&z=11&output=embed"
+    },
+    {
+      "title": "Langkawi Island Holiday",
+      "destination": "malaysia",
+      "tour_type": "beach",
+      "days": 4,
+      "nights": 3,
+      "price": 48000,
+      "image": "packages/langkawi-island-holiday.jpg",
+      "overview": "Duty-free island of beaches, mangroves and the Langkawi Sky Bridge.",
+      "highlights": [
+        "Langkawi cable car and Sky Bridge",
+        "Mangrove boat tour",
+        "Cenang beach",
+        "Island hopping"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Langkawi",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Langkawi cable car and Sky Bridge",
+          "description": "A full day of sightseeing: Langkawi cable car and Sky Bridge and Cenang beach. Return to the hotel in the evening."
+        },
+        {
+          "title": "Mangrove boat tour",
+          "description": "A full day of sightseeing: Mangrove boat tour and Island hopping. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Langkawi%2C%20Malaysia&z=11&output=embed"
+    },
+    {
+      "title": "Penang Heritage & Food Tour",
+      "destination": "malaysia",
+      "tour_type": "international",
+      "days": 4,
+      "nights": 3,
+      "price": 44000,
+      "image": "packages/penang-heritage-food-tour.jpg",
+      "overview": "George Town's street art and old shophouses, hill views and Malaysia's best street food.",
+      "highlights": [
+        "George Town street art",
+        "Kek Lok Si temple",
+        "Penang Hill",
+        "Hawker food tour"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Penang",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "George Town street art",
+          "description": "A full day of sightseeing: George Town street art and Penang Hill. Return to the hotel in the evening."
+        },
+        {
+          "title": "Kek Lok Si temple",
+          "description": "A full day of sightseeing: Kek Lok Si temple and Hawker food tour. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Penang%2C%20Malaysia&z=11&output=embed"
+    },
+    {
+      "title": "Singapore City & Sentosa",
+      "destination": "singapore",
+      "tour_type": "international",
+      "days": 4,
+      "nights": 3,
+      "price": 58000,
+      "image": "packages/singapore-city-sentosa.jpg",
+      "overview": "Marina Bay, Gardens by the Bay and a full day of fun on Sentosa island.",
+      "highlights": [
+        "Gardens by the Bay",
+        "Marina Bay Sands",
+        "Sentosa and Universal Studios",
+        "Night Safari"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Singapore",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Gardens by the Bay",
+          "description": "A full day of sightseeing: Gardens by the Bay and Sentosa and Universal Studios. Return to the hotel in the evening."
+        },
+        {
+          "title": "Marina Bay Sands",
+          "description": "A full day of sightseeing: Marina Bay Sands and Night Safari. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Singapore%2C%20Singapore&z=11&output=embed"
+    },
+    {
+      "title": "Bali Island Holiday",
+      "destination": "indonesia",
+      "tour_type": "beach",
+      "days": 5,
+      "nights": 4,
+      "price": 55000,
+      "image": "packages/bali-island-holiday.jpg",
+      "overview": "Temples on the sea, rice terraces and beaches on the island of the gods.",
+      "highlights": [
+        "Tanah Lot temple",
+        "Ubud rice terraces",
+        "Uluwatu temple and Kecak dance",
+        "Kuta and Seminyak beaches"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Bali",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Tanah Lot temple",
+          "description": "A full day of sightseeing: Tanah Lot temple and Kuta and Seminyak beaches. Return to the hotel in the evening."
+        },
+        {
+          "title": "Ubud rice terraces",
+          "description": "A full day of sightseeing: Ubud rice terraces. Return to the hotel in the evening."
+        },
+        {
+          "title": "Uluwatu temple and Kecak dance",
+          "description": "A full day of sightseeing: Uluwatu temple and Kecak dance. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Bali%2C%20Indonesia&z=11&output=embed"
+    },
+    {
+      "title": "Batam Island Getaway",
+      "destination": "indonesia",
+      "tour_type": "beach",
+      "days": 3,
+      "nights": 2,
+      "price": 40000,
+      "image": "packages/batam-island-getaway.jpg",
+      "overview": "A short island break near Singapore with beaches, seafood and the Barelang bridges.",
+      "highlights": [
+        "Barelang bridges",
+        "Nongsa beach",
+        "Seafood dinner",
+        "Nagoya Hill shopping"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Batam Island",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Barelang bridges",
+          "description": "A full day of sightseeing: Barelang bridges and Nongsa beach and Seafood dinner and Nagoya Hill shopping. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Batam%20Island%2C%20Indonesia&z=11&output=embed"
+    },
+    {
+      "title": "Gili Islands Escape",
+      "destination": "indonesia",
+      "tour_type": "beach",
+      "days": 4,
+      "nights": 3,
+      "price": 58000,
+      "image": "packages/gili-islands-escape.jpg",
+      "overview": "Three small car-free islands off Lombok with turtles, coral reefs and white sand.",
+      "highlights": [
+        "Snorkelling with sea turtles",
+        "Gili Trawangan sunset",
+        "Cycling around the island",
+        "Gili Meno and Gili Air"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Gili Islands",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Snorkelling with sea turtles",
+          "description": "A full day of sightseeing: Snorkelling with sea turtles and Cycling around the island. Return to the hotel in the evening."
+        },
+        {
+          "title": "Gili Trawangan sunset",
+          "description": "A full day of sightseeing: Gili Trawangan sunset and Gili Meno and Gili Air. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Gili%20Islands%2C%20Indonesia&z=11&output=embed"
+    },
+    {
+      "title": "Jakarta City Tour",
+      "destination": "indonesia",
+      "tour_type": "international",
+      "days": 3,
+      "nights": 2,
+      "price": 42000,
+      "image": "packages/jakarta-city-tour.jpg",
+      "overview": "Indonesia's capital: the National Monument, old Batavia and the miniature park of Indonesia.",
+      "highlights": [
+        "National Monument (Monas)",
+        "Kota Tua old town",
+        "Taman Mini Indonesia Indah",
+        "Istiqlal mosque"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Jakarta",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "National Monument (Monas)",
+          "description": "A full day of sightseeing: National Monument (Monas) and Kota Tua old town and Taman Mini Indonesia Indah and Istiqlal mosque. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Jakarta%2C%20Indonesia&z=11&output=embed"
+    },
+    {
+      "title": "Lombok Island Holiday",
+      "destination": "indonesia",
+      "tour_type": "beach",
+      "days": 5,
+      "nights": 4,
+      "price": 56000,
+      "image": "packages/lombok-island-holiday.jpg",
+      "overview": "Bali's quieter neighbour, with Mount Rinjani, waterfalls and the pink beach.",
+      "highlights": [
+        "Mount Rinjani views",
+        "Tiu Kelep waterfall",
+        "Kuta Lombok beach",
+        "Pink beach boat trip"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Lombok Island",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Mount Rinjani views",
+          "description": "A full day of sightseeing: Mount Rinjani views and Pink beach boat trip. Return to the hotel in the evening."
+        },
+        {
+          "title": "Tiu Kelep waterfall",
+          "description": "A full day of sightseeing: Tiu Kelep waterfall. Return to the hotel in the evening."
+        },
+        {
+          "title": "Kuta Lombok beach",
+          "description": "A full day of sightseeing: Kuta Lombok beach. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Lombok%20Island%2C%20Indonesia&z=11&output=embed"
+    },
+    {
+      "title": "Hulhumale Beach Stay",
+      "destination": "maldives",
+      "tour_type": "beach",
+      "days": 4,
+      "nights": 3,
+      "price": 70000,
+      "image": "packages/hulhumale-beach-stay.jpg",
+      "overview": "A budget-friendly Maldives holiday on Hulhumale, next to the airport, with excursions to sandbanks and reefs.",
+      "highlights": [
+        "Hulhumale beach",
+        "Sandbank picnic",
+        "Snorkelling excursion",
+        "Dolphin cruise"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Hulhumale Island",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Hulhumale beach",
+          "description": "A full day of sightseeing: Hulhumale beach and Snorkelling excursion. Return to the hotel in the evening."
+        },
+        {
+          "title": "Sandbank picnic",
+          "description": "A full day of sightseeing: Sandbank picnic and Dolphin cruise. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Hulhumale%20Island%2C%20Maldives&z=11&output=embed"
+    },
+    {
+      "title": "Male City & Island Tour",
+      "destination": "maldives",
+      "tour_type": "beach",
+      "days": 4,
+      "nights": 3,
+      "price": 75000,
+      "image": "packages/male-city-island-tour.jpg",
+      "overview": "The busy capital of the Maldives, with its fish market and mosques, plus day trips to nearby resort islands.",
+      "highlights": [
+        "Old Friday Mosque",
+        "Male fish market",
+        "Resort island day trip",
+        "Sunset cruise"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Male City",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Old Friday Mosque",
+          "description": "A full day of sightseeing: Old Friday Mosque and Resort island day trip. Return to the hotel in the evening."
+        },
+        {
+          "title": "Male fish market",
+          "description": "A full day of sightseeing: Male fish market and Sunset cruise. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Male%20City%2C%20Maldives&z=11&output=embed"
+    },
+    {
+      "title": "Colombo & Kandy Tour",
+      "destination": "sri-lanka",
+      "tour_type": "international",
+      "days": 5,
+      "nights": 4,
+      "price": 48000,
+      "image": "packages/colombo-kandy-tour.jpg",
+      "overview": "Sri Lanka's capital by the sea, with a trip to the hill city of Kandy and its Temple of the Tooth.",
+      "highlights": [
+        "Gangaramaya temple",
+        "Galle Face Green",
+        "Temple of the Tooth in Kandy",
+        "Pinnawala elephant orphanage"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Colombo",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Gangaramaya temple",
+          "description": "A full day of sightseeing: Gangaramaya temple and Pinnawala elephant orphanage. Return to the hotel in the evening."
+        },
+        {
+          "title": "Galle Face Green",
+          "description": "A full day of sightseeing: Galle Face Green. Return to the hotel in the evening."
+        },
+        {
+          "title": "Temple of the Tooth in Kandy",
+          "description": "A full day of sightseeing: Temple of the Tooth in Kandy. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Colombo%2C%20Sri%20Lanka&z=11&output=embed"
+    },
+    {
+      "title": "Ha Long Bay Cruise",
+      "destination": "vietnam",
+      "tour_type": "beach",
+      "days": 4,
+      "nights": 3,
+      "price": 58000,
+      "image": "packages/ha-long-bay-cruise.jpg",
+      "overview": "Sail among thousands of limestone islands in Ha Long Bay, with a night on a cruise boat.",
+      "highlights": [
+        "Overnight cruise",
+        "Sung Sot cave",
+        "Kayaking in the bay",
+        "Ti Top island viewpoint"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Ha Long Bay",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Overnight cruise",
+          "description": "A full day of sightseeing: Overnight cruise and Kayaking in the bay. Return to the hotel in the evening."
+        },
+        {
+          "title": "Sung Sot cave",
+          "description": "A full day of sightseeing: Sung Sot cave and Ti Top island viewpoint. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Ha%20Long%20Bay%2C%20Vietnam&z=11&output=embed"
+    },
+    {
+      "title": "Hanoi Old Quarter Tour",
+      "destination": "vietnam",
+      "tour_type": "international",
+      "days": 3,
+      "nights": 2,
+      "price": 46000,
+      "image": "packages/hanoi-old-quarter-tour.jpg",
+      "overview": "Vietnam's capital, with its busy old quarter, lakes, temples and famous street food.",
+      "highlights": [
+        "Hoan Kiem Lake",
+        "Old Quarter walk",
+        "Temple of Literature",
+        "Water puppet show"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Hanoi",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Hoan Kiem Lake",
+          "description": "A full day of sightseeing: Hoan Kiem Lake and Old Quarter walk and Temple of Literature and Water puppet show. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Hanoi%2C%20Vietnam&z=11&output=embed"
+    },
+    {
+      "title": "Abu Dhabi City Tour",
+      "destination": "uae",
+      "tour_type": "international",
+      "days": 3,
+      "nights": 2,
+      "price": 55000,
+      "image": "packages/abu-dhabi-city-tour.jpg",
+      "overview": "The capital of the UAE, with the Sheikh Zayed Grand Mosque, the Louvre Abu Dhabi and Ferrari World.",
+      "highlights": [
+        "Sheikh Zayed Grand Mosque",
+        "Louvre Abu Dhabi",
+        "Ferrari World",
+        "Corniche"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Abu Dhabi",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Sheikh Zayed Grand Mosque",
+          "description": "A full day of sightseeing: Sheikh Zayed Grand Mosque and Louvre Abu Dhabi and Ferrari World and Corniche. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Abu%20Dhabi%2C%20UAE&z=11&output=embed"
+    },
+    {
+      "title": "Dubai City & Desert Safari",
+      "destination": "uae",
+      "tour_type": "international",
+      "days": 5,
+      "nights": 4,
+      "price": 68000,
+      "image": "packages/dubai-city-desert-safari.jpg",
+      "overview": "Skyscrapers, desert dunes and shopping in Dubai, from the Burj Khalifa to a desert safari.",
+      "highlights": [
+        "Burj Khalifa observation deck",
+        "Desert safari with dinner",
+        "Dhow cruise at Dubai Marina",
+        "Dubai Mall and fountain show"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Dubai",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Burj Khalifa observation deck",
+          "description": "A full day of sightseeing: Burj Khalifa observation deck and Dubai Mall and fountain show. Return to the hotel in the evening."
+        },
+        {
+          "title": "Desert safari with dinner",
+          "description": "A full day of sightseeing: Desert safari with dinner. Return to the hotel in the evening."
+        },
+        {
+          "title": "Dhow cruise at Dubai Marina",
+          "description": "A full day of sightseeing: Dhow cruise at Dubai Marina. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Dubai%2C%20UAE&z=11&output=embed"
+    },
+    {
+      "title": "Bursa & Uludag Tour",
+      "destination": "turkey",
+      "tour_type": "international",
+      "days": 3,
+      "nights": 2,
+      "price": 72000,
+      "image": "packages/bursa-uludag-tour.jpg",
+      "overview": "The first Ottoman capital, with old mosques, silk bazaars and the cable car up Mount Uludag.",
+      "highlights": [
+        "Grand Mosque of Bursa",
+        "Uludag cable car",
+        "Koza Han silk bazaar",
+        "Cumalikizik village"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Bursa City",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Grand Mosque of Bursa",
+          "description": "A full day of sightseeing: Grand Mosque of Bursa and Uludag cable car and Koza Han silk bazaar and Cumalikizik village. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Bursa%20City%2C%20Turkey&z=11&output=embed"
+    },
+    {
+      "title": "Istanbul Two Continents Tour",
+      "destination": "turkey",
+      "tour_type": "international",
+      "days": 5,
+      "nights": 4,
+      "price": 92000,
+      "image": "packages/istanbul-two-continents-tour.jpg",
+      "overview": "The city on two continents, with the Blue Mosque, Hagia Sophia and a Bosphorus cruise.",
+      "highlights": [
+        "Blue Mosque and Hagia Sophia",
+        "Topkapi Palace",
+        "Bosphorus cruise",
+        "Grand Bazaar"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Istanbul",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Blue Mosque and Hagia Sophia",
+          "description": "A full day of sightseeing: Blue Mosque and Hagia Sophia and Grand Bazaar. Return to the hotel in the evening."
+        },
+        {
+          "title": "Topkapi Palace",
+          "description": "A full day of sightseeing: Topkapi Palace. Return to the hotel in the evening."
+        },
+        {
+          "title": "Bosphorus cruise",
+          "description": "A full day of sightseeing: Bosphorus cruise. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Istanbul%2C%20Turkey&z=11&output=embed"
+    },
+    {
+      "title": "Princes' Islands Day Escape",
+      "destination": "turkey",
+      "tour_type": "beach",
+      "days": 3,
+      "nights": 2,
+      "price": 70000,
+      "image": "packages/princes-islands-day-escape.jpg",
+      "overview": "Car-free islands in the Sea of Marmara, with old wooden mansions, pine forests and seaside cafes.",
+      "highlights": [
+        "Ferry from Istanbul",
+        "Buyukada island",
+        "Cycling and horse-cart free streets",
+        "Aya Yorgi hilltop"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Princes Island",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Ferry from Istanbul",
+          "description": "A full day of sightseeing: Ferry from Istanbul and Buyukada island and Cycling and horse-cart free streets and Aya Yorgi hilltop. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Princes%20Island%2C%20Turkey&z=11&output=embed"
+    },
+    {
+      "title": "Alexandria Mediterranean Tour",
+      "destination": "egypt",
+      "tour_type": "international",
+      "days": 3,
+      "nights": 2,
+      "price": 78000,
+      "image": "packages/alexandria-mediterranean-tour.jpg",
+      "overview": "Egypt's Mediterranean city, with the new great library, Qaitbay citadel and Roman catacombs.",
+      "highlights": [
+        "Bibliotheca Alexandrina",
+        "Citadel of Qaitbay",
+        "Catacombs of Kom El Shoqafa",
+        "Montaza palace gardens"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Alexandria",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Bibliotheca Alexandrina",
+          "description": "A full day of sightseeing: Bibliotheca Alexandrina and Citadel of Qaitbay and Catacombs of Kom El Shoqafa and Montaza palace gardens. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Alexandria%2C%20Egypt&z=11&output=embed"
+    },
+    {
+      "title": "Cairo & Pyramids of Giza",
+      "destination": "egypt",
+      "tour_type": "international",
+      "days": 5,
+      "nights": 4,
+      "price": 95000,
+      "image": "packages/cairo-pyramids-of-giza.jpg",
+      "overview": "The pyramids of Giza, the Sphinx, the Egyptian Museum and a dinner cruise on the Nile.",
+      "highlights": [
+        "Pyramids of Giza and the Sphinx",
+        "Grand Egyptian Museum",
+        "Khan el-Khalili bazaar",
+        "Nile dinner cruise"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Cairo",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Pyramids of Giza and the Sphinx",
+          "description": "A full day of sightseeing: Pyramids of Giza and the Sphinx and Nile dinner cruise. Return to the hotel in the evening."
+        },
+        {
+          "title": "Grand Egyptian Museum",
+          "description": "A full day of sightseeing: Grand Egyptian Museum. Return to the hotel in the evening."
+        },
+        {
+          "title": "Khan el-Khalili bazaar",
+          "description": "A full day of sightseeing: Khan el-Khalili bazaar. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Cairo%2C%20Egypt&z=11&output=embed"
+    },
+    {
+      "title": "Brisbane City & Koala Tour",
+      "destination": "australia",
+      "tour_type": "international",
+      "days": 5,
+      "nights": 4,
+      "price": 165000,
+      "image": "packages/brisbane-city-koala-tour.jpg",
+      "overview": "Sunny Brisbane on the river, with koalas at Lone Pine, South Bank and city lookouts.",
+      "highlights": [
+        "Lone Pine Koala Sanctuary",
+        "South Bank parklands",
+        "Story Bridge and river walk",
+        "Mount Coot-tha lookout"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Brisbane",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Lone Pine Koala Sanctuary",
+          "description": "A full day of sightseeing: Lone Pine Koala Sanctuary and Mount Coot-tha lookout. Return to the hotel in the evening."
+        },
+        {
+          "title": "South Bank parklands",
+          "description": "A full day of sightseeing: South Bank parklands. Return to the hotel in the evening."
+        },
+        {
+          "title": "Story Bridge and river walk",
+          "description": "A full day of sightseeing: Story Bridge and river walk. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Brisbane%2C%20Australia&z=11&output=embed"
+    },
+    {
+      "title": "Gold Coast Beach & Theme Parks",
+      "destination": "australia",
+      "tour_type": "beach",
+      "days": 5,
+      "nights": 4,
+      "price": 175000,
+      "image": "packages/gold-coast-beach-theme-parks.jpg",
+      "overview": "Golden beaches, theme parks and the rainforest of the hinterland on Australia's Gold Coast.",
+      "highlights": [
+        "Surfers Paradise beach",
+        "SkyPoint observation deck",
+        "Theme park day",
+        "Springbrook National Park"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Gold Coast",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Surfers Paradise beach",
+          "description": "A full day of sightseeing: Surfers Paradise beach and Springbrook National Park. Return to the hotel in the evening."
+        },
+        {
+          "title": "SkyPoint observation deck",
+          "description": "A full day of sightseeing: SkyPoint observation deck. Return to the hotel in the evening."
+        },
+        {
+          "title": "Theme park day",
+          "description": "A full day of sightseeing: Theme park day. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Gold%20Coast%2C%20Australia&z=11&output=embed"
+    },
+    {
+      "title": "Melbourne & Great Ocean Road",
+      "destination": "australia",
+      "tour_type": "international",
+      "days": 5,
+      "nights": 4,
+      "price": 170000,
+      "image": "packages/melbourne-great-ocean-road.jpg",
+      "overview": "Laneways, cafes and culture in Melbourne, with a day on the Great Ocean Road.",
+      "highlights": [
+        "Great Ocean Road and Twelve Apostles",
+        "Melbourne laneways",
+        "Phillip Island penguin parade",
+        "Queen Victoria Market"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Melbourne",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Great Ocean Road and Twelve Apostles",
+          "description": "A full day of sightseeing: Great Ocean Road and Twelve Apostles and Queen Victoria Market. Return to the hotel in the evening."
+        },
+        {
+          "title": "Melbourne laneways",
+          "description": "A full day of sightseeing: Melbourne laneways. Return to the hotel in the evening."
+        },
+        {
+          "title": "Phillip Island penguin parade",
+          "description": "A full day of sightseeing: Phillip Island penguin parade. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Melbourne%2C%20Australia&z=11&output=embed"
+    },
+    {
+      "title": "Sydney Harbour Highlights",
+      "destination": "australia",
+      "tour_type": "international",
+      "days": 5,
+      "nights": 4,
+      "price": 180000,
+      "image": "packages/sydney-harbour-highlights.jpg",
+      "overview": "The Opera House, the Harbour Bridge, Bondi beach and the Blue Mountains.",
+      "highlights": [
+        "Sydney Opera House",
+        "Harbour Bridge and Circular Quay",
+        "Bondi to Coogee coastal walk",
+        "Blue Mountains day trip"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Sydney",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Sydney Opera House",
+          "description": "A full day of sightseeing: Sydney Opera House and Blue Mountains day trip. Return to the hotel in the evening."
+        },
+        {
+          "title": "Harbour Bridge and Circular Quay",
+          "description": "A full day of sightseeing: Harbour Bridge and Circular Quay. Return to the hotel in the evening."
+        },
+        {
+          "title": "Bondi to Coogee coastal walk",
+          "description": "A full day of sightseeing: Bondi to Coogee coastal walk. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Sydney%2C%20Australia&z=11&output=embed"
+    },
+    {
+      "title": "Banff & Lake Louise Rockies",
+      "destination": "canada",
+      "tour_type": "hill",
+      "days": 5,
+      "nights": 4,
+      "price": 210000,
+      "image": "packages/banff-lake-louise-rockies.jpg",
+      "overview": "Turquoise lakes and snow peaks in Banff National Park, the heart of the Canadian Rockies.",
+      "highlights": [
+        "Lake Louise",
+        "Moraine Lake",
+        "Banff Gondola",
+        "Icefields Parkway drive"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Banff",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Lake Louise",
+          "description": "A full day of sightseeing: Lake Louise and Icefields Parkway drive. Return to the hotel in the evening."
+        },
+        {
+          "title": "Moraine Lake",
+          "description": "A full day of sightseeing: Moraine Lake. Return to the hotel in the evening."
+        },
+        {
+          "title": "Banff Gondola",
+          "description": "A full day of sightseeing: Banff Gondola. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Banff%2C%20Canada&z=11&output=embed"
+    },
+    {
+      "title": "Calgary City & Rockies Gateway",
+      "destination": "canada",
+      "tour_type": "international",
+      "days": 4,
+      "nights": 3,
+      "price": 195000,
+      "image": "packages/calgary-city-rockies-gateway.jpg",
+      "overview": "Canada's cowboy city at the foot of the Rockies, with an easy day trip to Banff.",
+      "highlights": [
+        "Calgary Tower",
+        "Heritage Park",
+        "Prince's Island Park",
+        "Day trip to Banff"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Calgary",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Calgary Tower",
+          "description": "A full day of sightseeing: Calgary Tower and Prince's Island Park. Return to the hotel in the evening."
+        },
+        {
+          "title": "Heritage Park",
+          "description": "A full day of sightseeing: Heritage Park and Day trip to Banff. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Calgary%2C%20Canada&z=11&output=embed"
+    },
+    {
+      "title": "Montreal Old Town Tour",
+      "destination": "canada",
+      "tour_type": "international",
+      "days": 4,
+      "nights": 3,
+      "price": 195000,
+      "image": "packages/montreal-old-town-tour.jpg",
+      "overview": "French-speaking Montreal, with cobbled Old Montreal, the Notre-Dame Basilica and Mount Royal.",
+      "highlights": [
+        "Notre-Dame Basilica",
+        "Old Montreal walk",
+        "Mount Royal lookout",
+        "Jean-Talon market"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Montreal",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Notre-Dame Basilica",
+          "description": "A full day of sightseeing: Notre-Dame Basilica and Mount Royal lookout. Return to the hotel in the evening."
+        },
+        {
+          "title": "Old Montreal walk",
+          "description": "A full day of sightseeing: Old Montreal walk and Jean-Talon market. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Montreal%2C%20Canada&z=11&output=embed"
+    },
+    {
+      "title": "Ottawa Capital Tour",
+      "destination": "canada",
+      "tour_type": "international",
+      "days": 3,
+      "nights": 2,
+      "price": 185000,
+      "image": "packages/ottawa-capital-tour.jpg",
+      "overview": "Canada's capital, with Parliament Hill, the Rideau Canal and national museums.",
+      "highlights": [
+        "Parliament Hill",
+        "Rideau Canal",
+        "ByWard Market",
+        "Canadian Museum of History"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Ottawa",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Parliament Hill",
+          "description": "A full day of sightseeing: Parliament Hill and Rideau Canal and ByWard Market and Canadian Museum of History. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Ottawa%2C%20Canada&z=11&output=embed"
+    },
+    {
+      "title": "Quebec City Heritage Tour",
+      "destination": "canada",
+      "tour_type": "international",
+      "days": 4,
+      "nights": 3,
+      "price": 195000,
+      "image": "packages/quebec-city-heritage-tour.jpg",
+      "overview": "The walled old city of Quebec with the Chateau Frontenac and Montmorency Falls.",
+      "highlights": [
+        "Chateau Frontenac",
+        "Old Quebec walls",
+        "Montmorency Falls",
+        "Petit-Champlain quarter"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Quebec",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Chateau Frontenac",
+          "description": "A full day of sightseeing: Chateau Frontenac and Montmorency Falls. Return to the hotel in the evening."
+        },
+        {
+          "title": "Old Quebec walls",
+          "description": "A full day of sightseeing: Old Quebec walls and Petit-Champlain quarter. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Quebec%2C%20Canada&z=11&output=embed"
+    },
+    {
+      "title": "Toronto & Niagara Tour",
+      "destination": "canada",
+      "tour_type": "international",
+      "days": 5,
+      "nights": 4,
+      "price": 205000,
+      "image": "packages/toronto-niagara-tour.jpg",
+      "overview": "Canada's biggest city, with the CN Tower, island views and a day trip to Niagara Falls.",
+      "highlights": [
+        "CN Tower",
+        "Toronto Islands",
+        "Niagara Falls day trip",
+        "Distillery district"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Toronto",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "CN Tower",
+          "description": "A full day of sightseeing: CN Tower and Distillery district. Return to the hotel in the evening."
+        },
+        {
+          "title": "Toronto Islands",
+          "description": "A full day of sightseeing: Toronto Islands. Return to the hotel in the evening."
+        },
+        {
+          "title": "Niagara Falls day trip",
+          "description": "A full day of sightseeing: Niagara Falls day trip. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Toronto%2C%20Canada&z=11&output=embed"
+    },
+    {
+      "title": "Vancouver Coast & Mountains",
+      "destination": "canada",
+      "tour_type": "international",
+      "days": 5,
+      "nights": 4,
+      "price": 210000,
+      "image": "packages/vancouver-coast-mountains.jpg",
+      "overview": "Ocean, rainforest and mountains in Vancouver, with Stanley Park and the Capilano bridge.",
+      "highlights": [
+        "Stanley Park",
+        "Capilano Suspension Bridge",
+        "Granville Island",
+        "Grouse Mountain"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Vancouver",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Stanley Park",
+          "description": "A full day of sightseeing: Stanley Park and Grouse Mountain. Return to the hotel in the evening."
+        },
+        {
+          "title": "Capilano Suspension Bridge",
+          "description": "A full day of sightseeing: Capilano Suspension Bridge. Return to the hotel in the evening."
+        },
+        {
+          "title": "Granville Island",
+          "description": "A full day of sightseeing: Granville Island. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Vancouver%2C%20Canada&z=11&output=embed"
+    },
+    {
+      "title": "Las Vegas & Grand Canyon",
+      "destination": "usa",
+      "tour_type": "international",
+      "days": 4,
+      "nights": 3,
+      "price": 215000,
+      "image": "packages/las-vegas-grand-canyon.jpg",
+      "overview": "The bright lights of the Las Vegas Strip, shows and a day trip to the Grand Canyon.",
+      "highlights": [
+        "Las Vegas Strip",
+        "Bellagio fountains",
+        "Grand Canyon day trip",
+        "Hoover Dam"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Las Vegas",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Las Vegas Strip",
+          "description": "A full day of sightseeing: Las Vegas Strip and Grand Canyon day trip. Return to the hotel in the evening."
+        },
+        {
+          "title": "Bellagio fountains",
+          "description": "A full day of sightseeing: Bellagio fountains and Hoover Dam. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Las%20Vegas%2C%20USA&z=11&output=embed"
+    },
+    {
+      "title": "Los Angeles & Hollywood",
+      "destination": "usa",
+      "tour_type": "international",
+      "days": 5,
+      "nights": 4,
+      "price": 225000,
+      "image": "packages/los-angeles-hollywood.jpg",
+      "overview": "Hollywood, the beaches of Santa Monica and a day at Universal Studios.",
+      "highlights": [
+        "Hollywood Walk of Fame",
+        "Universal Studios",
+        "Santa Monica pier",
+        "Griffith Observatory"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Los Angeles",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Hollywood Walk of Fame",
+          "description": "A full day of sightseeing: Hollywood Walk of Fame and Griffith Observatory. Return to the hotel in the evening."
+        },
+        {
+          "title": "Universal Studios",
+          "description": "A full day of sightseeing: Universal Studios. Return to the hotel in the evening."
+        },
+        {
+          "title": "Santa Monica pier",
+          "description": "A full day of sightseeing: Santa Monica pier. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Los%20Angeles%2C%20USA&z=11&output=embed"
+    },
+    {
+      "title": "Manhattan Highlights",
+      "destination": "usa",
+      "tour_type": "international",
+      "days": 4,
+      "nights": 3,
+      "price": 220000,
+      "image": "packages/manhattan-highlights.jpg",
+      "overview": "The heart of New York: Times Square, Central Park and the skyline from the top of the city.",
+      "highlights": [
+        "Times Square",
+        "Central Park",
+        "Empire State Building",
+        "Fifth Avenue"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Manhattan",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Times Square",
+          "description": "A full day of sightseeing: Times Square and Empire State Building. Return to the hotel in the evening."
+        },
+        {
+          "title": "Central Park",
+          "description": "A full day of sightseeing: Central Park and Fifth Avenue. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Manhattan%2C%20USA&z=11&output=embed"
+    },
+    {
+      "title": "New York City Tour",
+      "destination": "usa",
+      "tour_type": "international",
+      "days": 5,
+      "nights": 4,
+      "price": 230000,
+      "image": "packages/new-york-city-tour.jpg",
+      "overview": "Five days in New York, from the Statue of Liberty to Brooklyn Bridge and Broadway.",
+      "highlights": [
+        "Statue of Liberty",
+        "Brooklyn Bridge",
+        "9/11 Memorial",
+        "Broadway show"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in New York",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Statue of Liberty",
+          "description": "A full day of sightseeing: Statue of Liberty and Broadway show. Return to the hotel in the evening."
+        },
+        {
+          "title": "Brooklyn Bridge",
+          "description": "A full day of sightseeing: Brooklyn Bridge. Return to the hotel in the evening."
+        },
+        {
+          "title": "9/11 Memorial",
+          "description": "A full day of sightseeing: 9/11 Memorial. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=New%20York%2C%20USA&z=11&output=embed"
+    },
+    {
+      "title": "Niagara Falls Tour",
+      "destination": "usa",
+      "tour_type": "nature",
+      "days": 3,
+      "nights": 2,
+      "price": 200000,
+      "image": "packages/niagara-falls-tour.jpg",
+      "overview": "Get close to the thundering Niagara Falls by boat, walkway and lookout.",
+      "highlights": [
+        "Maid of the Mist boat ride",
+        "Cave of the Winds",
+        "Niagara Falls State Park",
+        "Falls by night"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Niagara",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Maid of the Mist boat ride",
+          "description": "A full day of sightseeing: Maid of the Mist boat ride and Cave of the Winds and Niagara Falls State Park and Falls by night. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Niagara%2C%20USA&z=11&output=embed"
+    },
+    {
+      "title": "San Francisco Bay Tour",
+      "destination": "usa",
+      "tour_type": "international",
+      "days": 4,
+      "nights": 3,
+      "price": 220000,
+      "image": "packages/san-francisco-bay-tour.jpg",
+      "overview": "Golden Gate Bridge, cable cars and Alcatraz in the city by the bay.",
+      "highlights": [
+        "Golden Gate Bridge",
+        "Alcatraz island",
+        "Cable car ride",
+        "Fisherman's Wharf"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in San Francisco",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "Golden Gate Bridge",
+          "description": "A full day of sightseeing: Golden Gate Bridge and Cable car ride. Return to the hotel in the evening."
+        },
+        {
+          "title": "Alcatraz island",
+          "description": "A full day of sightseeing: Alcatraz island and Fisherman's Wharf. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=San%20Francisco%2C%20USA&z=11&output=embed"
+    },
+    {
+      "title": "Washington DC Capital Tour",
+      "destination": "usa",
+      "tour_type": "international",
+      "days": 3,
+      "nights": 2,
+      "price": 210000,
+      "image": "packages/washington-dc-capital-tour.jpg",
+      "overview": "America's capital, with the Capitol, the White House and the free Smithsonian museums.",
+      "highlights": [
+        "United States Capitol",
+        "White House",
+        "Lincoln Memorial",
+        "Smithsonian museums"
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival in Washington DC",
+          "description": "Meet our representative at the airport and transfer to the hotel. The rest of the day is free to relax and explore nearby."
+        },
+        {
+          "title": "United States Capitol",
+          "description": "A full day of sightseeing: United States Capitol and White House and Lincoln Memorial and Smithsonian museums. Return to the hotel in the evening."
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and check out, then transfer to the airport for your flight home."
+        }
+      ],
+      "included": [
+        "Hotel accommodation (3-star or similar)",
+        "Daily breakfast",
+        "Airport pick-up and drop-off",
+        "Sightseeing by private car as per the plan",
+        "English speaking local guide",
+        "Visa document support"
+      ],
+      "excluded": [
+        "International air tickets",
+        "Visa fee and travel insurance",
+        "Lunch and dinner",
+        "Entry fees, tips and personal expenses"
+      ],
+      "group_size": "Up to 15 people",
+      "languages": "Bengali, English",
+      "map_embed_url": "https://maps.google.com/maps?q=Washington%20DC%2C%20USA&z=11&output=embed"
+    }
+  ]
+}
