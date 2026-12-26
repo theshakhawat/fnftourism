@@ -67,21 +67,6 @@ class Setting extends Model
     public const string MAIL = 'mail';
 
     /**
-     * Key holding the SSLCommerz payment gateway account saved from the admin panel.
-     */
-    public const string SSLCOMMERZ = 'sslcommerz';
-
-    /**
-     * SSLCommerz modes: sandbox takes test cards only, live takes real payments.
-     *
-     * @var array<string, string>
-     */
-    public const array SSLCOMMERZ_HOSTS = [
-        'sandbox' => 'https://sandbox.sslcommerz.com',
-        'live' => 'https://securepay.sslcommerz.com',
-    ];
-
-    /**
      * Key holding the website name, logo, icon, SEO texts and custom CSS.
      */
     public const string GENERAL = 'general';
@@ -453,68 +438,6 @@ class Setting extends Model
             'from_name' => (string) ($saved['from_name'] ?? ''),
             'has_password' => filled($saved['password'] ?? null),
         ];
-    }
-
-    /**
-     * SSLCommerz settings saved from the admin panel, without the store password; null until saved.
-     *
-     * @return array{enabled: bool, mode: string, store_id: string, has_password: bool}|null
-     */
-    public static function sslCommerzSettings(): ?array
-    {
-        $saved = static::get(self::SSLCOMMERZ);
-
-        if (! is_array($saved) || blank($saved['store_id'] ?? null)) {
-            return null;
-        }
-
-        return [
-            'enabled' => (bool) ($saved['enabled'] ?? false),
-            'mode' => array_key_exists($saved['mode'] ?? null, self::SSLCOMMERZ_HOSTS) ? $saved['mode'] : 'sandbox',
-            'store_id' => (string) $saved['store_id'],
-            'has_password' => filled($saved['store_password'] ?? null),
-        ];
-    }
-
-    /**
-     * Everything needed to talk to SSLCommerz, with the store password decrypted;
-     * null when the account is not set up or the password can no longer be read (APP_KEY changed).
-     *
-     * @return array{enabled: bool, sandbox: bool, store_id: string, store_password: string, session_url: string, validation_url: string}|null
-     */
-    public static function sslCommerzCredentials(): ?array
-    {
-        $settings = self::sslCommerzSettings();
-        $encrypted = static::get(self::SSLCOMMERZ)['store_password'] ?? null;
-
-        if ($settings === null || blank($encrypted)) {
-            return null;
-        }
-
-        try {
-            $password = Crypt::decryptString($encrypted);
-        } catch (DecryptException) {
-            return null;
-        }
-
-        $host = self::SSLCOMMERZ_HOSTS[$settings['mode']];
-
-        return [
-            'enabled' => $settings['enabled'],
-            'sandbox' => $settings['mode'] === 'sandbox',
-            'store_id' => $settings['store_id'],
-            'store_password' => $password,
-            'session_url' => "{$host}/gwprocess/v4/api.php",
-            'validation_url' => "{$host}/validator/api/validationserverAPI.php",
-        ];
-    }
-
-    /**
-     * Whether the website can take online payments through SSLCommerz right now.
-     */
-    public static function acceptsOnlinePayments(): bool
-    {
-        return self::sslCommerzCredentials()['enabled'] ?? false;
     }
 
     /**

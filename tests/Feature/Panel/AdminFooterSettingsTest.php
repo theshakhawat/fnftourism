@@ -75,7 +75,7 @@ class AdminFooterSettingsTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Admin/FooterSettings')
                 ->where('settings.columns.0.links.0.label', 'Home')
-                ->where('contact.phone', Setting::contact()['phone'])
+                ->where('contact.phones.0', Setting::contact()['phone'])
                 ->where('limits.columns', 3));
     }
 

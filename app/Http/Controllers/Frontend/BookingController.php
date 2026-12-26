@@ -9,18 +9,20 @@ use App\Models\TourPackage;
 use App\Models\User;
 use App\Notifications\BookingPlaced;
 use App\Notifications\BookingRequested;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Notification;
-use Symfony\Component\HttpFoundation\Response;
+use Inertia\Inertia;
 
 class BookingController extends Controller
 {
     /**
-     * Book a tour package for the traveler (a guest gets an account), notify every admin,
-     * then go to the payment page. Prices are taken from the package, never from the form.
+     * Save a booking request for a tour package (a guest gets an account) and notify every admin.
+     * The request stays pending until the team confirms it, and shows in the traveler's dashboard.
+     * Prices are taken from the package, never from the form.
      */
-    public function store(StoreBookingRequest $request, TourPackage $tourPackage): Response
+    public function store(StoreBookingRequest $request, TourPackage $tourPackage): RedirectResponse
     {
-        $details = $request->safe()->except('website');
+        $details = $request->safe()->except(['website', 'password']);
         $traveler = $request->traveler();
 
         $booking = Booking::create([
@@ -37,6 +39,8 @@ class BookingController extends Controller
         Notification::send(User::query()->admins()->get(), new BookingRequested($booking));
         $booking->notifyTraveler(new BookingPlaced($booking));
 
-        return $this->checkoutOrShow($booking, "Booking {$booking->reference} was sent. Our team will contact you to confirm it.");
+        Inertia::flash('success', "Booking request {$booking->reference} was sent. Our team will contact you to confirm it.");
+
+        return to_route('user.bookings.show', $booking);
     }
 }

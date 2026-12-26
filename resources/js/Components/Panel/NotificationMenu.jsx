@@ -86,7 +86,7 @@ export default function NotificationMenu() {
                         <p className="text-xs text-gray-500">
                             {isAdmin
                                 ? "You'll be notified when someone contacts you."
-                                : "Updates about your bookings, visas and payments will show up here."}
+                                : "Updates about your bookings and visas will show up here."}
                         </p>
                     </div>
                 ) : (

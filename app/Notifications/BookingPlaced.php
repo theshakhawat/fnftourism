@@ -26,13 +26,13 @@ class BookingPlaced extends TravelerUpdate
         return [
             'kind' => 'booking',
             'booking_id' => $booking->id,
-            'title' => "Booking {$booking->reference} received",
+            'title' => "Booking request {$booking->reference} received",
             'body' => sprintf(
                 '%s · %s · %s. %s',
                 $booking->package_title,
                 $booking->travel_date->format('j M Y'),
                 self::travelers($booking->travelerCount()),
-                $booking->isPaid() ? 'We will confirm it soon.' : 'Pay to confirm your seats.',
+                'Our team will contact you to confirm it.',
             ),
             'url' => route('user.bookings.show', $booking, absolute: false),
         ];

@@ -17,6 +17,8 @@ use Throwable;
  * For forms that need a traveler account (booking a tour, applying for a visa).
  * Signed-in travelers use their own account; guests get one made from the name,
  * email and phone they type and are signed in, unless the email already has an account.
+ * A form that also asks for a password gives the account that password; otherwise the
+ * traveler is emailed a link to choose one.
  */
 trait IdentifiesTraveler
 {
@@ -75,7 +77,7 @@ trait IdentifiesTraveler
 
     /**
      * The signed-in traveler, or a new account for the guest, signed in straight away.
-     * The new traveler gets an email with a link to choose a password, sent after the response.
+     * Without a password from the form, the new traveler is emailed a link to choose one.
      */
     public function traveler(): User
     {
@@ -83,17 +85,23 @@ trait IdentifiesTraveler
             return $this->user();
         }
 
+        $password = $this->validated('password');
+
         $user = User::create([
             'name' => $this->validated('name'),
             'email' => $this->validated('email'),
             'phone' => $this->validated('phone'),
-            'password' => Str::password(32),
+            'password' => $password ?? Str::password(32),
         ]);
 
         Auth::login($user);
         $this->session()->regenerate();
 
-        // Sent after the response, so a slow or broken mail server never holds up the booking or payment.
+        if ($password !== null) {
+            return $user;
+        }
+
+        // Sent after the response, so a slow or broken mail server never holds up the application.
         defer(function () use ($user): void {
             try {
                 $user->notify(new TravelerAccountCreated);

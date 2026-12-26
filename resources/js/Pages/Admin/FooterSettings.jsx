@@ -288,7 +288,7 @@ function FooterPreview({ data, contact, siteName }) {
         .replaceAll("{site}", siteName);
     const contactLines = data.contact.is_visible
         ? [
-              data.contact.show_phone && { icon: Phone, text: contact.phone },
+              data.contact.show_phone && { icon: Phone, text: contact.phones.join(", ") },
               data.contact.show_email && { icon: Mail, text: contact.email },
               data.contact.show_address &&
                   contact.address.length > 0 && {
@@ -615,7 +615,7 @@ export default function FooterSettings({ settings, contact, limits, pages, site 
                                             show_phone: value,
                                         })
                                     }
-                                    label={`Phone (${contact.phone})`}
+                                    label={`Phone numbers (${contact.phones.length})`}
                                 />
                                 <ToggleSwitch
                                     checked={data.contact.show_email}

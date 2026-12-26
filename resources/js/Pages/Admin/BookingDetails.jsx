@@ -17,8 +17,6 @@ import {
     XCircle,
 } from 'lucide-react';
 import BookingStatusBadge from '@/Components/Admin/BookingStatusBadge';
-import PaymentBadge from '@/Components/Payment/PaymentBadge';
-import PaymentHistory from '@/Components/Payment/PaymentHistory';
 import Avatar from '@/Components/Panel/Avatar';
 import ConfirmModal from '@/Components/Panel/ConfirmModal';
 import PanelCard from '@/Components/Panel/PanelCard';
@@ -48,7 +46,7 @@ function Figure({ label, value }) {
     );
 }
 
-export default function BookingDetails({ booking, payments }) {
+export default function BookingDetails({ booking }) {
     const [confirmDelete, setConfirmDelete] = useState(false);
     const [deleting, setDeleting] = useState(false);
     const [updating, setUpdating] = useState(null);
@@ -99,7 +97,6 @@ export default function BookingDetails({ booking, payments }) {
                         </div>
                         <div className="flex flex-wrap gap-2">
                             <BookingStatusBadge status={booking.status} label={booking.status_label} className="text-sm" />
-                            <PaymentBadge paid={booking.paid_at !== null} className="text-sm" />
                         </div>
                     </div>
 
@@ -243,16 +240,6 @@ export default function BookingDetails({ booking, payments }) {
                                 <Mail className="size-4" /> Email
                             </a>
                         </div>
-                    </PanelCard>
-
-                    <PanelCard title="Online payment">
-                        {booking.paid_at && (
-                            <p className="mb-4 text-sm text-gray-600">
-                                <span className="font-semibold text-brand-700">{formatPrice(booking.estimated_total)} paid</span> on{' '}
-                                {booking.paid_at}.
-                            </p>
-                        )}
-                        <PaymentHistory payments={payments} showDetails />
                     </PanelCard>
 
                     <PanelCard title="Tour package">

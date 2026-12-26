@@ -1,21 +1,21 @@
 import { Head, Link } from '@inertiajs/react';
 import { ArrowLeft, CalendarDays, ExternalLink } from 'lucide-react';
 import BookingStatusBadge from '@/Components/Admin/BookingStatusBadge';
-import PaymentBadge from '@/Components/Payment/PaymentBadge';
-import PaymentHistory from '@/Components/Payment/PaymentHistory';
-import PaymentResultBanner from '@/Components/Payment/PaymentResultBanner';
-import PayNowButton from '@/Components/Payment/PayNowButton';
 import PanelCard from '@/Components/Panel/PanelCard';
 import UserLayout from '@/Layouts/UserLayout';
 import { formatPrice } from '@/Utils/format';
+
+const nextSteps = {
+    pending: 'We received your booking request. It is not confirmed yet: our team will check availability and contact you.',
+    confirmed: 'Your booking is confirmed. Our team will contact you with the trip plan before your travel date.',
+    cancelled: 'This booking was cancelled. Contact us if you did not expect this.',
+};
 
 function plural(count, one, many) {
     return `${count} ${count === 1 ? one : many}`;
 }
 
-export default function BookingDetails({ booking, payments, paymentResult }) {
-    const paid = booking.paid_at !== null;
-
+export default function BookingDetails({ booking }) {
     return (
         <>
             <Head title={`Booking ${booking.reference}`} />
@@ -28,19 +28,16 @@ export default function BookingDetails({ booking, payments, paymentResult }) {
             </Link>
 
             <div className="space-y-5">
-                <PaymentResultBanner result={paymentResult} paid={paid} />
-
                 <div className="grid gap-5 xl:grid-cols-3">
                     <PanelCard className="xl:col-span-2">
                         <div className="flex flex-wrap items-start justify-between gap-3">
                             <div className="min-w-0">
                                 <p className="font-mono text-xs text-gray-400">{booking.reference}</p>
                                 <h1 className="mt-1 font-display text-xl font-bold text-ink">{booking.package}</h1>
-                                <p className="mt-1 text-sm text-gray-500">Booked {booking.booked_at}</p>
+                                <p className="mt-1 text-sm text-gray-500">Requested {booking.booked_at}</p>
                             </div>
                             <div className="flex flex-wrap gap-2">
                                 <BookingStatusBadge status={booking.status} label={booking.status_label} />
-                                <PaymentBadge paid={paid} />
                             </div>
                         </div>
 
@@ -95,25 +92,8 @@ export default function BookingDetails({ booking, payments, paymentResult }) {
                         )}
                     </PanelCard>
 
-                    <PanelCard title="Payment">
-                        {paid ? (
-                            <p className="text-sm text-gray-600">
-                                <span className="font-semibold text-brand-700">{formatPrice(booking.total)} paid</span> on {booking.paid_at}.
-                            </p>
-                        ) : booking.can_pay ? (
-                            <div className="space-y-3">
-                                <p className="text-sm text-gray-600">
-                                    Pay securely with SSLCommerz: cards, bKash, Nagad, Rocket or internet banking.
-                                </p>
-                                <PayNowButton url={booking.pay_url} amount={booking.total} className="w-full" />
-                            </div>
-                        ) : (
-                            <p className="text-sm text-gray-600">Our team will contact you about payment.</p>
-                        )}
-                        <div className="mt-5 border-t border-gray-100 pt-4">
-                            <p className="mb-3 text-xs font-semibold tracking-wide text-gray-500 uppercase">Payment history</p>
-                            <PaymentHistory payments={payments} />
-                        </div>
+                    <PanelCard title="What happens next">
+                        <p className="text-sm text-gray-600">{nextSteps[booking.status]}</p>
                     </PanelCard>
                 </div>
             </div>

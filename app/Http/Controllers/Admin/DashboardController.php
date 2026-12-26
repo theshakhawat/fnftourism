@@ -3,13 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Enums\BookingStatus;
-use App\Enums\PaymentStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\DashboardFilterRequest;
 use App\Models\Booking;
 use App\Models\ContactMessage;
 use App\Models\PageView;
-use App\Models\Payment;
 use App\Models\User;
 use App\Models\VisaApplication;
 use App\Models\Visitor;
@@ -21,7 +19,7 @@ use Inertia\Response;
 class DashboardController extends Controller
 {
     /**
-     * The admin overview: money, requests and visitors for the chosen period,
+     * The admin overview: requests and visitors for the chosen period,
      * every number linking to the page where it can be acted on.
      */
     public function index(DashboardFilterRequest $request): Response
@@ -33,18 +31,9 @@ class DashboardController extends Controller
             'stats' => fn () => $this->stats($range),
             'attention' => fn () => $this->attention(),
             'activity' => fn () => $this->activity($start, $range),
-            'paymentMethods' => fn () => $this->paymentMethods($start),
             'bookingStatuses' => fn () => $this->bookingStatuses($start),
             'topPackages' => fn () => $this->topPackages($start),
             'topCountries' => fn () => $this->topCountries($start),
-            'recentPayments' => fn () => Payment::query()
-                ->with('payable')
-                ->where('status', PaymentStatus::Paid)
-                ->latest('paid_at')
-                ->take(5)
-                ->get()
-                ->map(fn (Payment $payment) => PaymentController::present($payment))
-                ->all(),
             'filters' => ['range' => $range],
             'ranges' => DashboardFilterRequest::RANGES,
         ]);
@@ -57,15 +46,9 @@ class DashboardController extends Controller
      */
     private function stats(int $days): array
     {
-        $paid = Payment::query()->where('status', PaymentStatus::Paid);
         [$start, $previousStart] = [$this->periodStart($days), $this->periodStart($days)->subDays($days)];
 
         return [
-            'revenue' => [
-                'current' => (int) (clone $paid)->where('paid_at', '>=', $start)->sum('amount'),
-                'previous' => (int) (clone $paid)->where('paid_at', '>=', $previousStart)->where('paid_at', '<', $start)->sum('amount'),
-                'total' => (int) (clone $paid)->sum('amount'),
-            ],
             'bookings' => $this->trend(Booking::query(), $days),
             'visaApplications' => $this->trend(VisaApplication::query(), $days),
             'visitors' => [
@@ -88,10 +71,6 @@ class DashboardController extends Controller
             'pendingBookings' => Booking::query()->pending()->count(),
             'pendingVisaApplications' => VisaApplication::query()->pending()->count(),
             'unreadMessages' => ContactMessage::query()->unread()->count(),
-            'failedPayments' => Payment::query()
-                ->whereIn('status', [PaymentStatus::Failed, PaymentStatus::Cancelled])
-                ->where('created_at', '>=', now()->subDays(7))
-                ->count(),
         ];
     }
 
@@ -128,30 +107,23 @@ class DashboardController extends Controller
     }
 
     /**
-     * Money collected, bookings and visa applications per day (today included).
+     * Bookings and visa applications per day (today included).
      *
-     * @return array<int, array{date: string, label: string, revenue: int, bookings: int, visas: int}>
+     * @return array<int, array{date: string, label: string, bookings: int, visas: int}>
      */
     private function activity(Carbon $start, int $days): array
     {
-        $revenue = Payment::query()
-            ->where('status', PaymentStatus::Paid)
-            ->where('paid_at', '>=', $start)
-            ->get(['amount', 'paid_at'])
-            ->groupBy(fn (Payment $payment) => $payment->paid_at->toDateString())
-            ->map(fn ($payments) => (int) $payments->sum('amount'));
         $bookings = $this->countPerDay(Booking::query(), $start);
         $visas = $this->countPerDay(VisaApplication::query(), $start);
 
         return collect(range(0, $days - 1))
-            ->map(function (int $offset) use ($start, $revenue, $bookings, $visas) {
+            ->map(function (int $offset) use ($start, $bookings, $visas) {
                 $day = $start->copy()->addDays($offset);
                 $key = $day->toDateString();
 
                 return [
                     'date' => $key,
                     'label' => $day->format('j M'),
-                    'revenue' => $revenue[$key] ?? 0,
                     'bookings' => $bookings[$key] ?? 0,
                     'visas' => $visas[$key] ?? 0,
                 ];
@@ -169,30 +141,6 @@ class DashboardController extends Controller
             ->where('created_at', '>=', $start)
             ->pluck('created_at')
             ->countBy(fn (Carbon $createdAt) => $createdAt->toDateString())
-            ->all();
-    }
-
-    /**
-     * Money collected in the period by payment method: the top four, the rest as "Other".
-     *
-     * @return array<int, array{label: string, count: int}>
-     */
-    private function paymentMethods(Carbon $start): array
-    {
-        $amounts = Payment::query()
-            ->where('status', PaymentStatus::Paid)
-            ->where('paid_at', '>=', $start)
-            ->get(['amount', 'card_type'])
-            ->groupBy(fn (Payment $payment) => $payment->methodName() ?? 'Other')
-            ->map(fn ($payments) => (int) $payments->sum('amount'))
-            ->sortDesc();
-
-        $top = $amounts->except('Other')->take(4);
-        $rest = $amounts->sum() - $top->sum();
-
-        return $top->map(fn (int $amount, string $label) => ['label' => $label, 'count' => $amount])
-            ->values()
-            ->when($rest > 0, fn ($items) => $items->push(['label' => 'Other', 'count' => $rest]))
             ->all();
     }
 

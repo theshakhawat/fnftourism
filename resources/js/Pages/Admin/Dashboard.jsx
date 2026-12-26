@@ -1,9 +1,7 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import {
-    Banknote,
     CalendarCheck,
     ChevronRight,
-    CircleAlert,
     FileCheck2,
     House,
     Inbox,
@@ -11,8 +9,8 @@ import {
     Package,
     PenLine,
     Stamp,
+    UserPlus,
     Users,
-    Wallet,
 } from 'lucide-react';
 import KpiCard from '@/Components/Admin/KpiCard';
 import RangeFilter from '@/Components/Admin/RangeFilter';
@@ -20,15 +18,14 @@ import CountryFlag from '@/Components/Charts/CountryFlag';
 import DonutChart from '@/Components/Charts/DonutChart';
 import RankedBars from '@/Components/Charts/RankedBars';
 import TrendCard from '@/Components/Charts/TrendCard';
-import { formatTaka, formatTakaCompact, lineSeries } from '@/Components/Charts/palette';
+import { lineSeries } from '@/Components/Charts/palette';
 import PageTitle from '@/Components/Panel/PageTitle';
 import PanelCard from '@/Components/Panel/PanelCard';
 import AdminLayout from '@/Layouts/AdminLayout';
-import { cn, formatPrice } from '@/Utils/format';
+import { cn } from '@/Utils/format';
 
 const dateFormat = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
-const revenueSeries = [{ key: 'revenue', label: 'Collected', color: lineSeries[0] }];
 const requestSeries = [
     { key: 'bookings', label: 'Tour bookings', color: lineSeries[0] },
     { key: 'visas', label: 'Visa applications', color: lineSeries[1] },
@@ -94,11 +91,9 @@ export default function Dashboard({
     stats,
     attention,
     activity,
-    paymentMethods,
     bookingStatuses,
     topPackages,
     topCountries,
-    recentPayments,
     filters,
     ranges,
 }) {
@@ -118,21 +113,12 @@ export default function Dashboard({
                     <RangeFilter
                         value={range}
                         options={ranges}
-                        only={['stats', 'activity', 'paymentMethods', 'bookingStatuses', 'topPackages', 'topCountries', 'filters']}
+                        only={['stats', 'activity', 'bookingStatuses', 'topPackages', 'topCountries', 'filters']}
                     />
                 }
             />
 
             <div className="grid gap-4 sm:grid-cols-2 lg:gap-5 xl:grid-cols-4">
-                <KpiCard
-                    label="Money collected"
-                    value={stats.revenue.current}
-                    format={formatPrice}
-                    icon={Banknote}
-                    trend={stats.revenue}
-                    footnote={`${period} · ${formatTaka(stats.revenue.total)} in total`}
-                    href="/admin/payments"
-                />
                 <KpiCard
                     label="Tour bookings"
                     value={stats.bookings.current}
@@ -154,53 +140,29 @@ export default function Dashboard({
                     value={stats.visitors.current}
                     icon={Users}
                     trend={stats.visitors}
-                    footnote={`${period} · ${stats.travelers.current} new accounts`}
+                    footnote={`${period} · ${stats.visitors.total} in total`}
                     href="/admin/visitors"
+                />
+                <KpiCard
+                    label="New travelers"
+                    value={stats.travelers.current}
+                    icon={UserPlus}
+                    trend={stats.travelers}
+                    footnote={`${period} · ${stats.travelers.total} in total`}
+                    href="/admin/travelers"
                 />
             </div>
             <p className="mt-2.5 text-[11px] text-gray-400">
                 Percentages compare the last {range} days with the {range} days before. Click any card to open it.
             </p>
 
-            <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="mt-5 grid gap-3 sm:grid-cols-3">
                 <AttentionLink href="/admin/bookings?status=pending" icon={CalendarCheck} count={attention.pendingBookings} label="Bookings to confirm" />
                 <AttentionLink href="/admin/visa-applications?status=pending" icon={Stamp} count={attention.pendingVisaApplications} label="New visa applications" />
                 <AttentionLink href="/admin/contacts?status=unread" icon={Inbox} count={attention.unreadMessages} label="Unread messages" />
-                <AttentionLink href="/admin/payments?status=failed" icon={CircleAlert} count={attention.failedPayments} label="Failed payments, last 7 days" urgent />
             </div>
 
             <div className="mt-5 grid gap-4 lg:gap-5 xl:grid-cols-3">
-                {activity ? (
-                    <TrendCard
-                        title="Money collected"
-                        description={`Paid online per day, ${period}`}
-                        data={activity}
-                        series={revenueSeries}
-                        formatValue={formatTaka}
-                        formatTick={formatTakaCompact}
-                        className="xl:col-span-2"
-                    />
-                ) : (
-                    <Skeleton className="h-[400px] xl:col-span-2" />
-                )}
-                <PanelCard
-                    title="How customers paid"
-                    description={`Money collected by method, ${period}`}
-                    action={
-                        <Link href="/admin/payments" className="text-xs font-semibold text-brand-700 hover:underline">
-                            All payments
-                        </Link>
-                    }
-                >
-                    {paymentMethods?.length ? (
-                        <DonutChart label="Money collected by payment method" items={paymentMethods} formatValue={formatTaka} centerLabel="Collected" />
-                    ) : (
-                        <p className="py-10 text-center text-sm text-gray-500">No online payments in this period.</p>
-                    )}
-                </PanelCard>
-            </div>
-
-            <div className="mt-4 grid gap-4 lg:mt-5 lg:gap-5 xl:grid-cols-3">
                 {activity ? (
                     <TrendCard
                         title="Requests"
@@ -225,7 +187,7 @@ export default function Dashboard({
                 </PanelCard>
             </div>
 
-            <div className="mt-4 grid gap-4 lg:mt-5 lg:gap-5 xl:grid-cols-3">
+            <div className="mt-4 grid gap-4 lg:mt-5 lg:gap-5 xl:grid-cols-2">
                 <PanelCard
                     title="Most booked tours"
                     description={period}
@@ -265,42 +227,6 @@ export default function Dashboard({
                         }))}
                     />
                 </PanelCard>
-                <PanelCard
-                    title="Latest payments"
-                    action={
-                        <Link href="/admin/payments" className="text-xs font-semibold text-brand-700 hover:underline">
-                            View all
-                        </Link>
-                    }
-                    bodyClassName="px-2 pb-3 pt-3 sm:px-3"
-                >
-                    {recentPayments.length === 0 ? (
-                        <p className="py-8 text-center text-sm text-gray-500">No payments yet.</p>
-                    ) : (
-                        <ul>
-                            {recentPayments.map((payment) => (
-                                <li key={payment.id}>
-                                    <Link
-                                        href={`/admin/payments/${payment.id}`}
-                                        className="flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 hover:bg-gray-50"
-                                    >
-                                        <span className="min-w-0">
-                                            <span className="block truncate text-sm font-medium text-ink">{payment.payer?.name ?? '—'}</span>
-                                            <span className="block truncate text-xs text-gray-500">
-                                                {payment.for?.title}
-                                                {payment.method && ` · ${payment.method}`}
-                                            </span>
-                                        </span>
-                                        <span className="shrink-0 text-right">
-                                            <span className="block text-sm font-semibold text-ink tabular-nums">{formatPrice(payment.amount)}</span>
-                                            <span className="block text-[11px] text-gray-400">{payment.ago}</span>
-                                        </span>
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    )}
-                </PanelCard>
             </div>
 
             <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -310,7 +236,6 @@ export default function Dashboard({
                 <QuickAction href="/admin/posts/create" icon={PenLine} label="Write blog post" />
                 <QuickAction href="/admin/settings/home" icon={House} label="Edit home page" />
                 <QuickAction href="/admin/subscribers" icon={Newspaper} label="Subscribers" />
-                <QuickAction href="/admin/settings/payment" icon={Wallet} label="Payment gateway" />
             </div>
         </>
     );

@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Enums\VisaApplicationStatus;
-use App\Models\Concerns\HasOnlinePayments;
 use App\Models\Concerns\NotifiesPeople;
 use App\Notifications\VisaApplicationStatusChanged;
 use Database\Factories\VisaApplicationFactory;
@@ -22,12 +21,12 @@ use Illuminate\Support\Str;
  */
 #[Fillable([
     'reference', 'visa_id', 'visa_name', 'user_id', 'name', 'email', 'phone',
-    'travelers', 'unit_price', 'total_amount', 'paid_at', 'travel_date', 'message', 'status', 'ip_address',
+    'travelers', 'unit_price', 'total_amount', 'travel_date', 'message', 'status', 'ip_address',
 ])]
 class VisaApplication extends Model
 {
     /** @use HasFactory<VisaApplicationFactory> */
-    use HasFactory, HasOnlinePayments, NotifiesPeople;
+    use HasFactory, NotifiesPeople;
 
     /**
      * @var array<string, mixed>
@@ -100,63 +99,18 @@ class VisaApplication extends Model
     }
 
     /**
-     * The amount to pay online: the visa price for every traveler.
-     */
-    public function paymentAmount(): int
-    {
-        return $this->total_amount;
-    }
-
-    /**
-     * What is being paid for, as shown on the SSLCommerz page.
-     */
-    public function paymentDescription(): string
-    {
-        return "{$this->visa_name} visa processing";
-    }
-
-    /**
-     * The traveler's page for this application.
-     */
-    public function paymentPageUrl(): string
-    {
-        return route('user.visa-applications.show', $this);
-    }
-
-    /**
-     * Paying sends the application to the team to work on.
-     */
-    public function recordPayment(): void
-    {
-        $this->changeStatus(
-            $this->status === VisaApplicationStatus::Pending ? VisaApplicationStatus::Processing : $this->status,
-            ['paid_at' => now()],
-        );
-    }
-
-    /**
      * Move the application to a new status. When processing starts, or the visa is
      * approved or rejected, the traveler is told in their panel and by email.
-     *
-     * @param  array<string, mixed>  $attributes  other columns to save with it
      */
-    public function changeStatus(VisaApplicationStatus $status, array $attributes = []): void
+    public function changeStatus(VisaApplicationStatus $status): void
     {
         $previous = $this->status;
 
-        $this->update([...$attributes, 'status' => $status]);
+        $this->update(['status' => $status]);
 
         if ($status !== $previous && in_array($status, VisaApplicationStatusChanged::announcedStatuses(), true)) {
             $this->notifyTraveler(new VisaApplicationStatusChanged($this));
         }
-    }
-
-    /**
-     * Rejected applications cannot be paid.
-     */
-    protected function isOpenForPayment(): bool
-    {
-        return $this->status !== VisaApplicationStatus::Rejected;
     }
 
     #[Scope]
@@ -178,7 +132,6 @@ class VisaApplication extends Model
             'travelers' => 'integer',
             'unit_price' => 'integer',
             'total_amount' => 'integer',
-            'paid_at' => 'datetime',
         ];
     }
 }

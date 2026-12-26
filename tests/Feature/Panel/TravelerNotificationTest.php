@@ -5,14 +5,12 @@ namespace Tests\Feature\Panel;
 use App\Enums\BookingStatus;
 use App\Enums\VisaApplicationStatus;
 use App\Models\Booking;
-use App\Models\Payment;
 use App\Models\TourPackage;
 use App\Models\User;
 use App\Models\VisaApplicant;
 use App\Models\VisaApplication;
 use App\Notifications\BookingPlaced;
 use App\Notifications\BookingStatusChanged;
-use App\Notifications\PaymentReceived;
 use App\Notifications\VisaApplicationStatusChanged;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
@@ -54,7 +52,7 @@ class TravelerNotificationTest extends TestCase
         $booking = Booking::query()->sole();
 
         $this->assertSame(BookingPlaced::class, $notification->type);
-        $this->assertSame("Booking {$booking->reference} received", $notification->data['title']);
+        $this->assertSame("Booking request {$booking->reference} received", $notification->data['title']);
         $this->assertSame("/dashboard/bookings/{$booking->reference}", $notification->data['url']);
     }
 
@@ -112,30 +110,12 @@ class TravelerNotificationTest extends TestCase
             ->assertNotFound();
     }
 
-    public function test_a_successful_payment_notifies_the_traveler_and_the_admins(): void
-    {
-        $booking = Booking::factory()->create(['user_id' => $this->traveler->id, 'package_title' => 'Cox\'s Bazar Escape']);
-        $payment = Payment::startFor($booking);
-
-        $payment->markPaid('VAL-1', ['card_type' => 'BKASH-BKash']);
-        $payment->markPaid('VAL-1', ['card_type' => 'BKASH-BKash']);
-
-        $travelerPayment = $this->traveler->notifications()->where('type', PaymentReceived::class)->sole();
-        $adminPayment = $this->admin->notifications()->where('type', PaymentReceived::class)->sole();
-
-        $this->assertStringStartsWith('Your payment of BDT', $travelerPayment->data['title']);
-        $this->assertStringContainsString('with bKash', $travelerPayment->data['body']);
-        $this->assertSame("/dashboard/bookings/{$booking->reference}", $travelerPayment->data['url']);
-        $this->assertStringStartsWith('Payment of BDT', $adminPayment->data['title']);
-        $this->assertSame("/admin/payments/{$payment->id}", $adminPayment->data['url']);
-    }
-
-    public function test_paying_for_a_booking_confirms_it_and_emails_the_traveler(): void
+    public function test_confirming_a_booking_emails_the_traveler_its_details(): void
     {
         Notification::fake();
         $booking = Booking::factory()->create(['user_id' => $this->traveler->id]);
 
-        Payment::startFor($booking)->markPaid('VAL-1');
+        $booking->changeStatus(BookingStatus::Confirmed);
 
         Notification::assertSentTo($this->traveler, BookingStatusChanged::class, function (BookingStatusChanged $notification, array $channels) {
             $mail = $notification->toMail($this->traveler);
@@ -143,7 +123,7 @@ class TravelerNotificationTest extends TestCase
             return $channels === ['database', 'mail']
                 && $mail->subject === "Your booking {$notification->booking->reference} is confirmed"
                 && $mail->viewData['status'] === 'Confirmed'
-                && $mail->viewData['details']['Payment'] === 'Paid';
+                && ! array_key_exists('Payment', $mail->viewData['details']);
         });
     }
 
@@ -172,7 +152,7 @@ class TravelerNotificationTest extends TestCase
         VisaApplicant::factory()->for($application)->create(['position' => 1, 'name' => 'Nusrat Jahan']);
         VisaApplicant::factory()->for($application)->create(['position' => 2, 'name' => 'Arif Hasan']);
 
-        Payment::startFor($application)->markPaid('VAL-2');
+        $application->changeStatus(VisaApplicationStatus::Processing);
 
         $this->assertSame(VisaApplicationStatus::Processing, $application->fresh()->status);
         Notification::assertSentTo($this->traveler, VisaApplicationStatusChanged::class, function (VisaApplicationStatusChanged $notification) use ($application) {

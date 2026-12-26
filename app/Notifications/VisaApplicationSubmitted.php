@@ -31,7 +31,7 @@ class VisaApplicationSubmitted extends TravelerUpdate
                 '%s · %s. %s',
                 $application->visa_name,
                 self::travelers($application->travelers),
-                $application->isPaid() ? 'Our visa team will check your documents.' : 'Pay the fee to start processing.',
+                'Our visa team will check your documents.',
             ),
             'url' => route('user.visa-applications.show', $application, absolute: false),
         ];

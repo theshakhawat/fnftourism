@@ -78,7 +78,7 @@ export default function PackageCard({ tourPackage, className }) {
                         <span className="text-xs text-gray-500"> / person</span>
                     </p>
                     <Button href={href} size="sm">
-                        Book Now
+                        Request Booking
                     </Button>
                 </div>
             </div>

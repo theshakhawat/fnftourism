@@ -6,8 +6,8 @@ export default function Notifications(props) {
         <NotificationsView
             {...props}
             base="/dashboard/notifications"
-            description="Updates about your bookings, visa applications and payments."
-            emptyText="We'll let you know here when your booking, visa application or payment is updated."
+            description="Updates about your bookings and visa applications."
+            emptyText="We'll let you know here when your booking or visa application is updated."
         />
     );
 }

@@ -21,7 +21,7 @@ class FooterSettingsController extends Controller
         return Inertia::render('Admin/FooterSettings', [
             'settings' => Setting::footer(),
             'contact' => [
-                'phone' => $contact['phone'],
+                'phones' => array_values(array_unique([$contact['phone'], ...$contact['other_phones']])),
                 'email' => $contact['email'],
                 'address' => $contact['address'],
                 'socials' => count(Setting::visibleSocials()),

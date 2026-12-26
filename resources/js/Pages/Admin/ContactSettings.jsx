@@ -115,7 +115,7 @@ export default function ContactSettings({ contact, socialIcons, maxSocials, maxO
                     <FormField
                         label="More phone numbers"
                         error={errors.other_phones}
-                        hint="Optional. Landlines or other mobiles, listed under the main number on the contact page."
+                        hint="Optional. Landlines or other mobiles, listed after the main number in the footer and on the contact page."
                     >
                         <ListEditor
                             id="other-phones"

@@ -1,7 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import { ChevronRight, FileCheck2, FileText, Stamp, Users } from 'lucide-react';
 import VisaApplicationStatusBadge from '@/Components/Admin/VisaApplicationStatusBadge';
-import PaymentBadge from '@/Components/Payment/PaymentBadge';
 import PageTitle from '@/Components/Panel/PageTitle';
 import Pagination from '@/Components/Panel/Pagination';
 import UserLayout from '@/Layouts/UserLayout';
@@ -12,7 +11,7 @@ export default function VisaApplications({ applications }) {
         <>
             <Head title="My Visa Applications" />
 
-            <PageTitle title="My Visa Applications" description="Your visa applications, documents and payments." />
+            <PageTitle title="My Visa Applications" description="Your visa applications and documents." />
 
             <section className="rounded-2xl border border-gray-200/80 bg-white shadow-xs">
                 {applications.data.length === 0 ? (
@@ -47,7 +46,6 @@ export default function VisaApplications({ applications }) {
                                         </p>
                                         <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-gray-500">
                                             <VisaApplicationStatusBadge status={application.status} label={application.status_label} />
-                                            <PaymentBadge paid={application.is_paid} />
                                             <span className="inline-flex items-center gap-1">
                                                 <Users className="size-3.5" /> {application.travelers}
                                             </span>
@@ -55,7 +53,6 @@ export default function VisaApplications({ applications }) {
                                                 <FileText className="size-3.5" /> {application.documents_count}{' '}
                                                 {application.documents_count === 1 ? 'file' : 'files'}
                                             </span>
-                                            {application.can_pay && <span className="font-semibold text-brand-700">Payment due</span>}
                                         </div>
                                     </div>
                                     <ChevronRight className="mt-3 size-4 shrink-0 text-gray-300 transition-colors group-hover:text-gray-500" />

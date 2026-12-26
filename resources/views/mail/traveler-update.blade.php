@@ -1,5 +1,5 @@
 {{--
-    One layout for every email a traveler gets about a booking, visa application or payment.
+    One layout for every email a traveler gets about a booking or visa application.
 
     $status   badge text          $tone     success | info | error
     $heading  big title           $name     traveler's name

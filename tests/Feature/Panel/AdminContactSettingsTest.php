@@ -72,6 +72,12 @@ class AdminContactSettingsTest extends TestCase
 
         $this->assertSame(['02 58315590', '01985506770'], Setting::contact()['other_phones']);
 
+        // The footer on every page reads the numbers from the shared site details.
+        $this->get(route('home'))
+            ->assertInertia(fn (Assert $page) => $page->where('site.other_phones', ['02 58315590', '01985506770']));
+        $this->get(route('admin.settings.footer.edit'))
+            ->assertInertia(fn (Assert $page) => $page->where('contact.phones', ['01811223344', '02 58315590', '01985506770']));
+
         $this->put(route('admin.settings.contact.update'), $this->validPayload([
             'other_phones' => ['call me maybe', ...array_fill(0, UpdateContactSettingsRequest::MAX_OTHER_PHONES, '01985506770')],
         ]))->assertSessionHasErrors(['other_phones', 'other_phones.0']);

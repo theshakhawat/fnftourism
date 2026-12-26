@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Head, Link, router } from '@inertiajs/react';
 import { CalendarDays, ChevronRight, FileText, Search, Stamp, Users, X } from 'lucide-react';
 import VisaApplicationStatusBadge from '@/Components/Admin/VisaApplicationStatusBadge';
-import PaymentBadge from '@/Components/Payment/PaymentBadge';
 import Avatar from '@/Components/Panel/Avatar';
 import FilterTabs from '@/Components/Panel/FilterTabs';
 import PageTitle from '@/Components/Panel/PageTitle';
@@ -127,7 +126,6 @@ export default function VisaApplications({ applications, filters, counts, status
                                         <p className="mt-0.5 truncate text-sm text-gray-600">{application.visa}</p>
                                         <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-gray-500">
                                             <VisaApplicationStatusBadge status={application.status} label={application.status_label} />
-                                            <PaymentBadge paid={application.is_paid} />
                                             <span className="inline-flex items-center gap-1">
                                                 <FileText className="size-3.5" /> {application.documents_count}{' '}
                                                 {application.documents_count === 1 ? 'file' : 'files'}

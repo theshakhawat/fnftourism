@@ -33,7 +33,7 @@ class SitemapController extends Controller
     }
 
     /**
-     * Crawl everything public; keep the panels, payment returns and search results out.
+     * Crawl everything public; keep the panels and search results out.
      */
     public function robots(): Response
     {
@@ -41,7 +41,6 @@ class SitemapController extends Controller
             'User-agent: *',
             'Disallow: /admin',
             'Disallow: /dashboard',
-            'Disallow: /payments/',
             'Disallow: /search',
             'Allow: /',
             '',

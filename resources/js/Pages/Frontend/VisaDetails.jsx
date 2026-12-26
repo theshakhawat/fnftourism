@@ -5,7 +5,6 @@ import {
     CheckCircle2,
     ChevronRight,
     Clock,
-    CreditCard,
     FileText,
     LogIn,
     PencilLine,
@@ -13,7 +12,6 @@ import {
     PhoneCall,
     Repeat,
     Send,
-    ShieldCheck,
     Upload,
     Users,
     X,
@@ -370,11 +368,10 @@ function TravelerCard({
 }
 
 function ApplicationForm({ visa, uploadLimits }) {
-    const { auth, site } = usePage().props;
+    const { auth } = usePage().props;
     const user = auth.user;
     const isAdmin = user?.role === "admin";
     const traveler = user && !isAdmin ? user : null;
-    const payOnline = Boolean(site.online_payments) && visa.price > 0;
     const maxTravelers = uploadLimits.travelers ?? 10;
     const [travelerCount, setTravelerCount] = useState(1);
     const documents = visa.requirements;
@@ -392,7 +389,6 @@ function ApplicationForm({ visa, uploadLimits }) {
                 Choose how many people need this visa, then fill in each
                 traveler&apos;s details
                 {documents.length > 0 ? " and upload their documents" : ""}.
-                {payOnline ? " You pay for everyone at once." : ""}
             </p>
             {isAdmin ? (
                 <p className="mt-6 rounded-xl bg-gray-50 p-4 text-sm text-gray-600">
@@ -526,12 +522,7 @@ function ApplicationForm({ visa, uploadLimits }) {
                                     </p>
                                     <p className="mt-2 flex items-baseline justify-between gap-3 border-t border-gray-200 pt-2">
                                         <span className="font-semibold text-ink">
-                                            Total to pay
-                                            {travelerCount > 1 && (
-                                                <span className="ml-1.5 text-xs font-normal text-gray-500">
-                                                    (one payment for everyone)
-                                                </span>
-                                            )}
+                                            Total fee
                                         </span>
                                         <span className="font-display text-xl font-bold text-brand-700 tabular-nums">
                                             {formatPrice(total)}
@@ -545,23 +536,13 @@ function ApplicationForm({ visa, uploadLimits }) {
                                     processingLabel={
                                         progress && progress.percentage < 100
                                             ? `Uploading... ${Math.round(progress.percentage ?? 0)}%`
-                                            : payOnline
-                                              ? "Opening payment..."
-                                              : "Sending..."
+                                            : "Sending..."
                                     }
-                                    icon={payOnline ? CreditCard : Send}
+                                    icon={Send}
                                     className="sm:w-auto"
                                 >
-                                    {payOnline
-                                        ? `Apply and pay ${formatPrice(total)}`
-                                        : "Send application"}
+                                    Send application
                                 </SubmitButton>
-                                {payOnline && (
-                                    <span className="flex items-center gap-1.5 text-xs text-gray-500">
-                                        <ShieldCheck className="size-3.5 text-brand-600" />
-                                        You pay on the secure SSLCommerz page.
-                                    </span>
-                                )}
                             </div>
                         </>
                     )}

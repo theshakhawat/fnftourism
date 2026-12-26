@@ -4,10 +4,8 @@ namespace Tests\Feature\Panel;
 
 use App\Enums\BookingStatus;
 use App\Enums\ContactSubject;
-use App\Enums\PaymentStatus;
 use App\Models\Booking;
 use App\Models\ContactMessage;
-use App\Models\Payment;
 use App\Models\User;
 use App\Models\VisaApplication;
 use Database\Seeders\UserSeeder;
@@ -41,6 +39,21 @@ class PanelAccessTest extends TestCase
             );
     }
 
+    public function test_user_dashboard_shows_only_the_travelers_own_bookings(): void
+    {
+        $user = User::factory()->create();
+        $booking = Booking::factory()->create(['user_id' => $user->id]);
+        Booking::factory()->create();
+
+        $this->actingAs($user)
+            ->get(route('user.dashboard'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('recentBookings', 1)
+                ->where('recentBookings.0.reference', $booking->reference)
+                ->where('recentBookings.0.status', 'pending')
+            );
+    }
+
     public function test_traveler_cannot_open_the_admin_panel(): void
     {
         $this->actingAs(User::factory()->create())
@@ -56,12 +69,9 @@ class PanelAccessTest extends TestCase
         User::factory()->create(['created_at' => now()->subDays(20)]);
         ContactMessage::factory()->count(2)->create(['subject' => ContactSubject::VisaAssistance]);
         ContactMessage::factory()->create(['read_at' => now(), 'subject' => ContactSubject::General]);
-        $booking = Booking::factory()->create(['package_title' => 'Bali Island Holiday']);
+        Booking::factory()->create(['package_title' => 'Bali Island Holiday']);
         Booking::factory()->create(['package_title' => 'Bali Island Holiday', 'status' => BookingStatus::Confirmed]);
         VisaApplication::factory()->create();
-        Payment::factory()->paid()->for($booking, 'payable')->create(['amount' => 30000]);
-        Payment::factory()->paid()->for($booking, 'payable')->create(['amount' => 5000, 'card_type' => 'NAGAD-Nagad', 'paid_at' => now()->subDays(20)]);
-        Payment::factory()->for($booking, 'payable')->create(['status' => PaymentStatus::Failed]);
 
         $this->actingAs(User::factory()->admin()->create())
             ->get(route('admin.dashboard'))
@@ -70,23 +80,16 @@ class PanelAccessTest extends TestCase
                 ->component('Admin/Dashboard')
                 ->where('filters.range', 14)
                 ->where('stats.travelers.current', 3)
-                ->where('stats.revenue.current', 30000)
-                ->where('stats.revenue.total', 35000)
                 ->where('stats.bookings.current', 2)
                 ->where('stats.visaApplications.current', 1)
                 ->where('attention.pendingBookings', 1)
                 ->where('attention.pendingVisaApplications', 1)
                 ->where('attention.unreadMessages', 2)
-                ->where('attention.failedPayments', 1)
                 ->has('activity', 14)
-                ->where('activity.13.revenue', 30000)
                 ->where('activity.13.bookings', 2)
                 ->where('activity.13.visas', 1)
-                ->where('paymentMethods', [['label' => 'bKash', 'count' => 30000]])
                 ->where('bookingStatuses.0', ['key' => 'pending', 'label' => BookingStatus::Pending->label(), 'count' => 1])
                 ->where('topPackages.0', ['title' => 'Bali Island Holiday', 'count' => 2])
-                ->has('recentPayments', 2)
-                ->where('recentPayments.0.amount', 30000)
                 ->where('notifications.unreadContacts', 2)
                 ->where('notifications.unread', 0)
             );

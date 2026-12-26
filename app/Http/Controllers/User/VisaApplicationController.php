@@ -3,14 +3,12 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
-use App\Models\Payment;
 use App\Models\VisaApplicant;
 use App\Models\VisaApplication;
 use App\Models\VisaApplicationDocument;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
-use Symfony\Component\HttpFoundation\Response as HttpResponse;
 
 class VisaApplicationController extends Controller
 {
@@ -32,8 +30,6 @@ class VisaApplicationController extends Controller
                 'documents_count' => $application->documents_count,
                 'status' => $application->status->value,
                 'status_label' => $application->status->label(),
-                'is_paid' => $application->isPaid(),
-                'can_pay' => $application->canBePaidOnline(),
                 'applied_at' => $application->created_at->format('j M Y'),
             ]);
 
@@ -41,12 +37,12 @@ class VisaApplicationController extends Controller
     }
 
     /**
-     * One application, with its documents, payment and, after SSLCommerz, the payment result.
+     * One application, with its travelers and documents.
      */
     public function show(Request $request, VisaApplication $visaApplication): Response
     {
         $this->ensureOwnedBy($request, $visaApplication);
-        $visaApplication->load(['payments', 'applicants.documents', 'visa']);
+        $visaApplication->load(['applicants.documents', 'visa']);
 
         return Inertia::render('User/VisaApplicationDetails', [
             'application' => [
@@ -61,9 +57,6 @@ class VisaApplicationController extends Controller
                 'status' => $visaApplication->status->value,
                 'status_label' => $visaApplication->status->label(),
                 'applied_at' => $visaApplication->created_at->format('j M Y, g:i A'),
-                'paid_at' => $visaApplication->paid_at?->format('j M Y, g:i A'),
-                'can_pay' => $visaApplication->canBePaidOnline(),
-                'pay_url' => route('user.visa-applications.pay', $visaApplication, absolute: false),
             ],
             'applicants' => $visaApplication->applicants
                 ->map(fn (VisaApplicant $applicant) => [
@@ -81,25 +74,7 @@ class VisaApplicationController extends Controller
                         ->all(),
                 ])
                 ->all(),
-            'payments' => $visaApplication->payments->map(fn (Payment $payment) => BookingController::presentPayment($payment))->all(),
-            'paymentResult' => in_array($request->query('payment'), ['success', 'pending', 'failed', 'cancelled'], true) ? $request->query('payment') : null,
         ]);
-    }
-
-    /**
-     * Try paying again, e.g. after a failed or cancelled payment.
-     */
-    public function pay(Request $request, VisaApplication $visaApplication): HttpResponse
-    {
-        $this->ensureOwnedBy($request, $visaApplication);
-
-        if (! $visaApplication->canBePaidOnline()) {
-            Inertia::flash('error', $visaApplication->isPaid() ? 'This application is already paid.' : 'Online payment is not available for this application.');
-
-            return to_route('user.visa-applications.show', $visaApplication);
-        }
-
-        return $this->checkoutOrShow($visaApplication, '');
     }
 
     /**

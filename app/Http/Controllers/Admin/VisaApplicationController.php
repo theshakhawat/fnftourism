@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Enums\VisaApplicationStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\VisaApplicationFilterRequest;
-use App\Models\Payment;
 use App\Models\VisaApplicant;
 use App\Models\VisaApplication;
 use App\Models\VisaApplicationDocument;
@@ -56,7 +55,6 @@ class VisaApplicationController extends Controller
                 'travel_date' => $application->travel_date?->format('j M Y'),
                 'documents_count' => $application->documents_count,
                 'total' => $application->total_amount,
-                'is_paid' => $application->isPaid(),
                 'status' => $application->status->value,
                 'status_label' => $application->status->label(),
                 'received' => $application->created_at->diffForHumans(),
@@ -83,7 +81,7 @@ class VisaApplicationController extends Controller
      */
     public function show(Request $request, VisaApplication $visaApplication): Response
     {
-        $visaApplication->load(['visa', 'applicants.documents', 'documents', 'user', 'payments']);
+        $visaApplication->load(['visa', 'applicants.documents', 'documents', 'user']);
 
         $request->user()
             ->unreadNotifications()
@@ -105,7 +103,6 @@ class VisaApplicationController extends Controller
                 'travelers' => $visaApplication->travelers,
                 'unit_price' => $visaApplication->unit_price,
                 'total' => $visaApplication->total_amount,
-                'paid_at' => $visaApplication->paid_at?->format('j M Y, g:i A'),
                 'travel_date' => $visaApplication->travel_date?->format('l, j F Y'),
                 'message' => $visaApplication->message,
                 'traveler_url' => $visaApplication->user && ! $visaApplication->user->isAdmin()
@@ -117,7 +114,6 @@ class VisaApplicationController extends Controller
                 'received_at' => $visaApplication->created_at->format('l, j F Y \a\t g:i A'),
             ],
             'applicants' => $this->applicants($visaApplication),
-            'payments' => $visaApplication->payments->map(fn (Payment $payment) => BookingController::presentPayment($payment))->all(),
         ]);
     }
 

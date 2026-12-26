@@ -1,7 +1,8 @@
-import { Head } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import { CalendarDays, Compass, Headset, Mail, Phone, UserRound } from 'lucide-react';
 import Button from '@/Components/Common/Button';
 import PackageCard from '@/Components/Cards/PackageCard';
+import BookingRow from '@/Components/Panel/BookingRow';
 import PageTitle from '@/Components/Panel/PageTitle';
 import PanelCard from '@/Components/Panel/PanelCard';
 import UserLayout from '@/Layouts/UserLayout';
@@ -10,7 +11,7 @@ function firstName(name) {
     return name.split(' ')[0];
 }
 
-export default function Dashboard({ account, recommendedPackages }) {
+export default function Dashboard({ account, recentBookings, recommendedPackages }) {
     const details = [
         { icon: UserRound, label: 'Full name', value: account.name },
         { icon: Mail, label: 'Email', value: account.email },
@@ -62,19 +63,40 @@ export default function Dashboard({ account, recommendedPackages }) {
                     </dl>
                 </PanelCard>
 
-                <PanelCard title="My Bookings" className="xl:col-span-2">
-                    <div className="flex flex-col items-center py-8 text-center">
-                        <span className="grid size-14 place-items-center rounded-full bg-brand-50 text-brand-600">
-                            <CalendarDays className="size-7" />
-                        </span>
-                        <h3 className="mt-4 font-semibold text-ink">No bookings yet</h3>
-                        <p className="mt-1 max-w-sm text-sm text-gray-500">
-                            When you book a tour, it will show up here with its dates and status.
-                        </p>
-                        <Button href="/packages" className="mt-5" rounded="full">
-                            Find a Tour
-                        </Button>
-                    </div>
+                <PanelCard
+                    title="My Bookings"
+                    className="xl:col-span-2"
+                    action={
+                        recentBookings.length > 0 && (
+                            <Link href="/dashboard/bookings" className="text-xs font-semibold text-brand-700 hover:underline">
+                                View all
+                            </Link>
+                        )
+                    }
+                    bodyClassName="p-0 sm:p-0"
+                >
+                    {recentBookings.length > 0 ? (
+                        <ul className="divide-y divide-gray-100">
+                            {recentBookings.map((booking) => (
+                                <li key={booking.reference}>
+                                    <BookingRow booking={booking} />
+                                </li>
+                            ))}
+                        </ul>
+                    ) : (
+                        <div className="flex flex-col items-center px-6 py-12 text-center">
+                            <span className="grid size-14 place-items-center rounded-full bg-brand-50 text-brand-600">
+                                <CalendarDays className="size-7" />
+                            </span>
+                            <h3 className="mt-4 font-semibold text-ink">No bookings yet</h3>
+                            <p className="mt-1 max-w-sm text-sm text-gray-500">
+                                When you send a booking request, it will show up here with its dates and status.
+                            </p>
+                            <Button href="/packages" className="mt-5" rounded="full">
+                                Find a Tour
+                            </Button>
+                        </div>
+                    )}
                 </PanelCard>
             </div>
 

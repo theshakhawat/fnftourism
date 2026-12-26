@@ -4,11 +4,9 @@ namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
-use App\Models\Payment;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
-use Symfony\Component\HttpFoundation\Response as HttpResponse;
 
 class BookingController extends Controller
 {
@@ -21,28 +19,18 @@ class BookingController extends Controller
             ->latest()
             ->latest('id')
             ->paginate(10)
-            ->through(fn (Booking $booking) => [
-                'reference' => $booking->reference,
-                'package' => $booking->package_title,
-                'travel_date' => $booking->travel_date->format('j M Y'),
-                'travelers' => $booking->travelerCount(),
-                'total' => $booking->estimated_total,
-                'status' => $booking->status->value,
-                'status_label' => $booking->status->label(),
-                'is_paid' => $booking->isPaid(),
-                'can_pay' => $booking->canBePaidOnline(),
-            ]);
+            ->through(fn (Booking $booking) => self::present($booking));
 
         return Inertia::render('User/Bookings', ['bookings' => $bookings]);
     }
 
     /**
-     * One booking, with its payment and, after SSLCommerz, the payment result.
+     * One booking with its details and status.
      */
     public function show(Request $request, Booking $booking): Response
     {
         $this->ensureOwnedBy($request, $booking);
-        $booking->load(['payments', 'tourPackage']);
+        $booking->load('tourPackage');
 
         return Inertia::render('User/BookingDetails', [
             'booking' => [
@@ -60,49 +48,25 @@ class BookingController extends Controller
                 'status' => $booking->status->value,
                 'status_label' => $booking->status->label(),
                 'booked_at' => $booking->created_at->format('j M Y, g:i A'),
-                'paid_at' => $booking->paid_at?->format('j M Y, g:i A'),
-                'can_pay' => $booking->canBePaidOnline(),
-                'pay_url' => route('user.bookings.pay', $booking, absolute: false),
             ],
-            'payments' => $booking->payments->map(fn (Payment $payment) => self::presentPayment($payment))->all(),
-            'paymentResult' => $this->paymentResult($request),
         ]);
     }
 
     /**
-     * Try paying again, e.g. after a failed or cancelled payment.
-     */
-    public function pay(Request $request, Booking $booking): HttpResponse
-    {
-        $this->ensureOwnedBy($request, $booking);
-
-        if (! $booking->canBePaidOnline()) {
-            Inertia::flash('error', $booking->isPaid() ? 'This booking is already paid.' : 'Online payment is not available for this booking.');
-
-            return to_route('user.bookings.show', $booking);
-        }
-
-        return $this->checkoutOrShow($booking, '');
-    }
-
-    /**
-     * A payment attempt as shown to the traveler.
+     * A booking as listed in the traveler's panel.
      *
-     * @return array<string, mixed>
+     * @return array{reference: string, package: string, travel_date: string, travelers: int, total: int, status: string, status_label: string}
      */
-    public static function presentPayment(Payment $payment): array
+    public static function present(Booking $booking): array
     {
         return [
-            'id' => $payment->id,
-            'tran_id' => $payment->tran_id,
-            'invoice_number' => $payment->invoice_number,
-            'invoice_url' => $payment->invoiceUrl(),
-            'amount' => $payment->amount,
-            'status' => $payment->status->value,
-            'status_label' => $payment->status->label(),
-            'method' => $payment->card_type,
-            'reason' => $payment->failure_reason,
-            'date' => ($payment->paid_at ?? $payment->created_at)->format('j M Y, g:i A'),
+            'reference' => $booking->reference,
+            'package' => $booking->package_title,
+            'travel_date' => $booking->travel_date->format('j M Y'),
+            'travelers' => $booking->travelerCount(),
+            'total' => $booking->estimated_total,
+            'status' => $booking->status->value,
+            'status_label' => $booking->status->label(),
         ];
     }
 
@@ -112,15 +76,5 @@ class BookingController extends Controller
     private function ensureOwnedBy(Request $request, Booking $booking): void
     {
         abort_unless($booking->user_id === $request->user()->id, 404);
-    }
-
-    /**
-     * The result SSLCommerz sent the traveler back with, if any.
-     */
-    private function paymentResult(Request $request): ?string
-    {
-        $result = $request->query('payment');
-
-        return in_array($result, ['success', 'pending', 'failed', 'cancelled'], true) ? $result : null;
     }
 }

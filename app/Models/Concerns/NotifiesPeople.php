@@ -10,7 +10,7 @@ use Throwable;
 
 /**
  * Sends notifications after the response, so a slow or broken mail server
- * never holds up a booking, a payment or an admin's change.
+ * never holds up a booking or an admin's change.
  *
  * Used by models with a `user` relation: the traveler they belong to.
  */
@@ -28,14 +28,6 @@ trait NotifiesPeople
         }
 
         defer(fn () => self::deliverNotification([$traveler], $notification));
-    }
-
-    /**
-     * Tell every admin, in the panel's notification bell.
-     */
-    public function notifyAdmins(Notification $notification): void
-    {
-        defer(fn () => self::deliverNotification(User::query()->admins()->get(), $notification));
     }
 
     /**

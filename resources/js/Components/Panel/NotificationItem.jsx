@@ -6,7 +6,6 @@ import {
     FileCheck2,
     Mail,
     MessageCircle,
-    Wallet,
 } from "lucide-react";
 import { cn } from "@/Utils/format";
 
@@ -15,7 +14,6 @@ const kindIcons = {
     booking: CalendarCheck,
     comment: MessageCircle,
     visa_application: FileCheck2,
-    payment: Wallet,
 };
 
 /**

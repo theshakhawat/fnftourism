@@ -7,9 +7,11 @@ use App\Models\TourPackage;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\Password;
 
 /**
- * Booking a tour. Guests get a traveler account made from their details and are signed in.
+ * Booking a tour. Guests get a traveler account made from their details and the
+ * password they choose, and are signed in.
  */
 class StoreBookingRequest extends FormRequest
 {
@@ -56,6 +58,7 @@ class StoreBookingRequest extends FormRequest
             'children' => ['required', 'integer', 'min:0', 'max:'.$this->tourPackage()->max_children],
             'infants' => ['required', 'integer', 'min:0', 'max:'.$this->tourPackage()->max_infants],
             ...$this->travelerRules(),
+            ...($this->user() === null ? ['password' => ['required', 'string', Password::defaults()]] : []),
             'note' => ['nullable', 'string', 'max:1000'],
             // Honeypot: real visitors never see or fill this field.
             'website' => ['prohibited'],
@@ -98,6 +101,7 @@ class StoreBookingRequest extends FormRequest
             'children.max' => $this->limitMessage($this->tourPackage()->max_children, 'child', 'This tour is for adults only.'),
             'infants.max' => $this->limitMessage($this->tourPackage()->max_infants, 'infant', 'Infants cannot join this tour.'),
             'phone.required' => 'We need a phone number to confirm your booking.',
+            'password.required' => 'Choose a password for your account.',
         ];
     }
 }

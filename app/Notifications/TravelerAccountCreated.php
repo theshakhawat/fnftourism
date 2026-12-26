@@ -9,7 +9,7 @@ use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\Password;
 
 /**
- * Welcomes a traveler whose account was made while booking or applying,
+ * Welcomes a traveler whose account was made while applying for a visa,
  * with a link to choose a password for logging in later.
  */
 class TravelerAccountCreated extends Notification
@@ -40,7 +40,7 @@ class TravelerAccountCreated extends Notification
         return (new MailMessage)
             ->subject("Welcome to {$site}: your account is ready")
             ->greeting("Hello {$notifiable->name},")
-            ->line("We made a {$site} account for you with this email address, so you can follow your bookings, visa applications and payments.")
+            ->line("We made a {$site} account for you with this email address, so you can follow your bookings and visa applications.")
             ->action('Choose your password', $url)
             ->line('You will need the password to log in next time. The link works for '.config('auth.passwords.users.expire', 60).' minutes; after that, use "Forgot password" on the login page.');
     }

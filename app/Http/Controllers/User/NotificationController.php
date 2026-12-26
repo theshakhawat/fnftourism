@@ -5,7 +5,7 @@ namespace App\Http\Controllers\User;
 use App\Http\Controllers\Admin\NotificationController as AdminNotificationController;
 
 /**
- * The traveler's notifications: bookings, visa applications and payments.
+ * The traveler's notifications: bookings and visa applications.
  * Works like the admin's; only the page and its route differ.
  */
 class NotificationController extends AdminNotificationController

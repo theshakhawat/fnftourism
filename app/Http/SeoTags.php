@@ -17,13 +17,13 @@ use Illuminate\Support\Str;
 class SeoTags
 {
     /**
-     * Paths that are never indexed: panels, account pages, payment returns and search results.
+     * Paths that are never indexed: panels, account pages and search results.
      *
      * @var array<int, string>
      */
     public const array PRIVATE_PATHS = [
         'admin', 'admin/*', 'dashboard', 'dashboard/*', 'login', 'register', 'forgot-password',
-        'reset-password/*', 'verify-email', 'verify-email/*', 'confirm-password', 'payments/*',
+        'reset-password/*', 'verify-email', 'verify-email/*', 'confirm-password',
     ];
 
     /**

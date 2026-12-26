@@ -65,13 +65,12 @@ class VisaApplicationStatusChanged extends TravelerUpdate
             'Number of travelers' => self::travelers($application->travelers),
             'Travelers' => $names->isNotEmpty() ? $names->implode(', ') : $application->name,
             'Fee' => self::money($application->total_amount),
-            'Payment' => $application->isPaid() ? 'Paid' : 'Not paid yet',
         ], fn ($value) => filled($value));
 
         $common = [
             'details' => $details,
             'action_text' => 'View my application',
-            'action_url' => $application->paymentPageUrl(),
+            'action_url' => route('user.visa-applications.show', $application),
         ];
 
         return match ($application->status) {

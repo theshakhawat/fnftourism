@@ -42,6 +42,7 @@ export default function Footer() {
 
     const socials = footer.show_socials ? (site.socials ?? []) : [];
     const contact = footer.contact;
+    const phones = [...new Set([site.phone, ...(site.other_phones ?? [])])];
     const hasContactLines = contact && (contact.show_phone || contact.show_email || (contact.show_address && site.address.length > 0));
 
     // Desktop column widths: brand block, each link column, contact, newsletter.
@@ -94,10 +95,19 @@ export default function Footer() {
                         <FooterHeading>{contact.title}</FooterHeading>
                         <ul className="space-y-3 text-sm">
                             {contact.show_phone && (
-                                <li>
-                                    <a href={`tel:${site.phone.replace(/[^+\d]/g, '')}`} className="flex gap-3 hover:text-white">
-                                        <Phone className="mt-0.5 size-4 shrink-0" /> {site.phone}
-                                    </a>
+                                <li className="flex gap-3">
+                                    <Phone className="mt-0.5 size-4 shrink-0" />
+                                    <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+                                        {phones.map((phone, index) => (
+                                            <a
+                                                key={index}
+                                                href={`tel:${phone.replace(/[^+\d]/g, '')}`}
+                                                className="whitespace-nowrap transition-colors hover:text-white"
+                                            >
+                                                {phone}
+                                            </a>
+                                        ))}
+                                    </div>
                                 </li>
                             )}
                             {contact.show_email && (

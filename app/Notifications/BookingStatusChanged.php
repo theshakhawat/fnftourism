@@ -56,7 +56,6 @@ class BookingStatusChanged extends TravelerUpdate
                 self::countOf($booking->infants, 'infant'),
             ])->filter()->implode(', '),
             'Total' => self::money($booking->estimated_total),
-            'Payment' => $booking->isPaid() ? 'Paid' : 'Not paid yet',
         ];
 
         if ($this->isConfirmed()) {
@@ -67,7 +66,7 @@ class BookingStatusChanged extends TravelerUpdate
                 'intro' => ["Good news! Your booking for **{$booking->package_title}** is confirmed. Here are the details:"],
                 'details' => $details,
                 'action_text' => 'View my booking',
-                'action_url' => $booking->paymentPageUrl(),
+                'action_url' => route('user.bookings.show', $booking),
                 'outro' => ['Our team will contact you with the trip plan before your travel date. Please keep your booking reference handy.'],
             ]);
         }
@@ -79,8 +78,8 @@ class BookingStatusChanged extends TravelerUpdate
             'intro' => ["Your booking for **{$booking->package_title}** was cancelled."],
             'details' => $details,
             'action_text' => 'View my booking',
-            'action_url' => $booking->paymentPageUrl(),
-            'outro' => ['If you did not expect this or have already paid, please reply to this email or call us and we will help you.'],
+            'action_url' => route('user.bookings.show', $booking),
+            'outro' => ['If you did not expect this, please reply to this email or call us and we will help you.'],
         ]);
     }
 

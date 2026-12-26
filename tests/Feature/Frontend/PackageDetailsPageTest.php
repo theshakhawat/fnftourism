@@ -61,6 +61,7 @@ class PackageDetailsPageTest extends TestCase
             'name' => ' Tanvir Ahmed ',
             'email' => 'Tanvir@Example.com',
             'phone' => '01911000111',
+            'password' => 'sylhet-trip-2027',
             'note' => 'Hill-view room please.',
             ...$overrides,
         ];
@@ -156,7 +157,30 @@ class PackageDetailsPageTest extends TestCase
         $this->assertSame(14500 * 2 + 10000, $booking->estimated_total, 'Adults and children pay their own price, infants travel free.');
 
         Notification::assertSentTo($admin, BookingRequested::class);
-        Notification::assertSentTo($traveler, TravelerAccountCreated::class);
+        Notification::assertNotSentTo($traveler, TravelerAccountCreated::class);
+    }
+
+    public function test_guest_can_log_in_later_with_the_password_chosen_while_booking(): void
+    {
+        $this->post(route('packages.bookings.store', $this->tourPackage), $this->bookingPayload());
+        $this->post(route('logout'));
+        $this->assertGuest();
+
+        $this->post(route('login.store'), ['email' => 'tanvir@example.com', 'password' => 'sylhet-trip-2027'])
+            ->assertSessionHasNoErrors();
+
+        $this->assertAuthenticatedAs(User::query()->where('email', 'tanvir@example.com')->sole());
+    }
+
+    public function test_guest_must_choose_a_valid_password(): void
+    {
+        foreach (['', 'short'] as $password) {
+            $this->post(route('packages.bookings.store', $this->tourPackage), $this->bookingPayload(['password' => $password]))
+                ->assertSessionHasErrors('password');
+        }
+
+        $this->assertGuest();
+        $this->assertDatabaseCount('bookings', 0);
     }
 
     public function test_guest_whose_email_has_an_account_must_log_in(): void
@@ -186,7 +210,7 @@ class PackageDetailsPageTest extends TestCase
         $user = User::factory()->create();
 
         $this->actingAs($user)
-            ->post(route('packages.bookings.store', $this->tourPackage), $this->bookingPayload())
+            ->post(route('packages.bookings.store', $this->tourPackage), $this->bookingPayload(['password' => null]))
             ->assertSessionHasNoErrors();
 
         $this->assertSame($user->id, Booking::sole()->user_id);

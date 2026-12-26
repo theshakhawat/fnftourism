@@ -23,8 +23,6 @@ import {
     XCircle,
 } from 'lucide-react';
 import VisaApplicationStatusBadge from '@/Components/Admin/VisaApplicationStatusBadge';
-import PaymentBadge from '@/Components/Payment/PaymentBadge';
-import PaymentHistory from '@/Components/Payment/PaymentHistory';
 import Avatar from '@/Components/Panel/Avatar';
 import ConfirmModal from '@/Components/Panel/ConfirmModal';
 import PanelCard from '@/Components/Panel/PanelCard';
@@ -179,7 +177,7 @@ function ApplicantDocuments({ applicant, showHeader }) {
     );
 }
 
-export default function VisaApplicationDetails({ application, applicants, payments }) {
+export default function VisaApplicationDetails({ application, applicants }) {
     const documents = applicants.flatMap((applicant) => applicant.documents);
     const [confirmDelete, setConfirmDelete] = useState(false);
     const [deleting, setDeleting] = useState(false);
@@ -235,7 +233,6 @@ export default function VisaApplicationDetails({ application, applicants, paymen
                         </div>
                         <div className="flex flex-wrap gap-2">
                             <VisaApplicationStatusBadge status={application.status} label={application.status_label} className="text-sm" />
-                            <PaymentBadge paid={application.paid_at !== null} className="text-sm" />
                         </div>
                     </div>
 
@@ -372,19 +369,13 @@ export default function VisaApplicationDetails({ application, applicants, paymen
                         )}
                     </PanelCard>
 
-                    <PanelCard title="Online payment">
-                        <p className="mb-4 flex justify-between gap-3 text-sm text-gray-600">
+                    <PanelCard title="Visa fee">
+                        <p className="flex justify-between gap-3 text-sm text-gray-600">
                             <span>
                                 {application.travelers} × {formatPrice(application.unit_price)}
                             </span>
                             <span className="font-semibold text-ink">{formatPrice(application.total)}</span>
                         </p>
-                        {application.paid_at && (
-                            <p className="mb-4 text-sm text-gray-600">
-                                <span className="font-semibold text-brand-700">Paid</span> on {application.paid_at}.
-                            </p>
-                        )}
-                        <PaymentHistory payments={payments} showDetails />
                     </PanelCard>
 
                     <PanelCard title="Visa">

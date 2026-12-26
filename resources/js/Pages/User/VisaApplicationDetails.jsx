@@ -1,17 +1,18 @@
 import { Head, Link } from '@inertiajs/react';
 import { ArrowLeft, CalendarDays, CheckCircle2, ExternalLink, FileText, Users } from 'lucide-react';
 import VisaApplicationStatusBadge from '@/Components/Admin/VisaApplicationStatusBadge';
-import PaymentBadge from '@/Components/Payment/PaymentBadge';
-import PaymentHistory from '@/Components/Payment/PaymentHistory';
-import PaymentResultBanner from '@/Components/Payment/PaymentResultBanner';
-import PayNowButton from '@/Components/Payment/PayNowButton';
 import PanelCard from '@/Components/Panel/PanelCard';
 import UserLayout from '@/Layouts/UserLayout';
 import { formatPrice } from '@/Utils/format';
 
-export default function VisaApplicationDetails({ application, applicants, payments, paymentResult }) {
-    const paid = application.paid_at !== null;
+const nextSteps = {
+    pending: 'Our visa team will check your documents and call you.',
+    processing: 'Our visa team is working on your application. We will email you as soon as there is a decision.',
+    approved: 'Your visa is approved. Our visa team will contact you about collecting your passport and visa.',
+    rejected: 'This application was not approved. Our visa team will call you to explain the next steps.',
+};
 
+export default function VisaApplicationDetails({ application, applicants }) {
     return (
         <>
             <Head title={`Visa application ${application.reference}`} />
@@ -24,8 +25,6 @@ export default function VisaApplicationDetails({ application, applicants, paymen
             </Link>
 
             <div className="space-y-5">
-                <PaymentResultBanner result={paymentResult} paid={paid} />
-
                 <div className="grid gap-5 xl:grid-cols-3">
                     <PanelCard className="xl:col-span-2">
                         <div className="flex flex-wrap items-start justify-between gap-3">
@@ -36,7 +35,6 @@ export default function VisaApplicationDetails({ application, applicants, paymen
                             </div>
                             <div className="flex flex-wrap gap-2">
                                 <VisaApplicationStatusBadge status={application.status} label={application.status_label} />
-                                <PaymentBadge paid={paid} />
                             </div>
                         </div>
 
@@ -124,26 +122,8 @@ export default function VisaApplicationDetails({ application, applicants, paymen
                         )}
                     </PanelCard>
 
-                    <PanelCard title="Payment">
-                        {paid ? (
-                            <p className="text-sm text-gray-600">
-                                <span className="font-semibold text-brand-700">{formatPrice(application.total)} paid</span> on{' '}
-                                {application.paid_at}.
-                            </p>
-                        ) : application.can_pay ? (
-                            <div className="space-y-3">
-                                <p className="text-sm text-gray-600">
-                                    Pay securely with SSLCommerz: cards, bKash, Nagad, Rocket or internet banking.
-                                </p>
-                                <PayNowButton url={application.pay_url} amount={application.total} className="w-full" />
-                            </div>
-                        ) : (
-                            <p className="text-sm text-gray-600">Our visa team will contact you about payment.</p>
-                        )}
-                        <div className="mt-5 border-t border-gray-100 pt-4">
-                            <p className="mb-3 text-xs font-semibold tracking-wide text-gray-500 uppercase">Payment history</p>
-                            <PaymentHistory payments={payments} />
-                        </div>
+                    <PanelCard title="What happens next">
+                        <p className="text-sm text-gray-600">{nextSteps[application.status]}</p>
                     </PanelCard>
                 </div>
             </div>

@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { Form, Link, useForm, usePage } from '@inertiajs/react';
 import { Tab, TabGroup, TabList, TabPanel, TabPanels } from '@headlessui/react';
-import { CalendarDays, CheckCircle2, CreditCard, Mail, Minus, Phone, Plus, Send, ShieldCheck, User } from 'lucide-react';
+import { CalendarDays, CheckCircle2, Mail, Minus, Phone, Plus, Send, User } from 'lucide-react';
 import FormField from '@/Components/Form/FormField';
 import SubmitButton from '@/Components/Form/SubmitButton';
 import TextArea from '@/Components/Form/TextArea';
 import TextInput from '@/Components/Form/TextInput';
+import PasswordInput from '@/Components/Form/PasswordInput';
 import PhoneInput from '@/Components/Form/PhoneInput';
 import { fieldBase, fieldState } from '@/Components/Form/styles';
 import Modal from '@/Components/Panel/Modal';
@@ -123,10 +124,9 @@ function AdminNotice() {
 }
 
 function BookTab({ tourPackage, trip }) {
-    const { auth, site } = usePage().props;
+    const { auth } = usePage().props;
     const user = auth.user;
     const isAdmin = user?.role === 'admin';
-    const payOnline = Boolean(site.online_payments);
     const [detailsOpen, setDetailsOpen] = useState(false);
 
     const form = useForm({
@@ -137,6 +137,7 @@ function BookTab({ tourPackage, trip }) {
         name: user && !isAdmin ? user.name : '',
         email: user && !isAdmin ? user.email : '',
         phone: user && !isAdmin ? (user.phone ?? '') : '',
+        password: '',
         note: '',
         website: '',
     });
@@ -217,12 +218,10 @@ function BookTab({ tourPackage, trip }) {
                             onClick={openDetails}
                             className="w-full rounded-xl bg-brand-600 px-6 py-3 text-sm font-bold tracking-wide text-white uppercase shadow-sm transition-colors hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
                         >
-                            Book Now
+                            Request Booking
                         </button>
                         <p className="mt-2.5 text-center text-xs text-gray-500">
-                            {payOnline
-                                ? 'Pay securely online with SSLCommerz: cards, bKash, Nagad and more.'
-                                : 'No payment now. Our team confirms availability first.'}
+                            This is a booking request, not a confirmed booking. No payment needed: our team will contact you.
                         </p>
                     </>
                 )}
@@ -231,11 +230,11 @@ function BookTab({ tourPackage, trip }) {
             <Modal
                 open={detailsOpen}
                 onClose={() => !form.processing && setDetailsOpen(false)}
-                title="Your details"
+                title="Send a booking request"
                 description={
                     user
-                        ? `Booking as ${user.name}. You can follow it in your dashboard.`
-                        : 'We create your account with these details and sign you in, so you can follow your booking.'
+                        ? `Requesting as ${user.name}. Our team will contact you to confirm. You can follow the request in your dashboard.`
+                        : 'Our team will contact you to confirm. We create your account with these details, so you can follow the request in your dashboard.'
                 }
             >
                 <form onSubmit={submit} noValidate className="space-y-4">
@@ -306,6 +305,18 @@ function BookTab({ tourPackage, trip }) {
                             </Link>
                         </p>
                     )}
+                    {!user && (
+                        <FormField label="Password" htmlFor="booking-password" required error={errors.password} hint="At least 8 characters. Use it to log in later.">
+                            <PasswordInput
+                                id="booking-password"
+                                autoComplete="new-password"
+                                value={data.password}
+                                onChange={(e) => change('password', e.target.value)}
+                                placeholder="Create a password"
+                                error={errors.password}
+                            />
+                        </FormField>
+                    )}
                     <FormField label="Anything we should know?" htmlFor="booking-note" error={errors.note} hint="Optional">
                         <TextArea
                             id="booking-note"
@@ -327,18 +338,9 @@ function BookTab({ tourPackage, trip }) {
                         aria-hidden="true"
                     />
 
-                    <SubmitButton
-                        processing={form.processing}
-                        processingLabel={payOnline ? 'Opening payment...' : 'Sending...'}
-                        icon={payOnline ? CreditCard : Send}
-                    >
-                        {payOnline ? `Continue to payment · ${formatPrice(estimatedTotal)}` : 'Send booking request'}
+                    <SubmitButton processing={form.processing} processingLabel="Sending..." icon={Send}>
+                        Send booking request
                     </SubmitButton>
-                    {payOnline && (
-                        <p className="flex items-center justify-center gap-1.5 text-xs text-gray-500">
-                            <ShieldCheck className="size-3.5 text-brand-600" /> You pay on the secure SSLCommerz page.
-                        </p>
-                    )}
                 </form>
             </Modal>
         </>

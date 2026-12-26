@@ -18,8 +18,6 @@ use App\Http\Controllers\Admin\NavigationSettingsController as AdminNavigationSe
 use App\Http\Controllers\Admin\NewsletterSubscriberController as AdminNewsletterSubscriberController;
 use App\Http\Controllers\Admin\NotificationController as AdminNotificationController;
 use App\Http\Controllers\Admin\PasswordController as AdminPasswordController;
-use App\Http\Controllers\Admin\PaymentController as AdminPaymentController;
-use App\Http\Controllers\Admin\PaymentSettingsController as AdminPaymentSettingsController;
 use App\Http\Controllers\Admin\ProfileAvatarController as AdminProfileAvatarController;
 use App\Http\Controllers\Admin\ProfileController as AdminProfileController;
 use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
@@ -38,28 +36,20 @@ use App\Http\Controllers\Frontend\BookingController;
 use App\Http\Controllers\Frontend\ContactController;
 use App\Http\Controllers\Frontend\DestinationController;
 use App\Http\Controllers\Frontend\HomeController;
-use App\Http\Controllers\Frontend\InvoiceController;
 use App\Http\Controllers\Frontend\NewsletterSubscriptionController;
 use App\Http\Controllers\Frontend\PackageInquiryController;
 use App\Http\Controllers\Frontend\SearchController;
 use App\Http\Controllers\Frontend\ServiceController;
 use App\Http\Controllers\Frontend\SitemapController;
-use App\Http\Controllers\Frontend\SslCommerzController;
 use App\Http\Controllers\Frontend\TourPackageController;
 use App\Http\Controllers\Frontend\VisaApplicationController;
 use App\Http\Controllers\Frontend\VisaController;
 use App\Http\Controllers\User\BookingController as UserBookingController;
 use App\Http\Controllers\User\DashboardController as UserDashboardController;
 use App\Http\Controllers\User\NotificationController as UserNotificationController;
-use App\Http\Controllers\User\PaymentController as UserPaymentController;
 use App\Http\Controllers\User\VisaApplicationController as UserVisaApplicationController;
-use App\Http\Middleware\ApplySiteSettings;
-use App\Http\Middleware\HandleInertiaRequests;
 use App\Models\User;
-use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
-use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
-use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 /*
 | Public website
@@ -109,25 +99,6 @@ Route::post('/newsletter', [NewsletterSubscriptionController::class, 'store'])
     ->name('newsletter.subscribe');
 
 /*
-| SSLCommerz sends the traveler's browser and its own server back here. No session (a new one
-| would sign the traveler out) and no CSRF token (the form comes from SSLCommerz).
-*/
-Route::prefix('payments/sslcommerz')
-    ->name('payments.sslcommerz.')
-    ->withoutMiddleware([StartSession::class, ShareErrorsFromSession::class, PreventRequestForgery::class, HandleInertiaRequests::class, ApplySiteSettings::class])
-    ->group(function () {
-        Route::match(['get', 'post'], '/success', [SslCommerzController::class, 'success'])->name('success');
-        Route::match(['get', 'post'], '/fail', [SslCommerzController::class, 'fail'])->name('fail');
-        Route::match(['get', 'post'], '/cancel', [SslCommerzController::class, 'cancel'])->name('cancel');
-        Route::post('/ipn', [SslCommerzController::class, 'ipn'])->name('ipn');
-    });
-
-// Printable invoice of a successful payment; the signed link is in the invoice email and the panels.
-Route::get('/payments/invoices/{payment}', InvoiceController::class)
-    ->middleware('signed')
-    ->name('invoices.show');
-
-/*
 | User panel (travelers)
 */
 Route::middleware(['auth', 'role:user'])
@@ -136,15 +107,8 @@ Route::middleware(['auth', 'role:user'])
         Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('dashboard');
         Route::get('/dashboard/bookings', [UserBookingController::class, 'index'])->name('bookings.index');
         Route::get('/dashboard/bookings/{booking:reference}', [UserBookingController::class, 'show'])->name('bookings.show');
-        Route::post('/dashboard/bookings/{booking:reference}/pay', [UserBookingController::class, 'pay'])
-            ->middleware('throttle:10,1')
-            ->name('bookings.pay');
         Route::get('/dashboard/visa-applications', [UserVisaApplicationController::class, 'index'])->name('visa-applications.index');
         Route::get('/dashboard/visa-applications/{visaApplication:reference}', [UserVisaApplicationController::class, 'show'])->name('visa-applications.show');
-        Route::post('/dashboard/visa-applications/{visaApplication:reference}/pay', [UserVisaApplicationController::class, 'pay'])
-            ->middleware('throttle:10,1')
-            ->name('visa-applications.pay');
-        Route::get('/dashboard/payments', [UserPaymentController::class, 'index'])->name('payments.index');
         Route::get('/dashboard/notifications', [UserNotificationController::class, 'index'])->name('notifications.index');
         Route::post('/dashboard/notifications/read-all', [UserNotificationController::class, 'markAllAsRead'])
             ->name('notifications.read-all');
@@ -200,8 +164,6 @@ Route::middleware(['auth', 'role:admin'])
         Route::resource('travelers', AdminTravelerController::class)->only(['index', 'show', 'store', 'update', 'destroy']);
         Route::get('/visitors', [AdminVisitorController::class, 'index'])->name('visitors.index');
         Route::get('/visitors/{visitor}', [AdminVisitorController::class, 'show'])->name('visitors.show');
-        Route::get('/payments', [AdminPaymentController::class, 'index'])->name('payments.index');
-        Route::get('/payments/{payment}', [AdminPaymentController::class, 'show'])->name('payments.show');
         Route::resource('bookings', AdminBookingController::class)
             ->only(['index', 'show', 'update', 'destroy']);
         Route::get('visa-applications/{visaApplication}/documents/{document}', [AdminVisaApplicationController::class, 'document'])
@@ -231,10 +193,6 @@ Route::middleware(['auth', 'role:admin'])
         Route::put('/settings/mail', [AdminMailSettingsController::class, 'update'])->name('settings.mail.update');
         Route::delete('/settings/mail', [AdminMailSettingsController::class, 'destroy'])->name('settings.mail.destroy');
         Route::post('/settings/mail/test', [AdminMailSettingsController::class, 'test'])->middleware('throttle:5,1')->name('settings.mail.test');
-        Route::get('/settings/payment', [AdminPaymentSettingsController::class, 'edit'])->name('settings.payment.edit');
-        Route::put('/settings/payment', [AdminPaymentSettingsController::class, 'update'])->name('settings.payment.update');
-        Route::delete('/settings/payment', [AdminPaymentSettingsController::class, 'destroy'])->name('settings.payment.destroy');
-        Route::post('/settings/payment/test', [AdminPaymentSettingsController::class, 'test'])->middleware('throttle:5,1')->name('settings.payment.test');
         Route::get('/settings/about', [AdminAboutSettingsController::class, 'edit'])->name('settings.about.edit');
         Route::put('/settings/about', [AdminAboutSettingsController::class, 'update'])->name('settings.about.update');
 

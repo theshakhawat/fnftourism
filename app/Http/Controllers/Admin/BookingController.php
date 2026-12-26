@@ -6,7 +6,6 @@ use App\Enums\BookingStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\BookingFilterRequest;
 use App\Models\Booking;
-use App\Models\Payment;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -49,7 +48,6 @@ class BookingController extends Controller
                 'travel_date' => $booking->travel_date->format('j M Y'),
                 'travelers' => $booking->travelerCount(),
                 'estimated_total' => $booking->estimated_total,
-                'is_paid' => $booking->isPaid(),
                 'status' => $booking->status->value,
                 'status_label' => $booking->status->label(),
                 'received' => $booking->created_at->diffForHumans(),
@@ -75,7 +73,7 @@ class BookingController extends Controller
      */
     public function show(Request $request, Booking $booking): Response
     {
-        $booking->load(['tourPackage', 'payments']);
+        $booking->load('tourPackage');
 
         $request->user()
             ->unreadNotifications()
@@ -103,36 +101,12 @@ class BookingController extends Controller
                 'child_unit_price' => $booking->child_unit_price,
                 'estimated_total' => $booking->estimated_total,
                 'has_account' => $booking->user_id !== null,
-                'paid_at' => $booking->paid_at?->format('j M Y, g:i A'),
                 'ip_address' => $booking->ip_address,
                 'received' => $booking->created_at->diffForHumans(),
                 'received_at' => $booking->created_at->format('l, j F Y \a\t g:i A'),
             ],
             'statuses' => BookingStatus::options(),
-            'payments' => $booking->payments->map(fn (Payment $payment) => self::presentPayment($payment))->all(),
         ]);
-    }
-
-    /**
-     * An SSLCommerz payment attempt as shown to admins.
-     *
-     * @return array<string, mixed>
-     */
-    public static function presentPayment(Payment $payment): array
-    {
-        return [
-            'id' => $payment->id,
-            'tran_id' => $payment->tran_id,
-            'invoice_number' => $payment->invoice_number,
-            'invoice_url' => $payment->invoiceUrl(),
-            'amount' => $payment->amount,
-            'status' => $payment->status->value,
-            'status_label' => $payment->status->label(),
-            'method' => $payment->methodName(),
-            'bank_tran_id' => $payment->bank_tran_id,
-            'reason' => $payment->failure_reason,
-            'date' => ($payment->paid_at ?? $payment->created_at)->format('j M Y, g:i A'),
-        ];
     }
 
     /**

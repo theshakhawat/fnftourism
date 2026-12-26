@@ -9,7 +9,7 @@ use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 /**
- * A notification for the traveler about their booking, visa application or payment.
+ * A notification for the traveler about their booking or visa application.
  * Stored for the bell in their panel and, when it matters, emailed with the shared template.
  */
 abstract class TravelerUpdate extends Notification

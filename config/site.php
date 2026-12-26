@@ -22,7 +22,7 @@ return [
 
     'phone' => env('SITE_PHONE', '01931208464'),
 
-    // More numbers listed under the main one on the contact page: landlines or other mobiles.
+    // More numbers listed after the main one in the footer and on the contact page: landlines or other mobiles.
     'other_phones' => ['02 58315590', '01985506770', '01985506771', '01985506772', '01985506773', '01985506774', '01985506775', '01985506776'],
 
     'email' => env('SITE_EMAIL', 'fntourismservices@gmail.com'),

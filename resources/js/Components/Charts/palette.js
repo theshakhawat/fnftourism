@@ -33,7 +33,3 @@ const whole = new Intl.NumberFormat('en-US');
 export const formatCount = (value) => whole.format(value);
 
 export const formatCompact = (value) => compact.format(value);
-
-export const formatTaka = (value) => `৳${whole.format(value)}`;
-
-export const formatTakaCompact = (value) => `৳${compact.format(value)}`;

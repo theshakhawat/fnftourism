@@ -24,7 +24,7 @@ class TrackVisitor
      * @var array<int, string>
      */
     private const array IGNORED_PATHS = [
-        'admin', 'admin/*', 'dashboard', 'dashboard/*', 'payments/*', 'storage/*', 'build/*', 'up', 'logout',
+        'admin', 'admin/*', 'dashboard', 'dashboard/*', 'storage/*', 'build/*', 'up', 'logout',
     ];
 
     /**

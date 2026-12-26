@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Enums\BookingStatus;
-use App\Models\Concerns\HasOnlinePayments;
 use App\Models\Concerns\NotifiesPeople;
 use App\Notifications\BookingStatusChanged;
 use Database\Factories\BookingFactory;
@@ -20,13 +19,13 @@ use Illuminate\Support\Str;
  */
 #[Fillable([
     'reference', 'tour_package_id', 'package_title', 'user_id', 'name', 'email', 'phone',
-    'travel_date', 'adults', 'children', 'infants', 'unit_price', 'child_unit_price', 'estimated_total', 'paid_at',
+    'travel_date', 'adults', 'children', 'infants', 'unit_price', 'child_unit_price', 'estimated_total',
     'note', 'status', 'ip_address',
 ])]
 class Booking extends Model
 {
     /** @use HasFactory<BookingFactory> */
-    use HasFactory, HasOnlinePayments, NotifiesPeople;
+    use HasFactory, NotifiesPeople;
 
     /**
      * @var array<string, mixed>
@@ -68,60 +67,18 @@ class Booking extends Model
     }
 
     /**
-     * The amount to pay online: the estimated total.
-     */
-    public function paymentAmount(): int
-    {
-        return $this->estimated_total;
-    }
-
-    /**
-     * What is being paid for, as shown on the SSLCommerz page.
-     */
-    public function paymentDescription(): string
-    {
-        return $this->package_title;
-    }
-
-    /**
-     * The traveler's page for this booking.
-     */
-    public function paymentPageUrl(): string
-    {
-        return route('user.bookings.show', $this);
-    }
-
-    /**
-     * Paying confirms the booking.
-     */
-    public function recordPayment(): void
-    {
-        $this->changeStatus(BookingStatus::Confirmed, ['paid_at' => now()]);
-    }
-
-    /**
      * Move the booking to a new status. When it becomes confirmed or cancelled,
      * the traveler is told in their panel and by email.
-     *
-     * @param  array<string, mixed>  $attributes  other columns to save with it
      */
-    public function changeStatus(BookingStatus $status, array $attributes = []): void
+    public function changeStatus(BookingStatus $status): void
     {
         $previous = $this->status;
 
-        $this->update([...$attributes, 'status' => $status]);
+        $this->update(['status' => $status]);
 
         if ($status !== $previous && $status !== BookingStatus::Pending) {
             $this->notifyTraveler(new BookingStatusChanged($this));
         }
-    }
-
-    /**
-     * Cancelled bookings cannot be paid.
-     */
-    protected function isOpenForPayment(): bool
-    {
-        return $this->status !== BookingStatus::Cancelled;
     }
 
     /**
@@ -154,7 +111,6 @@ class Booking extends Model
             'unit_price' => 'integer',
             'child_unit_price' => 'integer',
             'estimated_total' => 'integer',
-            'paid_at' => 'datetime',
         ];
     }
 }

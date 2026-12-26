@@ -50,7 +50,6 @@ class HandleInertiaRequests extends Middleware
                 ...Setting::contact(),
                 ...Arr::only(Setting::branding(), ['name', 'tagline', 'logo', 'meta_title', 'meta_description', 'custom_css']),
                 'socials' => Setting::visibleSocials(),
-                'online_payments' => Setting::acceptsOnlinePayments(),
             ],
             'navigation' => fn () => Setting::visibleNavigation(),
             'footer' => fn () => Setting::visibleFooter(),
